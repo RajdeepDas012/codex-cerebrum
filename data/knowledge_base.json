@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5446,
-    "last_updated": "2026-11-28T18:53:53.125930+00:00",
-    "total_topics_learned": 5446
+    "total_runs": 5447,
+    "last_updated": "2026-11-28T18:57:03.744310+00:00",
+    "total_topics_learned": 5447
   },
   "entries": [
     {
@@ -258987,6 +258987,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-28T18:53:53.125912+00:00",
       "run_number": 5446
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-tree using atomic node-splitting and pointer-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput indexed range queries and multi-core parallel sorted data storage execution in real-time relational database engines and concurrent storage subsystems",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent B-tree utilizing atomic node-splitting and pointer-swapping compare-and-swap (CAS) primitives combined with hazard pointers for safe memory management. It is crucial for high-throughput relational databases and storage subsystems requiring efficient sorted data traversal without lock contention.",
+      "key_points": [
+        "Uses atomic node-splitting and pointer-swapping CAS primitives to manage tree structural modifications safely across multiple threads.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safe-free nodes actively read by concurrent threads.",
+        "Supports high-throughput indexed range queries and multi-core parallel sorted data storage execution.",
+        "Eliminates traditional mutual exclusion locks to scale linearly with core counts in real-time database engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic node pointer-swapping CAS operation for lock-free node updates.",
+        "correct": "bool update_child(std::atomic<Node*>& parent_ptr, Node* expected_node, Node* new_node) {\n    return parent_ptr.compare_exchange_strong(expected_node, new_node, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "Node* current = parent_ptr.load();\nif (current == expected_node) {\n    parent_ptr.store(new_node); // Not atomic; prone to race conditions\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted nodes with hazard pointers, leading to use-after-free bugs when concurrent threads access split child pointers.",
+        "Improper memory ordering configurations in CAS primitives, resulting in stale visibility of split keys across cores."
+      ],
+      "best_practices": [
+        "Always register accessed nodes in hazard pointer domains before traversing down tree paths.",
+        "Implement cooperative split-helping mechanisms so threads encountering uncompleted split operations assist in completing them."
+      ],
+      "when_to_use": "Use when building high-performance storage engines, in-memory databases, or multi-threaded indexing systems with extreme read-write contention.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or memory-constrained environments where the complexity of hazard pointers and lock-free node management outweighs performance gains.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions during node splitting in a lock-free B-tree without using global mutexes?",
+          "answer": "By using atomic compare-and-swap (CAS) primitives to transition parent pointers and employing cooperative split assistance where concurrent threads help finish pending splits."
+        },
+        {
+          "question": "Why are hazard pointers necessary when freeing nodes in a lock-free B-tree?",
+          "answer": "Hazard pointers protect nodes from being reclaimed by the memory allocator while other threads are still actively traversing or reading pointers pointing to those nodes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip Lists",
+        "Hazard Pointer Memory Management",
+        "Concurrent Radix Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-28T18:57:03.744290+00:00",
+      "run_number": 5447
     }
   ]
 }
