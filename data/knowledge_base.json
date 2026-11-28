@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5456,
-    "last_updated": "2026-11-28T19:25:47.759378+00:00",
-    "total_topics_learned": 5456
+    "total_runs": 5457,
+    "last_updated": "2026-11-28T19:28:59.344636+00:00",
+    "total_topics_learned": 5457
   },
   "entries": [
     {
@@ -259463,6 +259463,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-28T19:25:47.759357+00:00",
       "run_number": 5456
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent RCU (Read-Copy Update) Hash Map using atomic pointer-swapping and epoch-based memory reclamation primitives for high-throughput read-heavy key-value lookups and multi-core parallel in-memory caching execution in real-time microservice gateway platforms and concurrent database connection routing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "An RCU (Read-Copy Update) Hash Map achieves near-zero reader overhead by allowing concurrent readers to access data structures without locks while writers execute updates on a newly copied version of the data. When modifications occur, atomic pointer-swapping transitions the state, and epoch-based memory reclamation safely frees obsolete nodes only after all active readers have exited their critical sections.",
+      "key_points": [
+        "Readers execute lock-free critical sections with zero contention by directly referencing immutable memory structures.",
+        "Writers perform updates by creating copies, modifying them offline, and atomically swapping pointers via Compare-And-Swap (CAS).",
+        "Epoch-based reclamation defers memory deallocation until all concurrent threads have progressed past a safe synchronization epoch.",
+        "Particularly optimized for read-heavy distributed workloads where cache invalidations from traditional locking would bottleneck throughput."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe atomic pointer swapping for RCU map bucket updates alongside epoch registration",
+        "correct": "#include <atomic>\n#include <thread>\n\nstruct Node {\n    int key;\n    int value;\n    Node* next;\n};\n\nclass RCUHashMap {\n    std::atomic<Node*> head{nullptr};\npublic:\n    bool update(int k, int v) {\n        Node* old_head;\n        Node* new_node = new Node{k, v, nullptr};\n        do {\n            old_head = head.load();\n            new_node->next = old_head;\n        } while (!head.compare_exchange_weak(old_head, new_node));\n        return true;\n    }\n};",
+        "wrong": "class UnsafeMap {\n    Node* head;\npublic:\n    void update(int k, int v) {\n        head = new Node{k, v, head}; // Lacks atomics and memory barriers, prone to race conditions\n    }\n};"
+      },
+      "common_mistakes": [
+        "Reclaiming old memory blocks immediately after a write without waiting for active reader epochs to elapse, causing segmentation faults.",
+        "Failing to use acquire-release memory semantics during atomic pointer swaps, leading to stale reads of underlying node fields."
+      ],
+      "best_practices": [
+        "Integrate an epoch-based garbage collector to batch and defer the destruction of unlinked nodes safely.",
+        "Keep reader critical sections lightweight and avoid blocking operations like I/O or locking inside an RCU read-side section."
+      ],
+      "when_to_use": "Ideal for high-throughput, read-dominated concurrent scenarios such as routing tables, feature flags, and in-memory caches.",
+      "when_not_to_use": "Avoid in write-heavy scenarios where frequent copying causes high CPU overhead, garbage collection pressure, and memory bloat.",
+      "interview_questions": [
+        {
+          "question": "How does RCU achieve wait-free reads without using locks?",
+          "answer": "RCU allows readers to traverse data structures without acquiring locks by guaranteeing that modified nodes are never updated in place; instead, writers duplicate the node, apply changes, and swap pointers atomically, while readers continue referencing the old immutable version until safe reclamation."
+        },
+        {
+          "question": "What is the purpose of epoch-based memory reclamation in lock-free RCU structures?",
+          "answer": "Epoch-based reclamation tracks the execution phase of reader threads, ensuring that memory blocks detached by writers are only freed after all threads have exited the epoch active during the deletion."
+        }
+      ],
+      "related_topics": [
+        "Epoch-Based Memory Reclamation",
+        "Hazard Pointers",
+        "Lock-Free Skiplist"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-11-28T19:28:59.344619+00:00",
+      "run_number": 5457
     }
   ]
 }
