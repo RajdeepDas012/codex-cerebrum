@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5444** |
-| Last Updated | `2026-11-28T18:47:30.793440+00:00` |
-| Dataset Size | `5444 entries` |
+| Total Topics Learned | **5445** |
+| Last Updated | `2026-11-28T18:50:41.433706+00:00` |
+| Dataset Size | `5445 entries` |
 
 ## 📂 Categories Learned
 
@@ -20,7 +20,7 @@
 | data-structures | 3995 |
 | algorithms | 348 |
 | trading-strategies | 228 |
-| crypto-blockchain | 217 |
+| crypto-blockchain | 218 |
 | technical-analysis | 147 |
 | system-design | 121 |
 | market-analysis | 114 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic hash-propagating and node-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel state validation execution in real-time blockchain synchronization platforms and concurrent distributed ledger database engines`
 - `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic child-pointer-updating and path-compression CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookup and multi-core parallel prefix matching execution in real-time software-defined networking switches and concurrent packet forwarding engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-swapping and index-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel priority-based job execution in real-time distributed task dispatch platforms and concurrent event-driven server engines`
 - `Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-masking CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership and multi-core parallel duplicate URL filtering execution in real-time web crawler systems and concurrent database query optimization engines`
 - `Implementation of a lock-free thread-safe concurrent Interval Tree using atomic node-augmenting and interval-overlapping CAS primitives alongside hazard pointer memory reclamation for high-throughput time-range querying and multi-core parallel schedule collision detection execution in real-time calendar management systems and concurrent resource allocation scheduling engines`
-- `Implementation of a lock-free thread-safe concurrent Quadtree using atomic node-subdividing and quadrant-inserting CAS primitives alongside hazard pointer memory reclamation for high-throughput 2D collision detection and multi-core parallel spatial partitioning execution in real-time game physics engines and concurrent simulation platforms`
 
 <!-- STATS_END -->
 
