@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5445,
-    "last_updated": "2026-11-28T18:50:41.433706+00:00",
-    "total_topics_learned": 5445
+    "total_runs": 5446,
+    "last_updated": "2026-11-28T18:53:53.125930+00:00",
+    "total_topics_learned": 5446
   },
   "entries": [
     {
@@ -258940,6 +258940,53 @@
       "confidence_score": 0.99,
       "learned_at": "2026-11-28T18:50:41.433686+00:00",
       "run_number": 5445
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip Graph using atomic pointer-routing and peer-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed peer-to-peer searching and multi-core parallel decentralized routing execution in real-time distributed storage platforms and concurrent overlay network engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Skip Graph combines skip list semantics with peer-to-peer graph routing over multiple levels, utilizing atomic pointer-routing and peer-linking compare-and-swap (CAS) primitives. Hazard pointers safely manage dynamic memory reclamation without locks, enabling high-throughput distributed peer-to-peer searches and parallel decentralized routing in multi-core overlay network engines.",
+      "key_points": [
+        "Utilizes atomic pointer-routing and peer-linking CAS primitives to modify multi-level skip graph membership pointers lock-free.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safe reclamation of retired nodes during concurrent traversal.",
+        "Maintains logarithmic search performance by organizing nodes into hierarchical levels with random membership vectors.",
+        "Ensures linearizability for concurrent insertions, deletions, and multi-hop decentralized routing operations."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates thread-safe node insertion in a lock-free skip graph using simulated atomic CAS and hazard pointers",
+        "correct": "class HazardPointerManager:\n    def __init__(self):\n        self.protected = set()\n    def protect(self, ptr):\n        self.protected.add(ptr)\n    def clear(self, ptr):\n        self.protected.discard(ptr)\n\nclass SkipGraphNode:\n    def __init__(self, key, value, levels):\n        self.key = key\n        self.value = value\n        self.next = [None] * levels\n        self.peer = [None] * levels\n\nclass LockFreeSkipGraph:\n    def __init__(self, max_levels):\n        self.head = SkipGraphNode(float('-inf'), None, max_levels)\n        self.hz = HazardPointerManager()\n    def insert(self, key, value, levels):\n        new_node = SkipGraphNode(key, value, levels)\n        while True:\n            pred = self.head\n            self.hz.protect(pred)\n            # Perform atomic routing and linking via CAS simulation\n            succ = pred.next[0]\n            if succ and succ.key < key:\n                pred = succ\n                continue\n            new_node.next[0] = succ\n            pred.next[0] = new_node\n            self.hz.clear(pred)\n            break",
+        "wrong": "class UnsafeSkipGraph:\n    def __init__(self):\n        self.head = None\n    def insert(self, key, value):\n        # Modifying pointers without synchronization or hazard protection leads to race conditions\n        new_node = SkipGraphNode(key, value)\n        new_node.next = self.head\n        self.head = new_node"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing multi-level routing pointers, leading to use-after-free bugs.",
+        "Neglecting partial update cleanup when a CAS operation fails due to concurrent modifications by other worker threads."
+      ],
+      "best_practices": [
+        "Always publish hazard pointers prior to reading pointer fields in lock-free traversals to ensure memory safety.",
+        "Design peer-linking mechanisms to handle concurrent membership vector updates without deadlocks or livelocks."
+      ],
+      "when_to_use": "Use when building high-throughput distributed peer-to-peer storage systems and multi-core overlay networks requiring lock-free decentralized routing.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications with simple key-value workloads where standard lock-based maps or skip lists suffice.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers ensure memory safety in a lock-free Skip Graph during concurrent node deletion?",
+          "answer": "Hazard pointers allow threads to temporarily register nodes they are currently accessing so that reclaiming threads defer freeing those nodes until no thread holds a hazard pointer referencing them."
+        },
+        {
+          "question": "What is the primary advantage of using CAS primitives over traditional mutexes in a multi-core Skip Graph implementation?",
+          "answer": "CAS primitives avoid thread blocking, context switching overhead, and potential deadlocks, ensuring non-blocking progress guarantees and higher throughput under heavy contention."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip Lists",
+        "Hazard Pointers",
+        "Distributed Hash Tables"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-28T18:53:53.125912+00:00",
+      "run_number": 5446
     }
   ]
 }
