@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5478,
-    "last_updated": "2026-11-29T08:46:22.172167+00:00",
-    "total_topics_learned": 5478
+    "total_runs": 5479,
+    "last_updated": "2026-11-29T08:49:35.198191+00:00",
+    "total_topics_learned": 5479
   },
   "entries": [
     {
@@ -260506,6 +260506,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T08:46:22.172146+00:00",
       "run_number": 5478
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-merging and tree-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel task scheduling execution in real-time operating system kernels and concurrent job dispatching engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent, lock-free Binomial Heap utilizing atomic root-merging and tree-linking operations backed by hazard pointers. It enables high-throughput, mergeable priority queue behavior crucial for multi-core real-time task schedulers and job dispatchers without traditional lock contention.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives for thread-safe root list restructuring and binomial tree linking.",
+        "Employs hazard pointers to safely manage node reclamation and prevent ABA problems during concurrent root list modifications.",
+        "Supports efficient mergeable heap operations (O(log n) union time) suited for dynamic multi-core task scheduling environments.",
+        "Eliminates global lock bottlenecks, allowing multiple worker threads to concurrently insert tasks, merge queues, and extract the highest-priority elements."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe atomic root linking for binomial trees using hazard pointers in a lock-free context",
+        "correct": "bool link_trees(Node* parent, Node* child, std::atomic<Node*>& root_ref) {\n    HazardPointer hp;\n    Node* current = hp.protect(root_ref);\n    // Perform atomic CAS operation to link binomial trees\n    return root_ref.compare_exchange_weak(current, parent);\n}",
+        "wrong": "bool link_trees_wrong(Node* parent, Node* child, std::atomic<Node*>& root_ref) {\n    // Directly modifying pointers without hazard protection or CAS leads to race conditions and memory corruption\n    parent->child = child;\n    root_ref = parent;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing or modifying pointers, leading to use-after-free vulnerabilities.",
+        "Improper handling of the binomial tree degree property during concurrent structural modifications."
+      ],
+      "best_practices": [
+        "Always register threads and acquire hazard pointers prior to reading shared node references in lock-free traversal loops.",
+        "Batch retired nodes in local thread queues and defer reclamation until no active hazard pointers reference them."
+      ],
+      "when_to_use": "Use when multiple threads frequently perform mergeable priority queue operations, such as in parallel task schedulers and high-performance job dispatch engines.",
+      "when_not_to_use": "Avoid in single-threaded contexts or environments where simple mutex-backed binary heaps provide sufficient throughput with lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during lock-free binomial heap modifications?",
+          "answer": "Hazard pointers protect specific nodes from being reclaimed by the memory manager while a thread holds a reference to them, ensuring that pointer addresses cannot be prematurely reallocated and reused in a way that tricks a CAS operation."
+        },
+        {
+          "question": "Why is a binomial heap preferred over a standard binary heap in certain multi-core scheduling scenarios?",
+          "answer": "Binomial heaps support efficient O(log n) merging of two heaps, which is advantageous when distinct worker threads generate and combine separate priority queues dynamically."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Fibonacci Heaps",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T08:49:35.198168+00:00",
+      "run_number": 5479
     }
   ]
 }
