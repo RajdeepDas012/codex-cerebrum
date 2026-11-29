@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5487,
-    "last_updated": "2026-11-29T09:15:42.536570+00:00",
-    "total_topics_learned": 5487
+    "total_runs": 5488,
+    "last_updated": "2026-11-29T17:34:04.116967+00:00",
+    "total_topics_learned": 5488
   },
   "entries": [
     {
@@ -260931,6 +260931,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T09:15:42.536549+00:00",
       "run_number": 5487
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-swapping and fingerprint-relocating CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient set membership and multi-core parallel duplicate filtering execution in real-time network security scanning platforms and concurrent database cache admission engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent cuckoo filter that leverages compare-and-swap (CAS) primitives and hazard pointers. It enables space-efficient set membership testing and fingerprint relocation across multiple cores without utilizing blocking synchronization locks.",
+      "key_points": [
+        "Utilizes atomic bucket-swapping and fingerprint-relocating CAS operations to safely modify table entries across threads.",
+        "Employs hazard pointers for safe memory management and reclamation during concurrent table resizes and entry displacement.",
+        "Provides high-throughput space-efficient set membership testing outperforming traditional Bloom filters in dynamic workloads.",
+        "Prevents race conditions during cuckoo hashing displacement chains in high-contention multi-core environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic fingerprint insertion with cuckoo displacement and CAS primitives.",
+        "correct": "bool insert(uint64_t fingerprint, size_t index) {\n    while (true) {\n        uint64_t current = table[index].load(std::memory_order_relaxed);\n        if (current == EMPTY) {\n            if (table[index].compare_exchange_weak(current, fingerprint, std::memory_order_release, std::memory_order_relaxed)) {\n                return true;\n            }\n        } else {\n            // Perform displacement logic or retry\n            break;\n        }\n    }\n    return false;\n}",
+        "wrong": "bool insert(uint64_t fingerprint, size_t index) {\n    // Missing atomic operations and hazard pointer protection causes race conditions\n    table[index] = fingerprint;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect displaced entries with hazard pointers, leading to use-after-free vulnerabilities during concurrent reads and writes.",
+        "Using weak CAS loops without proper backoff strategies, resulting in high CPU contention and performance degradation under load."
+      ],
+      "best_practices": [
+        "Pair every dynamic memory access on shared filter buckets with corresponding hazard pointer registration and clearance.",
+        "Implement exponential backoff or cooperative work stealing when a thread encounters continuous CAS failures during cuckoo displacement."
+      ],
+      "when_to_use": "When building high-throughput real-time systems that require frequent concurrent set membership checks and deletions with minimal memory footprint.",
+      "when_not_to_use": "When working in simple single-threaded environments or when memory overhead is completely unrestricted and standard locking structures suffice.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent displacements (cuckoo kicks) in a lock-free cuckoo filter without causing infinite loops or data corruption?",
+          "answer": "By bounding the maximum displacement depth and using atomic CAS operations coupled with hazard pointers to ensure that conflicting writes safely retry or abort."
+        },
+        {
+          "question": "Why are hazard pointers preferred over garbage collection in lock-free cuckoo filters for network security scanners?",
+          "answer": "Hazard pointers provide deterministic, low-latency memory reclamation without stop-the-world pauses, which is crucial for real-time packet processing pipelines."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bloom Filters",
+        "Concurrent Hash Tables",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T17:34:04.116951+00:00",
+      "run_number": 5488
     }
   ]
 }
