@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5470,
-    "last_updated": "2026-11-29T00:58:37.868767+00:00",
-    "total_topics_learned": 5470
+    "total_runs": 5471,
+    "last_updated": "2026-11-29T01:01:48.843089+00:00",
+    "total_topics_learned": 5471
   },
   "entries": [
     {
@@ -260127,6 +260127,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-11-29T00:58:37.868747+00:00",
       "run_number": 5470
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounding Volume Hierarchy (BVH) using atomic bounding-box-merging and node-refitting CAS primitives alongside hazard pointer memory reclamation for high-throughput ray-triangle intersection querying and multi-core parallel geometric collision detection execution in real-time computer graphics rendering pipelines and concurrent game physics simulation engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Bounding Volume Hierarchy (BVH) leverages atomic CAS operations for node refitting and bounding box expansion, combined with hazard pointers for safe memory reclamation. It enables high-throughput ray tracing and collision detection across multiple CPU cores without thread contention bottlenecks.",
+      "key_points": [
+        "Utilizes atomic bounding-box-merging and node-refitting Compare-And-Swap (CAS) primitives to update spatial hierarchies safely across threads.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of nodes accessed concurrently by other threads.",
+        "Accelerates ray-triangle intersection tests and spatial queries for real-time ray tracing and complex physics simulations.",
+        "Eliminates lock acquisition overheads, scaling linearly with the number of hardware threads in multi-core environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node refitting using a CAS loop for a concurrent BVH tree node",
+        "correct": "bool refit_node_atomic(BVHNode* node, const BBox& new_box) {\n    BBox old_box;\n    do {\n        old_box = node->bounding_box.load(std::memory_order_relaxed);\n        BBox merged = BBox::merge(old_box, new_box);\n        if (merged == old_box) return true;\n    } while (!node->bounding_box.compare_exchange_weak(old_box, merged, std::memory_order_release, std::memory_order_relaxed));\n    return true;\n}",
+        "wrong": "bool refit_node_unsafe(BVHNode* node, const BBox& new_box) {\n    node->bounding_box = BBox::merge(node->bounding_box, new_box);\n}"
+      },
+      "common_mistakes": [
+        "Failing to use hazard pointers during parallel traversal, leading to use-after-free bugs when another thread restructures the tree.",
+        "Using strong consistency memory orders where relaxed operations combined with explicit fences would suffice, degrading throughput."
+      ],
+      "best_practices": [
+        "Isolate structural modifications (tree rotation/rebuilding) from frequent leaf-node refitting updates.",
+        "Recycle unlinked memory blocks via local thread caches before returning them to a global hazard pointer protected allocator."
+      ],
+      "when_to_use": "Use when building real-time ray tracers, game physics engines, or interactive spatial simulation tools requiring massive multi-threaded geometric queries.",
+      "when_not_to_use": "Avoid in single-threaded environments or static scenes where a standard pre-built pointer-based BVH constructed sequentially is simpler and more efficient.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent node traversal and restructuring in a lock-free BVH?",
+          "answer": "Hazard pointers allow a thread to announce which node it is currently reading, ensuring that modifying threads defer actual memory deallocation until no active hazard pointers reference the targeted node."
+        },
+        {
+          "question": "Why is structural rebuilding of a BVH typically separated from node refitting in high-performance concurrent architectures?",
+          "answer": "Structural changes alter large sub-tree pointers and are expensive to synchronize lock-free, whereas refitting only updates bounding box values bottom-up using light CAS primitives."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Lock-Free Spatial Partitioning Trees",
+        "Ray Tracing Acceleration Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T01:01:48.843071+00:00",
+      "run_number": 5471
     }
   ]
 }
