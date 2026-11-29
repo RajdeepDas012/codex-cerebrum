@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5498,
-    "last_updated": "2026-11-29T18:05:58.764930+00:00",
-    "total_topics_learned": 5498
+    "total_runs": 5499,
+    "last_updated": "2026-11-29T18:09:09.615439+00:00",
+    "total_topics_learned": 5499
   },
   "entries": [
     {
@@ -261454,6 +261454,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T18:05:58.764912+00:00",
       "run_number": 5498
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-cascading and index-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent task scheduling and multi-core parallel job dispatching execution in real-time operating system kernels and concurrent asynchronous task processing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent priority queue utilizing atomic primitives like heap-node-cascading and index-swapping alongside hazard pointers. It is critical for scaling high-throughput task schedulers and asynchronous job dispatchers on multi-core systems without blocking thread execution.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to manage heap structural modifications without locks.",
+        "Implements hazard pointers to safely reclaim memory of deleted or rearranged queue nodes without premature deallocation.",
+        "Employs heap-node-cascading and index-swapping to restore heap invariants safely under concurrent modifications.",
+        "Minimizes contention and avoids priority inversion in multi-core operating system task schedulers."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates lock-free atomic node insertion using hazard pointers for memory safety.",
+        "correct": "void enqueue(Node* newNode) {\n    while (true) {\n        Node* oldTail = tail.load(std::memory_order_acquire);\n        hazard_pointer hp(oldTail);\n        if (tail.load() != oldTail) continue;\n        // Perform atomic CAS push operation\n        if (tail.compare_exchange_weak(oldTail, newNode)) break;\n    }\n}",
+        "wrong": "void enqueue(Node* newNode) {\n    std::lock_guard<std::mutex> lock(mu);\n    tail->next = newNode;\n    tail = newNode;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect pointer traversal with hazard pointers, leading to ABA problems and use-after-free bugs.",
+        "Using heavy mutual exclusion locks inside time-critical asynchronous task dispatch loops."
+      ],
+      "best_practices": [
+        "Always pair lock-free data structure updates with robust memory reclamation schemes like hazard pointers or epoch-based GC.",
+        "Minimize retry loops in CAS operations by leveraging exponential backoff during high contention periods."
+      ],
+      "when_to_use": "Use when building high-throughput real-time operating system kernels, parallel job dispatchers, or asynchronous task engines requiring strict lock-free scalability.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or low-concurrency environments where standard mutex-backed priority queues offer simpler maintenance and comparable performance.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when implementing a lock-free priority queue with CAS?",
+          "answer": "By using tagged pointers (combining a pointer with a monotonically increasing version counter) or robust hazard pointer management."
+        },
+        {
+          "question": "Why are hazard pointers preferred over traditional reference counting in lock-free heap structures?",
+          "answer": "Hazard pointers avoid atomic read-modify-write overhead on shared reference counters during every node access, significantly reducing cache contention."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Lock-Free B+ Trees",
+        "Concurrent Work-Stealing Schedulers"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-11-29T18:09:09.615422+00:00",
+      "run_number": 5499
     }
   ]
 }
