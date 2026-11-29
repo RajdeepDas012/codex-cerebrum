@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5488,
-    "last_updated": "2026-11-29T17:34:04.116967+00:00",
-    "total_topics_learned": 5488
+    "total_runs": 5489,
+    "last_updated": "2026-11-29T17:37:15.787948+00:00",
+    "total_topics_learned": 5489
   },
   "entries": [
     {
@@ -260978,6 +260978,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T17:34:04.116951+00:00",
       "run_number": 5488
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Ubiquitous Skip-Quadtree using atomic coordinate-bucketing and quadrant-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional spatial partitioning and multi-core parallel point-location execution in real-time location-based mobile services and concurrent spatial indexing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Skip-Quadtree combines skip list multi-level probabilistic routing with quadtree spatial decomposition, utilizing atomic CAS primitives and hazard pointers to achieve thread-safe multi-dimensional spatial indexing. It enables high-throughput concurrent point queries and spatial partitioning without lock contention, making it critical for real-time location-based services.",
+      "key_points": [
+        "Integrates skip list probability structures with quadtree spatial bounding boxes for efficient logarithmic multi-dimensional search.",
+        "Employs atomic coordinate-bucketing and quadrant-splitting CAS primitives to manage concurrent insertions and structural mutations safely.",
+        "Utilizes hazard pointer memory reclamation to prevent premature deallocation of nodes traversed by concurrent threads.",
+        "Ensures high-throughput multi-core parallel point-location execution ideal for real-time geographic and spatial databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic node insertion in a lock-free skip-quadtree using CAS primitives.",
+        "correct": "bool insert_point(SkipQuadtreeNode* head, Point p, Data val) {\n    while (true) {\n        QuadNode* target = find_quadrant_bucket(head, p);\n        if (try_lock_or_split(target, p)) {\n            HazardPointerGuard hp(target);\n            if (target->is_obsolete()) continue;\n            if (atomic_compare_exchange(&target->data, nullptr, val)) return true;\n        }\n    }\n}",
+        "wrong": "bool insert_point(SkipQuadtreeNode* head, Point p, Data val) {\n    mutex.lock();\n    QuadNode* target = find_quadrant_bucket(head, p);\n    target->data = val;\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed child pointers with hazard pointers, leading to use-after-free bugs during quadrant splits.",
+        "Using coarse-grained locking on spatial regions instead of fine-grained atomic CAS operations on bucket nodes."
+      ],
+      "best_practices": [
+        "Always register accessed nodes with thread-local hazard pointers before dereferencing child pointers during traversal.",
+        "Keep atomic update loops tight and handle split failures gracefully by backing off and retrying traversal."
+      ],
+      "when_to_use": "Use when building high-throughput real-time spatial databases, location-based tracking engines, or concurrent geographic information systems requiring lock-free point location.",
+      "when_not_to_use": "Avoid in single-threaded applications or environments where memory overhead of hazard pointers and skip-pointers outweighs concurrent throughput gains.",
+      "interview_questions": [
+        {
+          "question": "How does a Skip-Quadtree differ from a standard Quadtree in a concurrent environment?",
+          "answer": "A Skip-Quadtree adds probabilistic skip-links across spatial boundaries to reduce tree depth traversal bottlenecks, whereas a standard quadtree requires deep recursive descent that is harder to lock-free."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing lock-free spatial trees?",
+          "answer": "Hazard pointers protect nodes from being reclaimed by the memory allocator while other concurrent threads are reading their pointers during traversal or quadrant splitting."
+        }
+      ],
+      "related_topics": [
+        "Lock-free R-Trees",
+        "Concurrent Skip Lists",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T17:37:15.787933+00:00",
+      "run_number": 5489
     }
   ]
 }
