@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5463,
-    "last_updated": "2026-11-29T00:36:18.684778+00:00",
-    "total_topics_learned": 5463
+    "total_runs": 5464,
+    "last_updated": "2026-11-29T00:39:29.941675+00:00",
+    "total_topics_learned": 5464
   },
   "entries": [
     {
@@ -259792,6 +259792,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T00:36:18.684759+00:00",
       "run_number": 5463
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LSM-Tree (Log-Structured Merge-Tree) using atomic memtable-swapping and SSTable-compaction CAS primitives alongside hazard pointer memory reclamation for high-throughput write-heavy data ingestion and multi-core parallel key-value storage execution in real-time distributed database platforms and concurrent write-ahead logging engines",
+      "category": "databases",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architectural design of a lock-free concurrent LSM-Tree optimized for write-heavy workloads. It utilizes atomic compare-and-swap (CAS) primitives for thread-safe memtable rotation and SSTable management, combined with hazard pointers to guarantee safe memory reclamation without blocking concurrent readers or writers.",
+      "key_points": [
+        "Employing atomic memtable-swapping via CAS to transition active write buffers to immutable read-only status without global locking.",
+        "Using hazard pointer memory reclamation to safely free retired memtable nodes and SSTable metadata blocks in lock-free reader-writer scenarios.",
+        "Orchestrating multi-core parallel SSTable background compactions without introducing write stalls on active ingestion threads.",
+        "Maximizing throughput in write-intensive architectures by converting random writes into sequential append-only operations on disk."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic memtable swapping and hazard pointer protection during concurrent writes",
+        "correct": "template <typename K, typename V>\nclass ConcurrentLSM {\n  std::atomic<MemTable<K,V>*> active_memtable;\n  HazardPointerRegistry<MemTable<K,V>> hp_registry;\npublic:\n  void put(const K& key, const V& val) {\n    while (true) {\n      MemTable<K,V>* current = active_memtable.load(std::memory_order_acquire);\n      if (current->is_full()) {\n        auto* new_mt = new MemTable<K,V>();\n        if (active_memtable.compare_exchange_weak(current, new_mt, std::memory_order_release, std::memory_order_relaxed)) {\n          schedule_compaction(current);\n        }\n        continue;\n      }\n      if (current->insert(key, val)) break;\n    }\n  }\n};",
+        "wrong": "template <typename K, typename V>\nclass ConcurrentLSM {\n  std::mutex mtx;\n  MemTable<K,V>* active_memtable;\npublic:\n  void put(const K& key, const V& val) {\n    std::lock_guard<std::mutex> lock(mtx); // Mistake: Using global locks defeats lock-free scalability objectives\n    active_memtable->insert(key, val);\n  }\n};"
+      },
+      "common_mistakes": [
+        "Relying on heavy mutexes or read-write locks for memtable access, creating bottlenecks under high concurrency.",
+        "Failing to protect retired memtable nodes with hazard pointers, leading to use-after-free race conditions with active readers.",
+        "Blocking ingestion threads during background SSTable compaction phases instead of executing them asynchronously."
+      ],
+      "best_practices": [
+        "Keep memory barriers properly aligned (acquire-release semantics) around atomic pointer swaps for memtables and SSTable lists.",
+        "Implement epoch-based or hazard pointer reclamation cleanly to bound memory consumption of stale immutable memtables.",
+        "Design SSTable merging algorithms to run across distinct thread pool worker tasks, avoiding contention with front-end mutations."
+      ],
+      "when_to_use": "Ideal for high-throughput write-heavy storage systems, distributed key-value stores, and real-time logging pipelines requiring low-latency multi-core execution.",
+      "when_not_to_use": "Avoid when workloads are overwhelmingly read-heavy with strict single-point query latency requirements, where B-Trees or specialized hash indexes perform better.",
+      "interview_questions": [
+        {
+          "question": "How does atomic memtable swapping prevent write stalls in a concurrent LSM-Tree?",
+          "answer": "By using a CAS operation to instantly swap the full active memtable pointer with a newly allocated empty memtable, allowing the background thread to handle the immutable table while new writes continue uninterrupted."
+        },
+        {
+          "question": "Why are hazard pointers necessary when managing memory in a lock-free LSM-Tree?",
+          "answer": "They track which threads are currently reading specific memtables or SSTable references, ensuring memory is only reclaimed after all concurrent reader threads have safely detached."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Skip Lists",
+        "Hazard Pointer Memory Reclamation",
+        "Write-Ahead Logging (WAL) Optimization"
+      ],
+      "confidence_score": 0.99,
+      "learned_at": "2026-11-29T00:39:29.941657+00:00",
+      "run_number": 5464
     }
   ]
 }
