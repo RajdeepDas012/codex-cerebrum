@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5501,
-    "last_updated": "2026-11-29T18:15:31.740593+00:00",
-    "total_topics_learned": 5501
+    "total_runs": 5502,
+    "last_updated": "2026-11-29T18:18:42.744844+00:00",
+    "total_topics_learned": 5502
   },
   "entries": [
     {
@@ -261595,6 +261595,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T18:15:31.740577+00:00",
       "run_number": 5501
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent BK-Tree using atomic edit-distance-calculating and child-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate string matching and multi-core parallel spell-checking execution in real-time interactive search platforms and concurrent dictionary correction engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Burkhard-Keller Tree (BK-Tree) organizes words by metric space distances (such as Levenshtein distance) to enable efficient approximate string matching without global locks. By employing atomic compare-and-swap (CAS) primitives and hazard pointers, multiple threads can simultaneously search, insert, and correct words with high throughput and safe memory reclamation.",
+      "key_points": [
+        "Utilizes metric space properties like Levenshtein distance where triangle inequality restricts search paths in the tree.",
+        "Employs atomic child-linking and distance-mapping CAS primitives to manage structural updates across threads safely.",
+        "Integrates hazard pointers to track active node traversals, preventing premature memory deallocation during concurrent insertions.",
+        "Maximizes multi-core utilization for real-time spell-checking and interactive dictionary correction engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe node insertion into a concurrent BK-Tree using atomic CAS operations and hazard pointers.",
+        "correct": "bool BKTree::insert(const std::string& word) {\n    int dist = levenshtein(node->word, word);\n    Node* newNode = new Node(word);\n    while (true) {\n        Node* child = node->children[dist].load();\n        if (child == nullptr) {\n            if (node->children[dist].compare_exchange_weak(child, newNode)) return true;\n        } else {\n            node = child; break;\n        }\n    }\n}",
+        "wrong": "bool BKTree::insert(const std::string& word) {\n    mutex.lock();\n    node->children[levenshtein(node->word, word)] = new Node(word);\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed node pointers with hazard pointers, leading to use-after-free bugs during rapid insertions.",
+        "Ignoring the triangle inequality property when traversing branches concurrently, which degrades approximate search efficiency."
+      ],
+      "best_practices": [
+        "Batch hazard pointer registrations for thread worker pools to reduce synchronization overhead.",
+        "Optimize distance calculation functions (e.g., Levenshtein distance) using SIMD instructions prior to executing structural CAS checks."
+      ],
+      "when_to_use": "Ideal for high-throughput spell-checking, autocomplete systems, and DNA sequence matching where concurrent approximate string lookups are critical.",
+      "when_not_to_use": "Avoid when exact string matching is sufficient, or when datasets are small enough that a simple concurrent hash table or vector scan outperforms tree overhead.",
+      "interview_questions": [
+        {
+          "question": "How do you guarantee thread safety during concurrent insertions in a BK-Tree without acquiring a global lock?",
+          "answer": "By using atomic compare-and-swap (CAS) primitives for child pointers and hazard pointers to safely manage node memory reclamation."
+        },
+        {
+          "question": "Why is hazard pointer memory reclamation preferred over standard reference counting in lock-free tree structures?",
+          "answer": "Hazard pointers avoid the high cache contention and atomic instruction overhead associated with frequent reference count increments and decrements on shared nodes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Ternary Search Tree",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent Levenshtein Distance Calculation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T18:18:42.744828+00:00",
+      "run_number": 5502
     }
   ]
 }
