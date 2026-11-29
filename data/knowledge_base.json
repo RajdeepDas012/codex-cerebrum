@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5471,
-    "last_updated": "2026-11-29T01:01:48.843089+00:00",
-    "total_topics_learned": 5471
+    "total_runs": 5472,
+    "last_updated": "2026-11-29T01:04:59.755722+00:00",
+    "total_topics_learned": 5472
   },
   "entries": [
     {
@@ -260174,6 +260174,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T01:01:48.843071+00:00",
       "run_number": 5471
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Interval Tree using atomic node-overlapping and endpoint-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput temporal range querying and multi-core parallel event scheduling execution in real-time financial trading platforms and concurrent time-interval management engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the engineering of a lock-free concurrent Interval Tree leveraging atomic Compare-And-Swap (CAS) primitives and hazard pointers. It enables high-throughput, multi-core safe temporal range queries and interval updates without traditional blocking locks.",
+      "key_points": [
+        "Utilizes atomic node-overlapping and endpoint-updating CAS primitives to safely modify interval nodes under high contention.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safely free nodes reclaimed during concurrent mutations.",
+        "Optimizes multi-core parallel event scheduling and temporal range lookups for real-time financial trading applications.",
+        "Maintains structural invariants without global locks, maximizing throughput and minimizing tail latencies."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic CAS-based interval insertion and hazard pointer protection.",
+        "correct": "bool insert_interval(Node*& root, Interval val) {\n    Node* newNode = new Node(val);\n    while (true) {\n        Node* curr = hazard_protect(root);\n        if (cas(&root, curr, newNode)) {\n            release_hazard();\n            return true;\n        }\n        release_hazard();\n    }\n}",
+        "wrong": "bool insert_interval(Node*& root, Interval val) {\n    mutex.lock();\n    root = insert_recursive(root, val);\n    mutex.unlock();\n}\n// Fails to be lock-free and introduces lock contention overhead."
+      },
+      "common_mistakes": [
+        "Failing to protect traversal pointers with hazard pointers, leading to use-after-free race conditions during concurrent deletions.",
+        "Neglecting the ABA problem when updating interval boundaries with standard scalar CAS operations."
+      ],
+      "best_practices": [
+        "Always register threads and acquire hazard pointers prior to traversing lock-free tree nodes.",
+        "Batch memory deallocations via deferred reclamation queues to reduce synchronization overhead."
+      ],
+      "when_to_use": "Use when multiple threads require concurrent, high-throughput insertions, deletions, and overlapping range queries on temporal data structures.",
+      "when_not_to_use": "Avoid in single-threaded environments or systems with low concurrency where standard blocking interval trees offer simpler maintenance and better spatial locality.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions in a lock-free interval tree?",
+          "answer": "Hazard pointers allow threads to temporarily announce which node they are accessing, preventing other threads from reclaiming or freeing that memory until the traversal or mutation completes."
+        },
+        {
+          "question": "Why is standard CAS insufficient for updating interval tree node endpoints under heavy contention?",
+          "answer": "Standard CAS can suffer from the ABA problem where a node's value changes from A to B and back to A, tricking the CAS into succeeding despite hidden structural modifications."
+        }
+      ],
+      "related_topics": [
+        "Priority Search Trees",
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Concurrent Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T01:04:59.755703+00:00",
+      "run_number": 5472
     }
   ]
 }
