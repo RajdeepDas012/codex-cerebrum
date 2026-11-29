@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5461,
-    "last_updated": "2026-11-29T00:29:40.344544+00:00",
-    "total_topics_learned": 5461
+    "total_runs": 5462,
+    "last_updated": "2026-11-29T00:33:07.539327+00:00",
+    "total_topics_learned": 5462
   },
   "entries": [
     {
@@ -259698,6 +259698,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T00:29:40.344526+00:00",
       "run_number": 5461
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip List using atomic forward-pointer-swapping and tower-height-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookup and multi-core parallel sorted map execution in real-time in-memory database indexing engines and concurrent cache storage platforms",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip list utilizes atomic compare-and-swap (CAS) primitives and hazard pointers to maintain probabilistic logarithmic search depths across multiple levels without using coarse-grained locks. This design enables high-throughput ordered key-value operations and parallel sorted map execution, making it ideal for low-latency in-memory database indexing engines and concurrent cache storage platforms.",
+      "key_points": [
+        "Uses probabilistic multi-level node towers to achieve $O(\\log n)$ search, insertion, and deletion complexity lock-free.",
+        "Relies on atomic forward-pointer-swapping via CAS operations to link and unlink nodes safely across concurrent threads.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safely reclaim memory of deleted nodes once all reader threads release reference protection.",
+        "Executes logical deletions by marking nodes with a deletion flag before physically unlinking them from upper and lower tower levels."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic forward pointer CAS swapping for thread-safe node insertion in a lock-free skip list level.",
+        "correct": "bool insert_level(Node* pred, Node* succ, Node* new_node, int level) {\n    new_node->next[level].store(succ, std::memory_order_relaxed);\n    return pred->next[level].compare_exchange_strong(succ, new_node, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool insert_level_wrong(Node* pred, Node* succ, Node* new_node, int level) {\n    pred->next[level] = new_node;\n    new_node->next[level] = succ;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle logical deletion marks on successor nodes before attempting to insert new pointers, leading to lost updates.",
+        "Neglecting hazard pointer registration for traversal paths, resulting in use-after-free bugs during concurrent memory reclamation."
+      ],
+      "best_practices": [
+        "Ensure memory ordering constraints are tightly managed, using acquire-release semantics for atomic pointer updates and relaxed loads where safety permits.",
+        "De-couple logical deletion from physical node removal so concurrent search operations can gracefully bypass marked nodes."
+      ],
+      "when_to_use": "Use when building high-throughput, ordered key-value structures that experience heavy concurrent read and write contention across many CPU cores.",
+      "when_not_to_use": "Avoid when memory overhead per node for multiple forward pointers is critical or when simple single-threaded sorted collections suffice.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when performing atomic pointer-swapping in a lock-free skip list?",
+          "answer": "By pairing pointers with version tags, using epoch-based memory management, or employing hazard pointers to ensure nodes are not reused while active threads hold references to them."
+        },
+        {
+          "question": "What is the purpose of logical deletion marks in a concurrent lock-free skip list?",
+          "answer": "Logical deletion marks set a bit on the forward pointer to signify that a node is pending removal, allowing concurrent search traversals to safely bypass it before physical unlinking is completed."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free RCU Hash Map",
+        "Hazard Pointers",
+        "Lock-Free Bounded MPMC Queue"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T00:33:07.539308+00:00",
+      "run_number": 5462
     }
   ]
 }
