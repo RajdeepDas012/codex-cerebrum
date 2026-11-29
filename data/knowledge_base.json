@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5499,
-    "last_updated": "2026-11-29T18:09:09.615439+00:00",
-    "total_topics_learned": 5499
+    "total_runs": 5500,
+    "last_updated": "2026-11-29T18:12:20.536011+00:00",
+    "total_topics_learned": 5500
   },
   "entries": [
     {
@@ -261501,6 +261501,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-11-29T18:09:09.615422+00:00",
       "run_number": 5499
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent TST (Ternary Search Tree) using atomic ternary-branching and node-allocating CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix dictionary searching and multi-core parallel autocomplete execution in real-time search engine platforms and concurrent spell-checking engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent Ternary Search Tree that supports lock-free insertions and prefix searches using atomic compare-and-swap operations and hazard pointers for safe memory management. It is crucial for high-performance multi-threaded search engines and autocomplete systems where memory overhead of standard Tries must be minimized while maintaining thread safety.",
+      "key_points": [
+        "Utilizes atomic ternary-branching (low, equal, high child pointers) combined with compare-and-swap (CAS) primitives to avoid lock contention.",
+        "Employs hazard pointers to track active node traversals and safely reclaim memory without race conditions during concurrent updates.",
+        "Maintains space efficiency compared to standard multi-way tries by structuring nodes like binary search trees based on character values.",
+        "Enables high-throughput concurrent string insertion and prefix-based retrieval for real-time autocomplete and spell-checking."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic updating of child pointers in a lock-free TST node using CAS primitives.",
+        "correct": "bool update_child(std::atomic<Node*>& child_ptr, Node* expected, Node* desired) {\n    return child_ptr.compare_exchange_strong(expected, desired, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "Node* update_child(std::atomic<Node*>& child_ptr, Node* desired) {\n    Node* current = child_ptr.load();\n    child_ptr.store(desired);\n    return current;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed nodes with hazard pointers, leading to use-after-free vulnerabilities when another thread deletes a node.",
+        "Using sequential consistency everywhere instead of carefully tuned memory ordering (acquire-release), degrading multi-core scalability."
+      ],
+      "best_practices": [
+        "Integrate a robust hazard pointer domain or epoch-based garbage collection to manage node lifetimes safely.",
+        "Minimize node size by packing flags and character payloads together to optimize cache locality during deep tree traversals."
+      ],
+      "when_to_use": "Use when building multi-threaded dictionaries, search engine autocomplete systems, or real-time spell-checkers requiring high read/write concurrency over string keys.",
+      "when_not_to_use": "Avoid when memory overhead of dynamic node allocation is strictly constrained, or when simple hash maps suffice due to the absence of prefix-search requirements.",
+      "interview_questions": [
+        {
+          "question": "How do you handle node reclamation safely in a lock-free Ternary Search Tree without causing use-after-free bugs?",
+          "answer": "By implementing hazard pointers that threads register before traversing or reading a node reference, deferring physical deallocation until no active hazard pointers reference the targeted node."
+        },
+        {
+          "question": "Why use a Ternary Search Tree instead of a standard Trie in concurrent string search applications?",
+          "answer": "TSTs consume significantly less memory than standard multi-way tries because nodes only store up to three pointers (low, equal, high) regardless of the alphabet size, while still supporting fast prefix-based operations."
+        }
+      ],
+      "related_topics": [
+        "lock-free concurrent Trie",
+        "hazard pointer memory reclamation",
+        "lock-free suffix tree"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-11-29T18:12:20.535993+00:00",
+      "run_number": 5500
     }
   ]
 }
