@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5467,
-    "last_updated": "2026-11-29T00:49:04.899842+00:00",
-    "total_topics_learned": 5467
+    "total_runs": 5468,
+    "last_updated": "2026-11-29T00:52:16.109011+00:00",
+    "total_topics_learned": 5468
   },
   "entries": [
     {
@@ -259984,6 +259984,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T00:49:04.899824+00:00",
       "run_number": 5467
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Priority Search Tree using atomic coordinate-pairing and priority-sorting CAS primitives alongside hazard pointer memory reclamation for high-throughput orthogonal range querying and multi-core parallel spatial database execution in real-time geographic information systems and concurrent GIS mapping engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Priority Search Tree combines a search tree structure ordered by one coordinate with a priority heap ordered by another coordinate to support efficient orthogonal range searching. By utilizing atomic CAS primitives for coordinate-pairing and priority-sorting alongside hazard pointers, it ensures safe, lock-free memory reclamation and high throughput in multi-core spatial database systems.",
+      "key_points": [
+        "Merges properties of a binary search tree (for x-coordinates) and a heap (for y-coordinates or priorities) to handle two-dimensional queries efficiently.",
+        "Employs atomic coordinate-pairing and priority-sorting Compare-And-Swap (CAS) primitives to guarantee thread-safe node insertions and structural modifications without traditional locking overhead.",
+        "Utilizes hazard pointers for safe memory management, preventing premature reclamation of nodes concurrently accessed by other threads.",
+        "Optimized for multi-core parallel spatial database execution, enabling real-time orthogonal range querying in high-throughput GIS environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic node insertion mechanism using hazard pointers for safe memory reclamation in a lock-free Priority Search Tree.",
+        "correct": "void insert_node(ConcurrentPrioritySearchTree* pst, Node* new_node) {\n    HazardPointer hp;\n    while (true) {\n        Node* root = hp.protect(&pst->root);\n        if (cas_coordinate_pair(&pst->root, root, new_node)) {\n            break;\n        }\n    }\n    hp.clear();\n}",
+        "wrong": "void insert_node(ConcurrentPrioritySearchTree* pst, Node* new_node) {\n    // Missing hazard pointer protection and lock-free retry loop\n    pst->root = new_node;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed nodes with hazard pointers, leading to severe use-after-free race conditions during structural updates.",
+        "Applying standard blocking synchronization mechanisms (like mutexes) within the CAS loops, which degrades the concurrent scaling and defeats the purpose of lock-free design."
+      ],
+      "best_practices": [
+        "Always wrap shared pointer dereferences in hazard pointer protection domains before evaluating conditions or traversing children.",
+        "Keep atomic operation retry loops concise and bound to avoid potential starvation under extremely high contention scenarios."
+      ],
+      "when_to_use": "Ideal for high-throughput spatial databases, real-time GIS mapping engines, and multi-threaded systems requiring frequent orthogonal range queries under heavy concurrent access.",
+      "when_not_to_use": "Avoid when memory overhead is strictly constrained or when workloads consist primarily of single-threaded batch updates where simpler sequential data structures perform better.",
+      "interview_questions": [
+        {
+          "question": "How does a Priority Search Tree differ from a standard binary search tree in handling multi-dimensional data?",
+          "answer": "It structures data on one dimension using a binary search tree ordering and a second dimension using heap ordering, allowing efficient orthogonal range queries (e.g., finding all points within a given [x1, x2] and [y1, y2] bounding box)."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free Priority Search Tree?",
+          "answer": "Hazard pointers safely manage dynamic memory reclamation in lock-free structures by tracking which nodes threads are actively reading, preventing them from being freed while other threads traverse or modify adjacent pointers."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointer Memory Reclamation",
+        "Lock-Free Concurrent Data Structures",
+        "Orthogonal Range Searching"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T00:52:16.108993+00:00",
+      "run_number": 5468
     }
   ]
 }
