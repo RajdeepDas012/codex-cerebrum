@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5502,
-    "last_updated": "2026-11-29T18:18:42.744844+00:00",
-    "total_topics_learned": 5502
+    "total_runs": 5503,
+    "last_updated": "2026-11-29T23:52:44.638716+00:00",
+    "total_topics_learned": 5503
   },
   "entries": [
     {
@@ -261642,6 +261642,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-29T18:18:42.744828+00:00",
       "run_number": 5502
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Spatial Trie using atomic morton-code-encoding and bit-interleaving CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional point indexing and multi-core parallel spatial partitioning execution in real-time location tracking platforms and concurrent geographic information systems",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a concurrent spatial trie that leverages Morton codes and atomic Compare-And-Swap (CAS) primitives to index multi-dimensional points without locks. By combining bit-interleaving techniques with hazard pointers for safe memory reclamation, it delivers ultra-high throughput and predictable latency for real-time geographic data processing across multiple CPU cores.",
+      "key_points": [
+        "Utilizes Morton codes (Z-order curves) to linearize multi-dimensional coordinates into a single 1D bit sequence.",
+        "Employs atomic bit-interleaving and CAS primitives to manage structural trie mutations without global locks.",
+        "Integrates hazard pointers to safely track and reclaim memory reclaimed during concurrent node splitting and deletion.",
+        "Optimizes spatial range queries and nearest-neighbor lookups for multi-core parallel execution environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic insertion of a spatial point using Morton-encoded keys and hazard pointers.",
+        "correct": "bool insert_spatial_point(SpatialTrieNode* root, double x, double y, void* value) {\n    uint64_t morton_code = interleave_bits(encode_fixed_point(x), encode_fixed_point(y));\n    HazardPointerGuard hp;\n    while (true) {\n        SpatialTrieNode* curr = hp.protect(root);\n        // Traverse and perform atomic CAS to insert node\n        if (try_atomic_insert(curr, morton_code, value)) return true;\n    }\n}",
+        "wrong": "bool insert_spatial_point(SpatialTrieNode* root, double x, double y, void* value) {\n    std::lock_guard<std::mutex> lock(global_mutex);\n    root->insert_unsafe(x, y, value);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect dynamically allocated child pointers with hazard pointers before reading, leading to ABA problems and use-after-free bugs.",
+        "Using floating-point arithmetic directly inside bit-interleaving functions without fixed-point quantization, causing non-monotonic spatial orderings."
+      ],
+      "best_practices": [
+        "Pre-compute Morton codes using fast hardware bit-manipulation instructions (e.g., PDEP/PEXT on modern x86 architectures) to reduce overhead.",
+        "Batch hazard pointer retirements to amortize the cost of scanning active thread protection lists."
+      ],
+      "when_to_use": "Use this when building high-frequency location-based services or geographic information systems requiring lock-free concurrent writes and multi-dimensional spatial queries.",
+      "when_not_to_use": "Avoid when data density is extremely low or when working in environments lacking native atomic primitives or double-word CAS support.",
+      "interview_questions": [
+        {
+          "question": "How do Morton codes assist in concurrent spatial indexing?",
+          "answer": "Morton codes map multi-dimensional coordinates into a 1D linear order while preserving spatial locality, allowing spatial partitioning trees to behave similarly to standard lexicographical tries."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard garbage collection in lock-free spatial tries?",
+          "answer": "Hazard pointers provide deterministic, low-latency memory reclamation without the unpredictable pause times of tracing garbage collectors, which is critical for real-time systems."
+        }
+      ],
+      "related_topics": [
+        "Lock-free R-Trees",
+        "Concurrent Quadtrees",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T23:52:44.638697+00:00",
+      "run_number": 5503
     }
   ]
 }
