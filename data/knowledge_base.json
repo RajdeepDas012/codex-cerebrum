@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5474,
-    "last_updated": "2026-11-29T08:33:17.679703+00:00",
-    "total_topics_learned": 5474
+    "total_runs": 5475,
+    "last_updated": "2026-11-29T08:36:28.513753+00:00",
+    "total_topics_learned": 5475
   },
   "entries": [
     {
@@ -260316,6 +260316,55 @@
       "confidence_score": 0.98,
       "learned_at": "2026-11-29T08:33:17.679681+00:00",
       "run_number": 5474
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Radix Tree using atomic edge-splitting and node-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix-based IP routing and multi-core parallel string key-value storage execution in real-time network routing platforms and concurrent in-memory database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Radix Tree provides high-throughput, thread-safe prefix-based lookups and modifications without utilizing traditional coarse-grained or fine-grained locks. By leveraging atomic compare-and-swap (CAS) operations for structural modifications such as edge-splitting and node-merging, alongside hazard pointers for safe memory reclamation, it eliminates thread contention and deadlocks in multi-core network routing and in-memory key-value stores.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives to implement lock-free edge-splitting and node-merging operations safely across multiple concurrent threads.",
+        "Employs hazard pointers to track active thread references to specific tree nodes, preventing premature deallocation and eliminating ABA-related memory corruption risks.",
+        "Maximizes query performance for prefix-based operations, making it optimal for high-speed IP routing table lookups and hierarchical string namespace lookups.",
+        "Guarantees progress properties such as lock-freedom or wait-freedom under high contention without blocking thread execution during node traversal and mutation."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic CAS loop pattern used for lock-free pointer updates on Radix Tree nodes",
+        "correct": "bool update_child_pointer(std::atomic<Node*>& current_child, Node* expected_node, Node* new_node) {\n    return current_child.compare_exchange_strong(expected_node, new_node, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "Node* child = current_child.load();\n// Missing CAS check allowing race conditions if another thread modifies the child pointer here\ncurrent_child = new_node;"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate traversal nodes with hazard pointers, leading to use-after-free bugs when another thread structurally modifies or deletes the subtree.",
+        "Neglecting the ABA problem during node updates, which can be mitigated by tagging pointers or using hazard pointer validation frameworks.",
+        "Using incorrect memory ordering constraints (e.g., sequentially consistent everywhere instead of acquire-release semantics), degrading overall concurrent throughput."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection before dereferencing any shared node pointer during tree traversal.",
+        "Keep critical sections inside atomic loops small and avoid complex computations inside CAS retry loops.",
+        "Batch retired memory nodes and reclaim them via epoch-based or hazard-pointer-driven deferred deletion queues to reduce allocator overhead."
+      ],
+      "when_to_use": "Ideal for high-throughput, multi-threaded networking components like IP routing tables or large in-memory databases requiring ultra-fast string prefix lookups with heavy concurrent read-write contention.",
+      "when_not_to_use": "Avoid when memory footprint is extremely constrained and simplicity is prioritized over raw multi-core throughput, as lock-free data structures introduce code complexity and memory overhead.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and safe memory reclamation in a lock-free Radix Tree?",
+          "answer": "Hazard pointers allow threads to publish which nodes they are currently reading. When a node is unlinked by a CAS operation, it cannot be immediately freed; it is retired to a local list and only freed when no other thread has a hazard pointer referencing it."
+        },
+        {
+          "question": "What happens if two concurrent threads attempt to split the same edge in a lock-free Radix Tree simultaneously?",
+          "answer": "One thread's CAS operation will succeed in replacing the target edge pointer, while the other thread's CAS will fail due to a mismatch with the expected pointer value. The failing thread must reload the current state, re-evaluate the edge, and retry its operation."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bw-Tree",
+        "Concurrent Trie",
+        "Hazard Pointers and Memory Reclamation"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-11-29T08:36:28.513732+00:00",
+      "run_number": 5475
     }
   ]
 }
