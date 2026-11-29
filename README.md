@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5459** |
-| Last Updated | `2026-11-29T00:23:01.611895+00:00` |
-| Dataset Size | `5459 entries` |
+| Total Topics Learned | **5460** |
+| Last Updated | `2026-11-29T00:26:12.548261+00:00` |
+| Dataset Size | `5460 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4006 |
+| data-structures | 4007 |
 | algorithms | 351 |
 | trading-strategies | 228 |
 | crypto-blockchain | 218 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Octree using atomic node-allocating and voxel-subdividing CAS primitives alongside hazard pointer memory reclamation for high-throughput 3D volume querying and multi-core parallel spatial partitioning execution in real-time voxel-based game engines and concurrent volumetric rendering pipelines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial range queries and multi-core parallel multi-dimensional indexing execution in real-time geographic information systems and concurrent spatial database engines`
 - `Implementation of a lock-free thread-safe concurrent K-d Tree using atomic bounding-box-splitting and point-inserting CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searching and multi-core parallel spatial indexing execution in real-time recommendation systems and concurrent geospatial databases`
 - `Implementation of a lock-free thread-safe concurrent RCU (Read-Copy Update) Hash Map using atomic pointer-swapping and epoch-based memory reclamation primitives for high-throughput read-heavy key-value lookups and multi-core parallel in-memory caching execution in real-time microservice gateway platforms and concurrent database connection routing engines`
 - `Implementation of a lock-free thread-safe concurrent BK-Tree using atomic node-linking and distance-bounding CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate string matching and multi-core parallel spell-checking execution in real-time dictionary search platforms and concurrent fuzzy-search indexing engines`
-- `Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-node-linking and node-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput range-scans and multi-core parallel sorted index execution in real-time transactional database systems and concurrent storage engines`
 
 <!-- STATS_END -->
 
