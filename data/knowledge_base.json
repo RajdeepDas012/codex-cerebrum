@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5493,
-    "last_updated": "2026-11-29T17:50:01.035950+00:00",
-    "total_topics_learned": 5493
+    "total_runs": 5494,
+    "last_updated": "2026-11-29T17:53:12.441273+00:00",
+    "total_topics_learned": 5494
   },
   "entries": [
     {
@@ -261219,6 +261219,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-11-29T17:50:01.035930+00:00",
       "run_number": 5493
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range-scan querying and multi-core parallel sorted index execution in real-time relational database management systems and concurrent transactional storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B+ Tree utilizes atomic primitives such as Compare-And-Swap (CAS) for node splitting and leaf linking, combined with hazard pointers for safe memory management, to enable high-throughput range queries and sorted index operations. This design eliminates locking overhead and thread contention, making it ideal for multi-core relational database systems and transactional storage engines.",
+      "key_points": [
+        "Employs atomic leaf-linking and node-splitting CAS operations to safely modify tree structure without mutual exclusion locks.",
+        "Uses hazard pointers to track active threads accessing specific nodes, preventing premature memory reclamation and ABA problems.",
+        "Maintains sorted key-value pairs across leaf nodes connected via forward pointers to maximize efficiency during range-scan queries.",
+        "Optimizes multi-core parallel sorted index execution to scale throughput linearly with hardware thread counts in transactional storage engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic node split and hazard pointer protection pattern in a concurrent B+ Tree node insertion",
+        "correct": "bool insert_key(Node* parent, Key k, Value v) {\n    HazardPointerGuard guard;\n    Node* leaf = guard.protect(find_leaf(k));\n    while (leaf->is_full()) {\n        Node* new_node = allocate_node();\n        if (atomic_compare_and_swap(&leaf->right, leaf->next, new_node)) {\n            split_nodes(leaf, new_node);\n            break;\n        }\n    }\n    return atomic_insert(leaf, k, v);\n}",
+        "wrong": "bool insert_key_bad(Node* leaf, Key k, Value v) {\n    if (leaf->is_full()) {\n        Node* new_node = new Node();\n        leaf->next = new_node; // Non-atomic update causes data races\n    }\n    leaf->keys.push_back(k); // Unprotected concurrent modification\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect read operations with hazard pointers, leading to use-after-free bugs when another thread splits or deletes a node.",
+        "Ignoring the ABA problem on pointer-based atomic operations, which can result in corrupted tree topologies during concurrent modifications."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection before traversing down to child nodes or leaf pointers during concurrent lookups and updates.",
+        "Batch memory reclamation requests using hazard pointer retired lists to amortize the overhead of safe node deletion."
+      ],
+      "when_to_use": "Use this when building high-performance, low-latency relational databases or in-memory storage engines that require massive concurrent read-write scaling and efficient range queries.",
+      "when_not_to_use": "Avoid this for simple applications or low-concurrency environments where standard mutex-locked trees or simpler concurrent skip lists provide sufficient performance with significantly less implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free errors in a lock-free B+ Tree?",
+          "answer": "Hazard pointers allow a thread to announce which node it is currently accessing. Memory reclamation mechanisms check these announcements and defer freeing any node until no thread holds an active hazard pointer referencing it."
+        },
+        {
+          "question": "Why are atomic leaf-linking and node-splitting primitives necessary for range-scans in a lock-free B+ Tree?",
+          "answer": "They ensure that reader threads traversing leaf nodes via sibling pointers can safely observe newly split nodes without acquiring locks, guaranteeing consistent and complete range-scan results even under heavy concurrent writes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "Hazard Pointer Memory Management",
+        "Concurrent B-Tree Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-29T17:53:12.441256+00:00",
+      "run_number": 5494
     }
   ]
 }
