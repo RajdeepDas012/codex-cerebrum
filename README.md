@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5524** |
-| Last Updated | `2026-11-30T07:48:51.621445+00:00` |
-| Dataset Size | `5524 entries` |
+| Total Topics Learned | **5525** |
+| Last Updated | `2026-11-30T07:52:02.963835+00:00` |
+| Dataset Size | `5525 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4061 |
+| data-structures | 4062 |
 | algorithms | 357 |
 | trading-strategies | 228 |
 | crypto-blockchain | 220 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B-Plus Tree using atomic node-splitting and leaf-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput range querying and multi-core parallel indexed search execution in real-time database management systems and concurrent transactional storage engines`
 - `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-balancing and rotation-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic search tree operations and multi-core parallel dynamic set execution in real-time in-memory caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Aho-Corasick Automaton using atomic failure-link-updating and state-transition CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-pattern string matching and multi-core parallel intrusion detection execution in real-time cybersecurity packet inspection platforms and concurrent malware scanning engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-shifting and run-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient probabilistic set membership and multi-core parallel approximate querying execution in real-time database caching platforms and concurrent storage engine indexing engines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-splitting and child-re-inserting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel geometric range querying execution in real-time geographic information systems and concurrent spatial database engines`
-- `Implementation of a lock-free thread-safe concurrent Skip Graph using atomic peer-linking and neighbor-routing CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed lookup and multi-core parallel decentralized routing execution in real-time peer-to-peer overlay networks and concurrent distributed hash table engines`
 
 <!-- STATS_END -->
 
