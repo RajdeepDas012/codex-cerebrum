@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5528,
-    "last_updated": "2026-11-30T08:01:40.869269+00:00",
-    "total_topics_learned": 5528
+    "total_runs": 5529,
+    "last_updated": "2026-11-30T08:04:52.398159+00:00",
+    "total_topics_learned": 5529
   },
   "entries": [
     {
@@ -262873,6 +262873,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-30T08:01:40.869243+00:00",
       "run_number": 5528
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Wavelet Tree using atomic bitmap-splitting and rank-selecting CAS primitives alongside hazard pointer memory reclamation for high-throughput compressed text indexing and multi-core parallel range frequency query execution in real-time genomic sequence analysis platforms and concurrent bioinformatics search engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design and implementation of a lock-free, concurrent Wavelet Tree utilizing atomic bit manipulations and hazard pointers. It enables high-throughput compressed text indexing and parallel range frequency queries without traditional blocking synchronization, making it ideal for multi-core bioinformatics and genomic platforms.",
+      "key_points": [
+        "Utilizes atomic bitmap-splitting and rank-selecting Compare-And-Swap (CAS) primitives for lock-free node mutation.",
+        "Employs hazard pointer memory reclamation to safely manage dynamic tree node allocations without blocking garbage collection bottlenecks.",
+        "Enables high-throughput compressed text indexing and parallel multi-core range frequency query execution.",
+        "Maintains thread safety and low latency across concurrent insertions, updates, and complex queries in large-scale datasets."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic updating and rank selection pattern for a concurrent wavelet tree node.",
+        "correct": "bool updateBitmapNode(std::atomic<uint64_t>& bitmap, uint64_t mask, HazardPointerGuard& guard) {\n    uint64_t current = bitmap.load(std::memory_order_relaxed);\n    do {\n        uint64_t updated = current | mask;\n        if (bitmap.compare_exchange_weak(current, updated, std::memory_order_release, std::memory_order_relaxed)) {\n            return true;\n        }\n    } while (true);\n}",
+        "wrong": "bool updateBitmapNode(uint64_t& bitmap, uint64_t mask) {\n    bitmap |= mask; // Missing atomics and CAS loop, causing severe race conditions in multi-threaded environments.\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to properly manage hazard pointers during aggressive node restructuring, leading to use-after-free bugs.",
+        "Using sequential consistency across all atomic operations instead of appropriately relaxed memory orders where strict synchronization is unnecessary."
+      ],
+      "best_practices": [
+        "Isolate hazard pointer registration scopes to ensure threads immediately unregister references when exiting critical traversal paths.",
+        "Leverage hardware-accelerated population count (popcount) instructions to optimize rank-selecting operations within bitmaps."
+      ],
+      "when_to_use": "Use when building high-performance bioinformatics pipelines or search engines requiring concurrent, space-efficient text indexing and frequent range frequency queries on multi-core systems.",
+      "when_not_to_use": "Avoid when memory overhead of atomic metadata and hazard pointer tracking outweighs the performance gains of lock-free concurrency, or for simple non-concurrent datasets.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent memory reclamation issues in a lock-free wavelet tree?",
+          "answer": "Hazard pointers allow threads to publish a pointer they are currently accessing so that other threads know not to free or reclaim that memory node until the accessing thread has safely unlinked and detached its reference."
+        },
+        {
+          "question": "Why are atomic bitmap-splitting and rank-selecting primitives crucial for concurrent wavelet trees?",
+          "answer": "They allow multiple threads to traverse, query, and modify compressed tree nodes simultaneously without acquiring global locks, significantly increasing scalability on multi-core processors."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Lock-Free Memory Management",
+        "Compressed Suffix Arrays and Burrows-Wheeler Transform",
+        "Concurrent Succinct Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-30T08:04:52.398137+00:00",
+      "run_number": 5529
     }
   ]
 }
