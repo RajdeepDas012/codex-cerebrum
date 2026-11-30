@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5508,
-    "last_updated": "2026-11-30T00:09:04.607611+00:00",
-    "total_topics_learned": 5508
+    "total_runs": 5509,
+    "last_updated": "2026-11-30T00:12:16.793463+00:00",
+    "total_topics_learned": 5509
   },
   "entries": [
     {
@@ -261925,6 +261925,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-30T00:09:04.607590+00:00",
       "run_number": 5508
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic min-pointer-updating and root-list-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput decrease-key operations and multi-core parallel shortest path execution in real-time network routing engines and concurrent graph algorithm dispatchers",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a non-blocking concurrent Fibonacci Heap utilizing atomic Compare-And-Swap (CAS) operations for pointer manipulation and root list modifications, paired with hazard pointers to guarantee safe memory reclamation. It enables high-performance parallel graph algorithms like Dijkstra's shortest path by offering amortized O(1) time complexity for decrease-key and insert operations without traditional mutual exclusion locks.",
+      "key_points": [
+        "Utilizes atomic min-pointer-updating and root-list-splicing CAS primitives to eliminate lock contention during concurrent insertions and node extractions.",
+        "Employs hazard pointers to track thread-local node access, safely deferring memory deallocation and avoiding the ABA problem during structural rearrangements.",
+        "Optimizes multi-core parallel shortest path execution in real-time network routing engines by allowing concurrent decrease-key operations.",
+        "Maintains lazy consolidation structures atomically to distribute the workload of tree restructuring across multiple processing threads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic root list splicing using a CAS loop pattern with hazard pointers in a concurrent Fibonacci Heap.",
+        "correct": "void insert_node(std::atomic<Node*>& root_list, Node* new_node, HazardPointer& hp) {\n    while(true) {\n        Node* old_head = root_list.load(std::atomic_order_relaxed);\n        hp.protect(old_head);\n        if (root_list.load() != old_head) continue;\n        new_node->right = old_head;\n        if (root_list.compare_exchange_weak(old_head, new_node)) {\n            hp.clear();\n            break;\n        }\n    }\n}",
+        "wrong": "void insert_node(Node*& root_list, Node* new_node) {\n    mutex.lock();\n    new_node->right = root_list;\n    root_list = new_node;\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed child and sibling pointers with hazard pointers, leading to use-after-free race conditions during heap consolidation.",
+        "Attempting to perform structural consolidation globally without partitioning work, which creates massive contention bottlenecks on the global min-pointer CAS."
+      ],
+      "best_practices": [
+        "Isolate node deletion and memory reclamation into deferred retirement lists processed via thread-local hazard pointer guards.",
+        "Design atomic state flags within node headers to safely abort concurrent decrease-key operations if a node is simultaneously extracted."
+      ],
+      "when_to_use": "Use when implementing high-throughput concurrent graph algorithms like parallel Dijkstra or priority-based event schedulers where decrease-key performance is a primary bottleneck.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the massive implementation overhead of lock-free node pointer management outweighs the concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during atomic root-list splicing in a lock-free heap?",
+          "answer": "Hazard pointers protect specific nodes from being reclaimed and reused while a thread holds a reference, ensuring that an address cannot be recycled and spuriously pass a CAS validation."
+        },
+        {
+          "question": "Why is a standard binary heap often preferred over a Fibonacci heap despite the latter's superior theoretical complexity?",
+          "answer": "Fibonacci heaps have high constant factors and complex pointer overhead, making lock-free implementations notoriously difficult to write correctly and often slower in practice due to cache misses."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Priority Queues",
+        "Hazard Pointer Memory Management",
+        "Lock-Free Graph Traversal Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-30T00:12:16.793444+00:00",
+      "run_number": 5509
     }
   ]
 }
