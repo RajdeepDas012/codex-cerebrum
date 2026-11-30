@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5513,
-    "last_updated": "2026-11-30T00:25:04.149580+00:00",
-    "total_topics_learned": 5513
+    "total_runs": 5514,
+    "last_updated": "2026-11-30T00:28:15.756194+00:00",
+    "total_topics_learned": 5514
   },
   "entries": [
     {
@@ -262162,6 +262162,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-30T00:25:04.149560+00:00",
       "run_number": 5513
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and hash-bucketing CAS primitives alongside hazard pointer memory reclamation for high-throughput stream frequency estimation and multi-core parallel heavy-hitters detection execution in real-time network traffic monitoring platforms and concurrent big data analytics engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free Count-Min Sketch uses atomic Compare-And-Swap (CAS) primitives and hazard pointers to safely manage concurrent frequency updates across multiple hash-indexed matrix counters. It enables high-throughput, thread-safe stream frequency estimation and heavy-hitters detection without lock contention, making it ideal for real-time telemetry and network monitoring.",
+      "key_points": [
+        "Utilizes multi-hash functions to map data streams to a fixed-size 2D array of counters with sub-linear space bounds.",
+        "Employs atomic fetch-add or CAS primitives on individual counters to guarantee thread safety without global locks.",
+        "Integrates hazard pointers for safe memory management and reclamation in dynamic or resizable sketches.",
+        "Provides probabilistic frequency estimation bounded by error guarantees, balancing space complexity against accuracy."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic frequency incrementing in a Count-Min Sketch row using CAS loops.",
+        "correct": "#include <atomic>\n#include <vector>\n\nclass CMSketchRow {\n    std::vector<std::atomic<uint64_t>> table;\npublic:\n    explicit CMSketchRow(size_t width) : table(width) {\n        for(auto& val : table) val.store(0, std::memory_order_relaxed);\n    }\n    void increment(size_t index) {\n        uint64_t current = table[index].load(std::memory_order_relaxed);\n        while (!table[index].compare_exchange_weak(current, current + 1,\n            std::memory_order_relaxed, std::memory_order_relaxed));\n    }\n};",
+        "wrong": "void increment(size_t index) { table[index]++; }"
+      },
+      "common_mistakes": [
+        "Using non-atomic increments which leads to lost updates under high concurrency.",
+        "Failing to handle hash collisions properly, leading to severe overestimation of frequency metrics.",
+        "Neglecting memory ordering constraints, causing stale reads or improper synchronization across threads."
+      ],
+      "best_practices": [
+        "Use relaxed memory orderings for independent counter increments where sequential consistency is not strictly required.",
+        "Design hash functions with low collision rates and high dispersion characteristics across multi-core CPU architectures.",
+        "Pre-allocate the sketch matrix dimensions based on targeted error bounds and confidence parameters."
+      ],
+      "when_to_use": "Use when tracking frequencies or heavy hitters in high-throughput data streams across multiple concurrent threads where lock contention is prohibitive.",
+      "when_not_to_use": "Avoid when exact point queries are required without any estimation error or when dataset sizes are small enough to fit into exact counting maps.",
+      "interview_questions": [
+        {
+          "question": "How do you handle race conditions when multiple threads increment the same counter in a Count-Min Sketch?",
+          "answer": "By using atomic operations such as compare-and-swap (CAS) loops or atomic fetch-add primitives on individual table entries."
+        },
+        {
+          "question": "What is the trade-off between the width and depth of a Count-Min Sketch?",
+          "answer": "Width determines the accuracy bounds of frequency estimation (reducing collision error), while depth determines the probability of confidence that the error bound holds."
+        }
+      ],
+      "related_topics": [
+        "Bloom Filters",
+        "HyperLogLog",
+        "Lock-Free Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-30T00:28:15.756176+00:00",
+      "run_number": 5514
     }
   ]
 }
