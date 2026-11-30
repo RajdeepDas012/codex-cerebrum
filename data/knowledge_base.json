@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5525,
-    "last_updated": "2026-11-30T07:52:02.963835+00:00",
-    "total_topics_learned": 5525
+    "total_runs": 5526,
+    "last_updated": "2026-11-30T07:55:14.349352+00:00",
+    "total_topics_learned": 5526
   },
   "entries": [
     {
@@ -262732,6 +262732,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-30T07:52:02.963813+00:00",
       "run_number": 5525
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip List using atomic forward-pointer-cascading and tower-level-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookup and multi-core parallel sorted map execution in real-time in-memory databases and concurrent transactional storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Skip List achieves high-throughput ordered key-value operations by organizing nodes into multiple probabilistic layers connected via forward pointers. It utilizes atomic CAS primitives for pointer cascading and tower-level splicing, combined with hazard pointers for safe memory reclamation without locks.",
+      "key_points": [
+        "Uses probabilistic multi-level towers to achieve O(log n) search, insert, and delete performance comparable to balanced trees.",
+        "Employs atomic Compare-And-Swap (CAS) primitives for forward-pointer-cascading and tower-level-splicing without acquiring global or node-level locks.",
+        "Integrates hazard pointer memory reclamation to safely free deleted nodes while preventing use-after-free bugs in concurrent environments.",
+        "Delivers high-throughput sorted map execution suitable for multi-core parallel workloads in real-time in-memory databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic insertion mechanism for a lock-free skip list node using CAS primitives.",
+        "correct": "bool insert_node(Node* pred, Node* newNode, Node* succ, int level) {\n    newNode->next[level].store(succ, std::memory_order_relaxed);\n    return pred->next[level].compare_exchange_strong(succ, newNode, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool insert_node(Node* pred, Node* newNode, Node* succ, int level) {\n    pred->next[level] = newNode;\n    newNode->next[level] = succ;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to mark deleted nodes with a logical deletion bit before unlinking them physically, leading to race conditions during concurrent traversal.",
+        "Improper memory reclamation order where nodes are freed before all traversing threads have dropped their hazard pointers."
+      ],
+      "best_practices": [
+        "Always mark nodes logically deleted using a flag bit embedded in the pointer before executing physical unlinking CAS operations.",
+        "Utilize proper memory ordering semantics (acquire-release) to guarantee visibility of node fields across concurrent threads."
+      ],
+      "when_to_use": "Use when building high-performance in-memory databases or sorted key-value stores that require high concurrency, ordered range queries, and lock-free execution.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or low-memory environments where the overhead of multi-level towers and hazard pointers outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent ABA problems when performing atomic pointer updates in a lock-free skip list?",
+          "answer": "By embedding marked bits or version tags directly within the pointer references, or by utilizing hazard pointers that protect node lifecycles during CAS operations."
+        },
+        {
+          "question": "Why is logical deletion required prior to physical deletion in a concurrent skip list?",
+          "answer": "Logical deletion ensures that concurrent inserters or searchers immediately recognize a node is pending removal, preventing them from linking new nodes past an unlinked section."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-Plus Trees",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent Priority Queues and Skip Lists"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-11-30T07:55:14.349331+00:00",
+      "run_number": 5526
     }
   ]
 }
