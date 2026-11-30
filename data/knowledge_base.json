@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5515,
-    "last_updated": "2026-11-30T00:31:27.942396+00:00",
-    "total_topics_learned": 5515
+    "total_runs": 5516,
+    "last_updated": "2026-11-30T00:34:39.541634+00:00",
+    "total_topics_learned": 5516
   },
   "entries": [
     {
@@ -262258,6 +262258,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-30T00:31:27.942378+00:00",
       "run_number": 5515
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Interval Tree using atomic endpoint-updating and max-bounding CAS primitives alongside hazard pointer memory reclamation for high-throughput temporal range overlapping queries and multi-core parallel event scheduling execution in real-time calendar management systems and concurrent interval-based database indexing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Interval Tree that manages dynamic intervals and supports overlapping queries across multiple threads without locks. It utilizes atomic compare-and-swap (CAS) primitives and hazard pointers to safely handle concurrent node modifications and memory reclamation in high-performance environments.",
+      "key_points": [
+        "Utilizes atomic operations for thread-safe endpoint updates and maximum bounding updates during structural modifications.",
+        "Employs hazard pointers to guarantee safe memory reclamation and prevent ABA problems without heavy mutex locking overhead.",
+        "Optimizes multi-core parallel execution for temporal range overlapping queries and real-time event scheduling.",
+        "Maintains concurrent tree balance and correctness across multiple conflicting inserts, deletes, and queries."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the pattern of safe node access using hazard pointers during a lock-free interval check.",
+        "correct": "template<typename T>\nbool safe_query_interval(std::atomic<Node<T>*>& node_ptr, int low, int high, HazardPointerContext& hp_ctx) {\n    Node<T>* current;\n    do {\n        current = hp_ctx.protect(node_ptr);\n        if (!current) return false;\n    } while (node_ptr.load() != current);\n    return current->overlaps(low, high);\n}",
+        "wrong": "template<typename T>\nbool unsafe_query_interval(Node<T>* node, int low, int high) {\n    // Accessing node fields without protection can lead to use-after-free if another thread deletes it\n    return node->overlaps(low, high);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect pointer reads with hazard pointers, leading to race conditions and use-after-free bugs.",
+        "Forgetting to update the subtree's max-bounding value atomically alongside endpoint changes, causing query misses."
+      ],
+      "best_practices": [
+        "Always acquire and publish hazard pointers before dereferencing node pointers in a lock-free environment.",
+        "Batch retired nodes in thread-local hazard pointer structures to reduce synchronization overhead during reclamation."
+      ],
+      "when_to_use": "Use when multiple threads must frequently insert, delete, and query overlapping time intervals or ranges with minimal latency and zero lock contention.",
+      "when_not_to_use": "Avoid in single-threaded applications or systems where simpler fine-grained locking or standard read-write locks provide sufficient throughput with lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free errors in a lock-free Interval Tree?",
+          "answer": "Hazard pointers allow a thread to atomically register which node it is currently inspecting, preventing other threads from prematurely freeing that memory until the reader releases its hazard pointer."
+        },
+        {
+          "question": "Why is updating the maximum bounding value of subtrees challenging in a concurrent interval tree?",
+          "answer": "Because structural modifications happen concurrently, updates to node endpoints must be synchronized using CAS loops to ensure that max-bounds accurately reflect all descendant intervals without violating consistency."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Binary Search Trees",
+        "Concurrent Range Query Optimization"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-30T00:34:39.541615+00:00",
+      "run_number": 5516
     }
   ]
 }
