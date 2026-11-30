@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5531,
-    "last_updated": "2026-11-30T08:11:16.119040+00:00",
-    "total_topics_learned": 5531
+    "total_runs": 5532,
+    "last_updated": "2026-11-30T08:14:27.621177+00:00",
+    "total_topics_learned": 5532
   },
   "entries": [
     {
@@ -263014,6 +263014,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-11-30T08:11:16.119000+00:00",
       "run_number": 5531
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounding Volume Hierarchy (BVH) using atomic node-splitting and triangle-refitting CAS primitives alongside hazard pointer memory reclamation for high-throughput ray tracing and multi-core parallel collision detection execution in real-time computer graphics rendering platforms and concurrent physics simulation engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent Bounding Volume Hierarchy utilizing atomic primitives and hazard pointers. It enables high-throughput ray tracing and collision detection across multiple cores without traditional locking overhead.",
+      "key_points": [
+        "Utilizes atomic node-splitting and triangle-refitting CAS primitives to manage hierarchical geometry updates safely.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of nodes during parallel traversal.",
+        "Maximizes multi-core parallel efficiency for real-time ray-box intersection tests and dynamic scene updates.",
+        "Eliminates global lock contention, allowing multiple worker threads to traverse and modify the spatial tree concurrently."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic pointer updates for a concurrent BVH child node insertion.",
+        "correct": "bool update_child(std::atomic<BVHNode*>& parent_slot, BVHNode* old_node, BVHNode* new_node) {\n    return parent_slot.compare_exchange_weak(old_node, new_node, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "BVHNode* update_child(BVHNode* parent_slot, BVHNode* old_node, BVHNode* new_node) {\n    // Non-atomic assignment prone to race conditions in concurrent rendering\n    parent_slot->right = new_node;\n    return new_node;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during traversal, leading to use-after-free bugs when another thread restructures the tree.",
+        "Using overly strong memory barriers globally, degrading the multi-core scaling performance of the ray tracer."
+      ],
+      "best_practices": [
+        "Retire nodes via hazard pointer deferred reclamation queues rather than immediate destruction.",
+        "Use relaxed memory ordering for non-dependent reads while maintaining acquire-release semantics around pointer CAS updates."
+      ],
+      "when_to_use": "Use when building real-time interactive physics simulations or dynamic path-tracing renderers that demand high thread scaling and frequent geometric modifications.",
+      "when_not_to_use": "Avoid when dealing with static scenes where a standard pre-built, read-only BVH offers simpler maintenance and better sequential traversal performance.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent node re-allocation in a BVH?",
+          "answer": "Threads register nodes they are currently reading into a thread-local hazard pointer array, signaling the memory reclamation engine to defer freeing those memory addresses until traversal completes."
+        },
+        {
+          "question": "Why are standard mutexes inefficient for dynamic BVH updates in real-time ray tracing?",
+          "answer": "Global or coarse-grained locking introduces severe thread serialization and contention during high-frequency ray queries and primitive updates, bottlenecking multi-core GPU/CPU architectures."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-Link Trees",
+        "Hazard Pointer Memory Management",
+        "Ray Tracing Acceleration Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-11-30T08:14:27.621155+00:00",
+      "run_number": 5532
     }
   ]
 }
