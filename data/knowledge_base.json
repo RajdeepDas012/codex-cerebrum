@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5557,
-    "last_updated": "2026-12-01T11:00:53.494146+00:00",
-    "total_topics_learned": 5557
+    "total_runs": 5558,
+    "last_updated": "2026-12-01T11:04:10.738936+00:00",
+    "total_topics_learned": 5558
   },
   "entries": [
     {
@@ -264244,6 +264244,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-01T11:00:53.494126+00:00",
       "run_number": 5557
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-tree using atomic node-splitting and key-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput indexed data lookups and multi-core parallel range query execution in real-time transactional database systems and concurrent storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This advanced data structure enables multiple threads to perform reads, insertions, and deletions on a B-tree simultaneously without traditional coarse-grained locks. By utilizing Compare-And-Swap (CAS) primitives for node splitting and key merging, combined with hazard pointers for safe memory reclamation, it achieves extreme throughput in multi-core database engines.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives to handle concurrent node splits and structural modifications safely.",
+        "Employs hazard pointers to track active threads reading specific tree nodes, preventing premature memory deallocation and use-after-free bugs.",
+        "Maximizes multi-core parallel range query execution by decoupling traversal state from global locking mechanisms.",
+        "Maintains balanced tree height and node capacity rules concurrently under high-contention write workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates hazard pointer registration and atomic node updating during a concurrent B-tree search operation.",
+        "correct": "template<typename K, typename V>\nstruct BTreeNode {\n    std::atomic<bool> is_full;\n    std::atomic<BTreeNode*> children[MAX_CHILDREN];\n};\n\nBTreeNode<K, V>* safe_lookup(std::atomic<BTreeNode*>& root, const K& key, HazardPointer& hp) {\n    BTreeNode<K, V>* current;\n    do {\n        current = root.load();\n        hp.protect(current);\n    } while (root.load() != current);\n    return current;\n}",
+        "wrong": "BTreeNode* unsafe_lookup(BTreeNode* root, const K& key) {\n    // Missing atomic reads and hazard pointer protection, leading to race conditions if another thread splits/frees this node.\n    return root->children[0];\n}"
+      },
+      "common_mistakes": [
+        "Reclaiming memory of deleted nodes immediately without checking active hazard pointers, causing race conditions.",
+        "Failing to handle the ABA problem when performing CAS operations on node pointers."
+      ],
+      "best_practices": [
+        "Always protect shared node pointers using hazard pointers before traversing child pointers in concurrent structures.",
+        "Design atomic state flags within nodes to cleanly signal whether a node is currently undergoing a split or merge operation."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory database systems or concurrent storage engines that require intense multi-core scaling for indexed lookups and range scans.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the implementation complexity and overhead of lock-free primitives outweigh performance gains.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free bugs in a lock-free concurrent B-tree?",
+          "answer": "Hazard pointers allow a thread to announce which node it is currently accessing before reading it. Reclaimers check these announcements and defer freeing any node currently protected by any active thread."
+        },
+        {
+          "question": "What is the primary challenge when implementing atomic node splitting in a lock-free B-tree?",
+          "answer": "Ensuring that concurrent reader and writer threads can safely navigate the tree even while a node is partially split, typically solved by employing descriptive CAS operations or state flags."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent Quotient Filter"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-01T11:04:10.738917+00:00",
+      "run_number": 5558
     }
   ]
 }
