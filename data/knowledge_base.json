@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5548,
-    "last_updated": "2026-12-01T10:32:00.058459+00:00",
-    "total_topics_learned": 5548
+    "total_runs": 5549,
+    "last_updated": "2026-12-01T10:35:14.146919+00:00",
+    "total_topics_learned": 5549
   },
   "entries": [
     {
@@ -263817,6 +263817,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-01T10:32:00.058441+00:00",
       "run_number": 5548
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-rotation and zig-zag-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search operations and multi-core parallel frequently-accessed node promotion execution in real-time in-memory caching platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent splay tree allows multiple threads to perform searches, insertions, and deletions while dynamically rebalancing frequently accessed nodes toward the root using atomic Compare-And-Swap (CAS) primitives. By leveraging hazard pointers for safe memory reclamation, it prevents use-after-free race conditions during complex multi-step pointer rotations, optimizing throughput for real-time in-memory caching systems.",
+      "key_points": [
+        "Utilizes atomic root-rotation and zig-zag-splicing CAS operations to modify tree topology without global mutex locks.",
+        "Employs hazard pointers to track thread-active node references and safely defer memory deallocation.",
+        "Self-adjusts by promoting accessed nodes to the root, optimizing access times for locality-driven workloads.",
+        "Guarantees lock-free progress properties, ensuring at least one thread makes progress despite high contention."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node pointer CAS replacement during a splay rotation step",
+        "correct": "bool rotate_left(atomic<Node*>& parent_ptr, Node* old_parent, Node* new_parent) {\n    return parent_ptr.compare_exchange_strong(old_parent, new_parent);\n}",
+        "wrong": "bool rotate_left(Node* parent, Node* new_parent) {\n    parent->right = new_parent; // Non-atomic update prone to data races\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes traversed during complex multi-step rotations with hazard pointers, leading to use-after-free bugs.",
+        "Attempting to implement strict global balancing properties which conflict with the decentralized nature of lock-free data structures."
+      ],
+      "best_practices": [
+        "Retire nodes safely via a hazard pointer domain to ensure no active thread holds a reference before calling memory destruction.",
+        "Keep CAS retry loops bounded with exponential backoff under extreme contention to mitigate livelock overhead."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory caches or frequency-skewed concurrent key-value stores where frequently accessed items benefit from automatic promotion to the root.",
+      "when_not_to_use": "Avoid when strict worst-case latency guarantees are required, as splay operations can temporarily degrade tree balance or cause heavy atomic retry contention under uniform access patterns.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during lock-free tree rotations?",
+          "answer": "Hazard pointers allow threads to register nodes they are currently accessing so that other threads know not to reclaim or free those memory addresses until the reference is dropped."
+        },
+        {
+          "question": "Why is implementing a lock-free splay tree significantly harder than a lock-free stack or queue?",
+          "answer": "Splay trees require multi-word or multi-step pointer modifications (rotations and splices) that cannot always be atomic via a single CAS, requiring complex validation and coordination strategies to avoid intermediate inconsistent states."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Binary Search Trees",
+        "Concurrent Self-Balancing Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-01T10:35:14.146902+00:00",
+      "run_number": 5549
     }
   ]
 }
