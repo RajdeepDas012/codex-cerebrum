@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5549,
-    "last_updated": "2026-12-01T10:35:14.146919+00:00",
-    "total_topics_learned": 5549
+    "total_runs": 5550,
+    "last_updated": "2026-12-01T10:38:29.573806+00:00",
+    "total_topics_learned": 5550
   },
   "entries": [
     {
@@ -263864,6 +263864,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-01T10:35:14.146902+00:00",
       "run_number": 5549
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Spatial Index Grid using atomic cell-bucketing and coordinate-mapping CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial partitioning and multi-core parallel geometric proximity lookup execution in real-time location-based services and concurrent gaming server engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent spatial index grid that organizes multi-dimensional coordinates into partitioned cells using atomic primitives and hazard pointers. It enables high-throughput spatial updates and parallel geometric lookups without blocking threads, making it essential for real-time multiplayer gaming servers and location-based mobile platforms.",
+      "key_points": [
+        "Utilizes atomic cell-bucketing and coordinate-mapping CAS primitives to map continuous coordinates to discrete grid indices safely across threads.",
+        "Employs hazard pointer memory reclamation to ensure safe concurrent node insertion and deletion within grid cells without race conditions.",
+        "Achieves high-throughput spatial partitioning by decentralizing lock contention across independent grid buckets.",
+        "Optimizes multi-core parallel execution for geometric proximity lookups, reducing latency in real-time spatial query processing."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic coordinate mapping and cell bucket updates using CAS primitives.",
+        "correct": "bool insert_entity(SpatialGrid* grid, int x, int y, Entity* entity) {\n    int cell_id = compute_hash(x, y);\n    Cell* cell = &grid->cells[cell_id];\n    Entity* old_head;\n    do {\n        old_head = cell->head.load(std::memory_order_relaxed);\n        entity->next = old_head;\n    } while (!cell->head.compare_exchange_weak(old_head, entity, std::memory_order_release, std::memory_order_relaxed));\n    return true;\n}",
+        "wrong": "bool insert_entity(SpatialGrid* grid, int x, int y, Entity* entity) {\n    // Missing lock-free loop and atomic CAS, causing race conditions on cell head updates\n    int cell_id = compute_hash(x, y);\n    grid->cells[cell_id].head = entity;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted cell entities with hazard pointers, leading to use-after-free bugs during concurrent proximity queries.",
+        "Using global locks on the entire grid rather than fine-grained cell-level atomics, destroying multi-core throughput."
+      ],
+      "best_practices": [
+        "Design the grid resolution carefully to balance memory overhead and the frequency of cross-cell entity migrations.",
+        "Integrate hazard pointers or epoch-based reclamation to cleanly manage node lifecycles during concurrent bucket modifications."
+      ],
+      "when_to_use": "Use when building real-time multi-user systems like gaming servers or GPS tracking services that require ultra-low latency updates and querying of dynamic spatial entities.",
+      "when_not_to_use": "Avoid in applications with static spatial data or low concurrency where a simple R-tree protected by a single read-write lock is sufficient and easier to maintain.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions when multiple threads insert entities into the same spatial grid cell simultaneously?",
+          "answer": "By using atomic compare-and-swap (CAS) operations in a loop to update the head pointer of the specific cell's linked list safely without locks."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free spatial grid?",
+          "answer": "Hazard pointers protect threads from accessing memory nodes that are concurrently unlinked and freed by another thread during spatial re-indexing or removal."
+        }
+      ],
+      "related_topics": [
+        "Lock-free R-Trees",
+        "Hazard Pointer Memory Management",
+        "Concurrent Quadtrees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-01T10:38:29.573789+00:00",
+      "run_number": 5550
     }
   ]
 }
