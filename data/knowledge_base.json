@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5552,
-    "last_updated": "2026-12-01T10:44:54.044061+00:00",
-    "total_topics_learned": 5552
+    "total_runs": 5553,
+    "last_updated": "2026-12-01T10:48:06.449327+00:00",
+    "total_topics_learned": 5553
   },
   "entries": [
     {
@@ -264008,6 +264008,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-01T10:44:54.044042+00:00",
       "run_number": 5552
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent BK-Tree using atomic edit-distance-calculating and child-branching CAS primitives alongside hazard pointer memory reclamation for high-throughput metric space searching and multi-core parallel fuzzy string matching execution in real-time spelling correction platforms and concurrent similarity search engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a concurrent Burkhard-Keller (BK) Tree optimized for metric space searching without locks. It employs atomic Compare-And-Swap (CAS) primitives for dynamic child branching based on edit distance and hazard pointers to safely manage node memory in multithreaded environments.",
+      "key_points": [
+        "Utilizes atomic edit-distance calculations and child-branching CAS primitives to modify tree structures concurrently without global locks.",
+        "Employs hazard pointer memory reclamation to prevent premature freeing of nodes currently accessed by other threads during metric traversal.",
+        "Optimizes high-throughput metric space searching for fuzzy string matching and approximate dictionary lookups across multiple CPU cores.",
+        "Maintains structural invariants of metric spaces (such as the triangle inequality) under concurrent updates."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe hazard pointer registration during concurrent BK-Tree child traversal and distance checking.",
+        "correct": "void* node = hazard_pointer_protect(&tree->root, &hp);\nint dist = levenshtein(node->word, target);\nAtomicNode* next = atomic_load(&node->children[dist]);",
+        "wrong": "AtomicNode* next = tree->root->children[dist]; // Unprotected pointer access leading to use-after-free"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before reading child pointers, risking memory corruption via concurrent deletions.",
+        "Violating metric space properties when concurrent insertions race to add child nodes for the same distance bucket."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointers prior to traversing down untrusted or dynamically updating tree branches.",
+        "Batch retired nodes for reclamation only after ensuring no active hazard pointers reference them."
+      ],
+      "when_to_use": "When building high-concurrency systems requiring rapid fuzzy string matching, spelling correction, or nearest-neighbor searches in metric spaces.",
+      "when_not_to_use": "In single-threaded applications or environments where standard lock-based synchronization overhead is negligible.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers ensure memory safety during concurrent node deletion in a lock-free BK-Tree?",
+          "answer": "Hazard pointers publish a thread's intent to read a specific node pointer, preventing the memory reclamation subsystem from freeing that node until the hazard pointer is cleared."
+        },
+        {
+          "question": "What concurrency challenge arises when two threads attempt to insert words with the same edit distance into an empty bucket of a BK-Tree node?",
+          "answer": "They will race to initialize the child pointer; this requires a Compare-And-Swap (CAS) operation to ensure only one thread successfully installs the new child node while the other retries."
+        }
+      ],
+      "related_topics": [
+        "Lock-free data structures",
+        "Hazard pointers",
+        "BK-Trees and metric spaces"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-01T10:48:06.449307+00:00",
+      "run_number": 5553
     }
   ]
 }
