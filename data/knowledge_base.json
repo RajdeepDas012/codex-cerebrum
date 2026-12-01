@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5555,
-    "last_updated": "2026-12-01T10:54:29.940187+00:00",
-    "total_topics_learned": 5555
+    "total_runs": 5556,
+    "last_updated": "2026-12-01T10:57:42.367370+00:00",
+    "total_topics_learned": 5556
   },
   "entries": [
     {
@@ -264150,6 +264150,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-01T10:54:29.940168+00:00",
       "run_number": 5555
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent SimHash index using atomic bit-setting and hamming-distance-calculating CAS primitives alongside hazard pointer memory reclamation for high-throughput near-duplicate document detection and multi-core parallel web page deduplication execution in real-time crawler deduplication platforms and concurrent plagiarism detection engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent SimHash index uses atomic Compare-And-Swap (CAS) primitives and hazard pointers to maintain locality-sensitive fingerprint tables safely across multiple threads. It enables high-throughput near-duplicate detection for web crawlers and plagiarism analysis without locking overhead.",
+      "key_points": [
+        "Utilizes atomic bit-setting and hamming-distance-calculating CAS primitives for lock-free fingerprint insertion and lookup.",
+        "Employs hazard pointer memory reclamation to securely manage dynamically allocated bucket structures without classic garbage collection.",
+        "Provides multi-core parallel web page deduplication suitable for high-velocity distributed and real-time crawlers.",
+        "Maintains locality-sensitive hashing properties to group textually similar documents based on minimal Hamming distance."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic insertion of a SimHash fingerprint using hazard pointers.",
+        "correct": "bool insert_simhash(std::atomic<Node*>& root, uint64_t fingerprint, ThreadDesc* desc) {\n    Node* new_node = new Node(fingerprint);\n    while (true) {\n        Node* current = root.load(std::memory_order_acquire);\n        hazard_pointer_protect(desc, current);\n        if (root.load(std::memory_order_acquire) != current) continue;\n        \n        if (current == nullptr) {\n            if (root.compare_exchange_weak(current, new_node, std::memory_order_release, std::memory_order_relaxed)) {\n                hazard_pointer_clear(desc);\n                return true;\n            }\n        } else {\n            // Handle concurrent bucket traversal and bit-setting CAS\n            break;\n        }\n    }\n    delete new_node;\n    return false;\n}",
+        "wrong": "bool insert_simhash(Node* root, uint64_t fingerprint) {\n    // Missing synchronization, leading to race conditions and memory corruption\n    Node* node = new Node(fingerprint);\n    node->next = root;\n    root = node;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect shared nodes with hazard pointers before reading pointer fields, leading to use-after-free bugs.",
+        "Using sequential consistency everywhere, which hurts multi-core throughput compared to acquire-release orderings."
+      ],
+      "best_practices": [
+        "Pair every hazard pointer acquisition with an immediate validation check against the original load.",
+        "Batch memory reclamation requests to amortize the overhead of hazard pointer scans across thread descriptors."
+      ],
+      "when_to_use": "When building high-throughput web crawlers or plagiarism detection engines that require real-time, lock-free near-duplicate document identification across many concurrent threads.",
+      "when_not_to_use": "When exact duplicate matching using cryptographic hashes (like SHA-256) is required, or when running in memory-constrained environments where lock-free node overhead is prohibitive.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free errors in a lock-free SimHash index?",
+          "answer": "Hazard pointers allow a thread to announce which node it is currently accessing. Deletion routines check these announced pointers and defer actual memory reclamation until no thread holds a hazard pointer to the target node."
+        },
+        {
+          "question": "Why is SimHash preferred over cryptographic hash functions for near-duplicate detection?",
+          "answer": "SimHash is a locality-sensitive hash function where similar documents map to fingerprints with small Hamming distances, whereas cryptographic hashes produce entirely divergent outputs for minor input changes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Quotient Filter",
+        "Hazard Pointer Memory Management",
+        "Locality-Sensitive Hashing"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-01T10:57:42.367351+00:00",
+      "run_number": 5556
     }
   ]
 }
