@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5563,
-    "last_updated": "2026-12-02T08:37:10.617306+00:00",
-    "total_topics_learned": 5563
+    "total_runs": 5564,
+    "last_updated": "2026-12-02T08:40:22.989161+00:00",
+    "total_topics_learned": 5564
   },
   "entries": [
     {
@@ -264527,6 +264527,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-02T08:37:10.617287+00:00",
       "run_number": 5563
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Ring Buffer using atomic head-tail-advancing and slot-claiming CAS primitives alongside hazard pointer memory reclamation for high-throughput single-producer multi-consumer messaging and multi-core parallel event queue execution in real-time low-latency financial trading platforms and concurrent inter-thread communication engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free ring buffer leverages atomic head-tail advancing and slot-claiming Compare-And-Swap (CAS) operations to coordinate concurrent message passing without blocking OS threads. Combined with hazard pointer reclamation, it achieves extreme throughput and ultra-low latency for multi-core inter-thread communication engines.",
+      "key_points": [
+        "Utilizes atomic primitives (CAS) to manage head and tail pointers safely across multiple competing threads.",
+        "Employs slot-claiming mechanisms to ensure that consumers or producers do not overwrite or duplicate unread entries.",
+        "Integrates hazard pointers to safely reclaim memory in a lock-free environment without incurring garbage collection pauses.",
+        "Eliminates kernel-level context switching overhead, making it ideal for microsecond-sensitive financial trading pipelines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic slot claiming via CAS for a concurrent ring buffer queue entry.",
+        "correct": "bool claim_slot(std::atomic<size_t>& tail, size_t& current_tail, size_t capacity) {\n    current_tail = tail.load(std::memory_order_relaxed);\n    while (true) {\n        if (is_full(current_tail)) return false;\n        if (tail.compare_exchange_weak(current_tail, current_tail + 1,\n                                       std::memory_order_release,\n                                       std::memory_order_relaxed)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool claim_slot(size_t& tail) {\n    // Missing atomic operations and CAS loop leading to race conditions\n    size_t current = tail;\n    tail = current + 1;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Using naive locks or mutexes inside ultra-low latency paths, introducing lock contention and context-switch jitter.",
+        "Incorrectly managing memory ordering (e.g., using sequential consistency everywhere instead of acquire-release semantics)."
+      ],
+      "best_practices": [
+        "Align ring buffer control variables to CPU cache line boundaries to prevent false sharing between cores.",
+        "Use power-of-two buffer sizes to replace expensive modulo divisions with fast bitwise masking operations."
+      ],
+      "when_to_use": "When building real-time event streaming systems, inter-thread messaging queues, or financial order-matching engines where nanoseconds matter.",
+      "when_not_to_use": "When working with variable-length messages that cannot easily map to fixed-size array slots, or when memory footprint is extremely constrained.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent ABA problems when updating indices in a lock-free ring buffer?",
+          "answer": "By using monotonically increasing sequence numbers or stamped pointers alongside CAS, ensuring that even if an index value wraps around, its generation stamp differs."
+        },
+        {
+          "question": "Why are power-of-two capacities preferred in lock-free ring buffer implementations?",
+          "answer": "They allow the use of bitwise AND masking (index & (capacity - 1)) instead of heavy modulo arithmetic operations to wrap indices."
+        }
+      ],
+      "related_topics": [
+        "Lock-free queues",
+        "Memory barriers and ordering",
+        "Hazard pointers"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-02T08:40:22.989144+00:00",
+      "run_number": 5564
     }
   ]
 }
