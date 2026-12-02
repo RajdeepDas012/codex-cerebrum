@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5562,
-    "last_updated": "2026-12-01T11:17:02.275676+00:00",
-    "total_topics_learned": 5562
+    "total_runs": 5563,
+    "last_updated": "2026-12-02T08:37:10.617306+00:00",
+    "total_topics_learned": 5563
   },
   "entries": [
     {
@@ -264480,6 +264480,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-01T11:17:02.275658+00:00",
       "run_number": 5562
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range scans and multi-core parallel sorted index execution in real-time transactional database systems and concurrent storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a highly concurrent, lock-free B+ Tree optimized for modern multi-core systems by utilizing Compare-And-Swap (CAS) primitives and hazard pointers. It ensures safe memory reclamation and seamless, non-blocking range scans essential for high-throughput transactional storage engines.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations for lock-free node splitting and leaf linking.",
+        "Employs hazard pointers to safely manage memory reclamation without blocking concurrent reader and writer threads.",
+        "Maintains leaf node pointers to allow high-throughput, parallel range scans without requiring global locks.",
+        "Optimizes multi-core parallel execution for sorted index lookups in transactional databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node splitting and CAS-based child insertion for a lock-free B+ tree leaf node.",
+        "correct": "bool insert_key(std::atomic<Node*>& node_ref, int key, Value val) {\n    Node* current = node_ref.load();\n    while (true) {\n        if (current->is_full()) {\n            Node* new_node = split_node(current);\n            if (node_ref.compare_exchange_weak(current, new_node)) {\n                continue;\n            } else {\n                delete new_node;\n            }\n        } else {\n            if (current->try_insert_atomic(key, val)) return true;\n        }\n    }\n}",
+        "wrong": "bool insert_key(Node* node, int key, Value val) {\n    mutex.lock();\n    node->insert(key, val);\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to safely reclaim memory using hazard pointers, leading to the ABA problem or memory leaks.",
+        "Neglecting atomic leaf-linking updates, causing range scans to miss newly inserted items during concurrent splits."
+      ],
+      "best_practices": [
+        "Always pair lock-free modifications with robust hazard pointer or epoch-based memory management schemes.",
+        "Design leaf node pointers as doubly-linked or version-stamped structures to guarantee safe traversal during concurrent node splits."
+      ],
+      "when_to_use": "Use when building high-performance, multi-threaded database engines or storage systems that require extreme read/write concurrency and efficient sorted range scans.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the immense implementation complexity of lock-free primitives outweighs the concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during lock-free B+ Tree node updates?",
+          "answer": "Hazard pointers protect nodes currently being accessed by a thread from being freed or reused by another thread until the operation completes, ensuring pointers don't change state unexpectedly."
+        },
+        {
+          "question": "Why are leaf-linking CAS primitives critical for lock-free B+ Trees during range scans?",
+          "answer": "They ensure that when a node splits, the pointers connecting adjacent leaf nodes are updated atomically so that concurrent range scan threads can traverse seamlessly without acquiring global locks."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-Tree",
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Concurrent Skip Lists"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-02T08:37:10.617287+00:00",
+      "run_number": 5563
     }
   ]
 }

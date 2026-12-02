@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5562** |
-| Last Updated | `2026-12-01T11:17:02.275676+00:00` |
-| Dataset Size | `5562 entries` |
+| Total Topics Learned | **5563** |
+| Last Updated | `2026-12-02T08:37:10.617306+00:00` |
+| Dataset Size | `5563 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4093 |
+| data-structures | 4094 |
 | algorithms | 362 |
 | trading-strategies | 228 |
 | crypto-blockchain | 221 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range scans and multi-core parallel sorted index execution in real-time transactional database systems and concurrent storage engines`
 - `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-balancing and rotation-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized binary search tree lookups and multi-core parallel sorted map execution in real-time in-memory caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent KD-Tree using atomic node-splitting and axis-bounding CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searching and multi-core parallel point cloud processing execution in real-time robotics perception platforms and concurrent computer vision engines`
 - `Implementation of a lock-free thread-safe concurrent Wavelet Tree using atomic character-ranking and bit-vector-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput compressed text indexing and multi-core parallel succinct data structure execution in real-time genomic data platforms and concurrent information retrieval engines`
 - `Implementation of a lock-free thread-safe concurrent HyperLogLog data structure using atomic register-updating and max-val-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct element counting execution in real-time analytics streaming platforms and concurrent distributed telemetry engines`
-- `Implementation of a lock-free thread-safe concurrent B-tree using atomic node-splitting and key-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput indexed data lookups and multi-core parallel range query execution in real-time transactional database systems and concurrent storage engines`
 
 <!-- STATS_END -->
 
