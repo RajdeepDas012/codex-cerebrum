@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5579,
-    "last_updated": "2026-12-03T11:11:38.489044+00:00",
-    "total_topics_learned": 5579
+    "total_runs": 5580,
+    "last_updated": "2026-12-03T11:15:07.062988+00:00",
+    "total_topics_learned": 5580
   },
   "entries": [
     {
@@ -265287,6 +265287,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-03T11:11:38.489026+00:00",
       "run_number": 5579
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Interval Tree using atomic node-overlapping and max-endpoint-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput time-interval overlapping queries and multi-core parallel schedule matching execution in real-time calendar management platforms and concurrent event-scheduling database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architectural design of a lock-free concurrent Interval Tree that uses atomic primitives (CAS) for updating nodes and max endpoints, coupled with hazard pointers to safely manage dynamic memory reclamation. It enables high-throughput, parallel time-interval overlapping queries without traditional locking bottlenecks.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to manage node insertion, tree restructuring, and max-endpoint propagation safely across concurrent threads.",
+        "Employs hazard pointers to protect nodes currently traversed by reader threads from premature memory reclamation and ABA-related corruption.",
+        "Maintains max endpoints efficiently in a lock-free manner to prune irrelevant subtrees during parallel time-interval overlapping checks.",
+        "Optimized for high-throughput multi-core workloads in real-time calendar systems and concurrent event scheduling databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic node-overlapping check and hazard pointer acquisition for safe concurrent traversal.",
+        "correct": "bool check_overlap_and_protect(std::atomic<Node*>& root, int low, int high, HazardPointerTLS& hp) {\n    Node* current;\n    do {\n        current = root.load(std::memory_order_acquire);\n        hp.protect(current);\n    } while (current != root.load(std::memory_order_relaxed));\n    \n    if (!current) return false;\n    return (current->low <= high && low <= current->high);\n}",
+        "wrong": "bool unsafe_check(Node* root, int low, int high) {\n    // Missing memory barriers and hazard pointer protection can lead to use-after-free\n    return (root->low <= high && low <= root->high);\n}"
+      },
+      "common_mistakes": [
+        "Failing to update max-endpoint fields atomically with node insertions, causing reader threads to miss valid overlapping branches.",
+        "Reclaiming memory of deleted tree nodes before all concurrently executing reader threads have unlinked their hazard pointers."
+      ],
+      "best_practices": [
+        "Always bind hazard pointer protection to thread-local storage slots before reading node pointers in traversal loops.",
+        "Ensure memory orders use acquire-release semantics appropriately to synchronize structural modifications across threads."
+      ],
+      "when_to_use": "Use when building high-throughput, latency-critical multi-threaded applications like real-time scheduling databases or calendar conflict detectors requiring heavy concurrent interval queries.",
+      "when_not_to_use": "Avoid in single-threaded environments or systems where simpler synchronized coarse-grained locking or standard read-write locks provide sufficient performance with significantly lower complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you handle max-endpoint updates atomically during concurrent node insertions in an interval tree?",
+          "answer": "By using a retry loop with Compare-And-Swap (CAS) primitives to bubble up and update the max endpoint of ancestor nodes if the newly inserted node's endpoint exceeds the current maximum."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free interval tree instead of standard garbage collection?",
+          "answer": "Hazard pointers provide deterministic, low-latency memory reclamation suited for high-performance lock-free data structures without the unpredictable pauses associated with tracing garbage collectors."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Segment Trees",
+        "Hazard Pointer Memory Management",
+        "Concurrent Range Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-03T11:15:07.062971+00:00",
+      "run_number": 5580
     }
   ]
 }
