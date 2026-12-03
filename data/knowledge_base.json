@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5584,
-    "last_updated": "2026-12-03T11:28:34.109449+00:00",
-    "total_topics_learned": 5584
+    "total_runs": 5585,
+    "last_updated": "2026-12-03T11:31:51.209814+00:00",
+    "total_topics_learned": 5585
   },
   "entries": [
     {
@@ -265522,6 +265522,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-03T11:28:34.109431+00:00",
       "run_number": 5584
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Quadtree using atomic node-subdividing and bounds-checking CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial collision detection and multi-core parallel 2D physical simulation execution in real-time game engine platforms and concurrent simulation rendering engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Quadtree enables multi-threaded applications to perform spatial indexing and collision detection across a 2D plane without blocking. By leveraging atomic compare-and-swap (CAS) operations for node subdivision and bounds checking alongside hazard pointers for safe memory reclamation, it maximizes parallelism in real-time simulation engines.",
+      "key_points": [
+        "Utilizes atomic primitives to manage dynamic node subdivision safely in multi-threaded contexts.",
+        "Employs bounds-checking CAS operations to resolve race conditions when inserting concurrent elements into spatial quadrants.",
+        "Integrates hazard pointers to manage memory reclamation of deleted or split quadtree nodes without locking.",
+        "Optimized for high-throughput 2D collision detection and parallel physical simulations in game engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a conceptual lock-free node insertion with hazard pointers in a concurrent quadtree.",
+        "correct": "bool insert_quad(Node* root, const Point& p, HazardPointer& hp) {\n    while (true) {\n        Node* current = hp.protect(root);\n        if (current->is_leaf()) {\n            if (current->try_add_point(p)) return true;\n            if (current->subdivide_cas()) continue;\n        }\n        root = current->get_quadrant(p);\n    }\n}",
+        "wrong": "bool insert_quad(Node* root, const Point& p) {\n    mutex.lock();\n    root->insert(p);\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate child traversal nodes with hazard pointers, leading to use-after-free bugs during concurrent node subdivision.",
+        "Relying on coarse-grained locking during quadrant splits, which bottlenecks multi-core physics simulation threads."
+      ],
+      "best_practices": [
+        "Ensure hazard pointers are published and cleared in a strict protocol to prevent memory leaks during rapid node replacement.",
+        "Design bounding-box coordinate checks to be lock-free and side-effect free so failed CAS retries do not corrupt spatial state."
+      ],
+      "when_to_use": "Use when multiple threads frequently insert, update, or query spatial objects on a 2D plane, such as in high-performance real-time game physics engines.",
+      "when_not_to_use": "Avoid when the dataset is static or single-threaded, as the overhead of atomic CAS loops and hazard pointer management outweighs the concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you safely handle memory reclamation of a quadtree node that is being subdivided by one thread while another thread is traversing it?",
+          "answer": "By using hazard pointers to register the node currently being accessed by a thread before traversal, ensuring the memory reclamation subsystem defers freeing the old node until all referencing threads have released their hazards."
+        },
+        {
+          "question": "What is the primary synchronization challenge when multiple threads attempt to subdivide the same leaf node simultaneously?",
+          "answer": "The race condition where multiple threads try to replace the same leaf node with four new quadrants simultaneously, which is resolved by using an atomic Compare-And-Swap (CAS) operation to ensure only one thread successfully modifies the parent pointer."
+        }
+      ],
+      "related_topics": [
+        "Concurrent R-Tree",
+        "Lock-Free Skip-Graph",
+        "Hazard Pointer Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-03T11:31:51.209795+00:00",
+      "run_number": 5585
     }
   ]
 }
