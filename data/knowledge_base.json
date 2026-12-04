@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5610,
-    "last_updated": "2026-12-04T23:49:49.317283+00:00",
-    "total_topics_learned": 5610
+    "total_runs": 5611,
+    "last_updated": "2026-12-04T23:53:09.479245+00:00",
+    "total_topics_learned": 5611
   },
   "entries": [
     {
@@ -266759,6 +266759,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-04T23:49:49.317263+00:00",
       "run_number": 5610
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and prefix-doubling CAS primitives alongside hazard pointer memory reclamation for high-throughput substring searching and multi-core parallel full-text indexing execution in real-time search engine platforms and concurrent document retrieval engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free, thread-safe concurrent Suffix Array utilizing atomic index-sorting and prefix-doubling CAS operations alongside hazard pointers for safe memory management. It enables high-throughput substring queries and parallel full-text indexing across multiple CPU cores without lock contention, ideal for real-time document search engines.",
+      "key_points": [
+        "Leverages atomic index-sorting and prefix-doubling CAS primitives to safely construct and update suffix array offsets concurrently across multiple threads.",
+        "Utilizes hazard pointers for robust, lock-free memory reclamation of dynamically allocated sorting buffers and index arrays without garbage collection pauses.",
+        "Eliminates traditional mutex bottlenecks, allowing multiple reader and writer threads to scale near-linearly on multi-core hardware architectures.",
+        "Optimizes memory layout compared to pointer-heavy structures like Suffix Trees, improving cache locality during rapid full-text search operations."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the pattern of updating suffix ranking states using atomic CAS loops and managing temporary buffers with hazard pointers.",
+        "correct": "bool update_rank_atomically(std::atomic<int*>& global_ranks, int* new_ranks, int expected_generation) {\n    int* current = global_ranks.load(std::memory_order_acquire);\n    return global_ranks.compare_exchange_strong(current, new_ranks, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool update_rank_unsafe(int*& global_ranks, int* new_ranks) {\n    global_ranks = new_ranks; // Missing synchronization and atomicity, causing race conditions in multi-threaded environments.\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate prefix-doubling sorting buffers with hazard pointers, leading to use-after-free bugs when concurrent threads swap index states.",
+        "Using sequential sorting algorithms within multi-threaded update steps, bottlenecking the prefix-doubling phase and reducing parallel scaling efficiency."
+      ],
+      "best_practices": [
+        "Always register active sorting contexts into thread-local hazard pointer records before reading shared prefix ranks.",
+        "Batch prefix-doubling comparison steps to minimize atomic CAS contention hot spots across heavily contested index ranges."
+      ],
+      "when_to_use": "Use when building high-throughput real-time search engines or document retrieval systems requiring concurrent multi-core text indexing and low-latency substring matching.",
+      "when_not_to_use": "Avoid when working with extremely constrained memory environments or low-concurrency workloads where simpler mutex-protected suffix arrays or standard library sorts introduce less complexity.",
+      "interview_questions": [
+        {
+          "question": "How do atomic prefix-doubling CAS primitives accelerate concurrent Suffix Array construction compared to standard locking mechanisms?",
+          "answer": "They allow multiple threads to collaboratively sort and rank substring offsets in parallel without acquiring global locks, preventing thread starvation and reducing context-switch overhead."
+        },
+        {
+          "question": "Why are hazard pointers necessary when updating shared index arrays during parallel prefix-doubling passes?",
+          "answer": "Hazard pointers safely track which threads are actively reading specific rank buffers, ensuring memory is only reclaimed after all reader threads have detached, thus preventing use-after-free race conditions."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Suffix Tree",
+        "Lock-Free Radix Tree",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-04T23:53:09.479224+00:00",
+      "run_number": 5611
     }
   ]
 }
