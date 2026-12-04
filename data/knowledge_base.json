@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5595,
-    "last_updated": "2026-12-04T07:46:51.887487+00:00",
-    "total_topics_learned": 5595
+    "total_runs": 5596,
+    "last_updated": "2026-12-04T07:50:13.229763+00:00",
+    "total_topics_learned": 5596
   },
   "entries": [
     {
@@ -266049,6 +266049,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-04T07:46:51.887466+00:00",
       "run_number": 5595
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-rotation and zig-zag-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search-path rebalancing and multi-core parallel frequently-accessed node promotion execution in real-time caching platforms and concurrent memory-resident database engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Splay Tree that utilizes atomic compare-and-swap (CAS) operations for structural modifications like root rotations and zig-zag splices. It ensures thread safety and memory safety without traditional locks by incorporating hazard pointers for safe node reclamation during high-frequency node promotion operations.",
+      "key_points": [
+        "Utilizes atomic root-rotation and zig-zag-splicing CAS primitives to restructure the tree without blocking threads.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of nodes actively being accessed or rebalanced.",
+        "Optimizes throughput in caching platforms by dynamically moving frequently accessed nodes closer to the root.",
+        "Ensures multi-core parallel execution safety for concurrent memory-resident database engines performing rapid lookups and updates."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic node pointer update during a lock-free splay tree rotation.",
+        "correct": "bool rotate_left(std::atomic<Node*>& root, Node* parent, Node* child) {\n    Node* expected_right = child->left;\n    if (child->right.compare_exchange_weak(expected_right, parent)) {\n        parent->left.store(expected_right);\n        return true;\n    }\n    return false;\n}",
+        "wrong": "Node* rotate_left(Node* parent, Node* child) {\n    parent->left = child->right;\n    child->right = parent;\n    return child;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during multi-step splay rotations, leading to use-after-free bugs.",
+        "Applying naive BST concurrency techniques which invalidate the self-adjusting splay properties under heavy contention."
+      ],
+      "best_practices": [
+        "Retire deleted or bypassed nodes safely using a deferred reclamation mechanism backed by hazard pointers.",
+        "Minimize CAS retry loops by breaking down complex multi-node splay operations into smaller, atomic sub-steps."
+      ],
+      "when_to_use": "Use when workloads exhibit high temporal locality where recently accessed keys are likely to be accessed again quickly in a concurrent environment.",
+      "when_not_to_use": "Avoid when access patterns are uniformly random or when strict worst-case logarithmic guarantees are required without the overhead of splay restructuring.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions during a splay tree root rotation in a lock-free environment?",
+          "answer": "By using atomic compare-and-swap (CAS) primitives on node child pointers and ensuring pointer validation steps handle concurrent structural modifications gracefully."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free Splay Tree?",
+          "answer": "Hazard pointers protect threads from accessing nodes that are concurrently unlinked and reclaimed during splay restructuring operations, avoiding memory corruption."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-Link Trees",
+        "Hazard Pointer Memory Management",
+        "Concurrent Self-Balancing Search Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-04T07:50:13.229740+00:00",
+      "run_number": 5596
     }
   ]
 }

@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5595** |
-| Last Updated | `2026-12-04T07:46:51.887487+00:00` |
-| Dataset Size | `5595 entries` |
+| Total Topics Learned | **5596** |
+| Last Updated | `2026-12-04T07:50:13.229763+00:00` |
+| Dataset Size | `5596 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4119 |
+| data-structures | 4120 |
 | algorithms | 365 |
 | trading-strategies | 228 |
 | crypto-blockchain | 223 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-rotation and zig-zag-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search-path rebalancing and multi-core parallel frequently-accessed node promotion execution in real-time caching platforms and concurrent memory-resident database engines`
 - `Implementation of a lock-free thread-safe concurrent B-Link Tree using atomic right-link-traversing and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index traversal and multi-core parallel range scan execution in real-time relational database systems and concurrent transactional storage engines`
 - `Implementation of a lock-free thread-safe concurrent Octree using atomic voxel-subdividing and bounds-checking CAS primitives alongside hazard pointer memory reclamation for high-throughput 3D spatial partitioning and multi-core parallel volumetric point cloud rendering execution in real-time computer graphics platforms and concurrent 3D game physics engines`
 - `Implementation of a lock-free thread-safe concurrent KD-Tree using atomic node-splitting and axis-bounding CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searching and multi-core parallel spatial point query execution in real-time geographic recommendation platforms and concurrent spatial database engines`
 - `Implementation of a lock-free thread-safe concurrent Fenwick Tree (Binary Indexed Tree) using atomic prefix-sum-updating and index-masking CAS primitives alongside hazard pointer memory reclamation for high-throughput cumulative frequency tracking and multi-core parallel range query execution in real-time analytics streaming platforms and concurrent metric aggregation engines`
-- `Implementation of a lock-free thread-safe concurrent Bw-Tree using atomic mapping-table-swapping and delta-chain-installing CAS primitives alongside hazard pointer memory reclamation for high-throughput latch-free page updates and multi-core parallel latch-free index execution in real-time in-memory database systems and concurrent storage engine platforms`
 
 <!-- STATS_END -->
 
