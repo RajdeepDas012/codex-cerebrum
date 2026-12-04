@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5602** |
-| Last Updated | `2026-12-04T08:09:42.426621+00:00` |
-| Dataset Size | `5602 entries` |
+| Total Topics Learned | **5603** |
+| Last Updated | `2026-12-04T08:12:55.098531+00:00` |
+| Dataset Size | `5603 entries` |
 
 ## 📂 Categories Learned
 
@@ -20,7 +20,7 @@
 | data-structures | 4125 |
 | algorithms | 366 |
 | trading-strategies | 228 |
-| crypto-blockchain | 223 |
+| crypto-blockchain | 224 |
 | technical-analysis | 147 |
 | system-design | 121 |
 | market-analysis | 114 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic hash-propagating and node-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel block validation execution in real-time distributed ledger platforms and concurrent blockchain storage engines`
 - `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic child-pointer-linking and prefix-compressing CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel longest prefix matching execution in real-time software-defined networking platforms and concurrent packet forwarding engines`
 - `Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-masking CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership and multi-core parallel duplicate filtering execution in real-time web crawler platforms and concurrent caching storage engines`
 - `Implementation of a lock-free thread-safe concurrent Vector Clock using atomic version-incrementing and vector-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput causal ordering and multi-core parallel distributed event synchronisation execution in real-time distributed consensus platforms and concurrent multi-master database replication engines`
 - `Implementation of a lock-free thread-safe concurrent Disjoint-Set (Union-Find) data structure using atomic path-compression and rank-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence class merging and multi-core parallel connected components execution in real-time social network analysis platforms and concurrent image segmentation engines`
-- `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-ordering and node-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel job dispatching execution in real-time operating system platforms and concurrent asynchronous task execution engines`
 
 <!-- STATS_END -->
 
