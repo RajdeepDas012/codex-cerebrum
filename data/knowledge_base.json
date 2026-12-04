@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5592,
-    "last_updated": "2026-12-03T11:54:58.617736+00:00",
-    "total_topics_learned": 5592
+    "total_runs": 5593,
+    "last_updated": "2026-12-04T07:40:20.278886+00:00",
+    "total_topics_learned": 5593
   },
   "entries": [
     {
@@ -265905,6 +265905,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-03T11:54:58.617718+00:00",
       "run_number": 5592
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent KD-Tree using atomic node-splitting and axis-bounding CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searching and multi-core parallel spatial point query execution in real-time geographic recommendation platforms and concurrent spatial database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent KD-Tree partitions multi-dimensional spatial data using atomic node-splitting and axis-bounding compare-and-swap primitives to allow lock-free point and range queries. It ensures safe memory reclamation via hazard pointers, enabling high-throughput parallel nearest-neighbor searches in geographic and spatial database engines.",
+      "key_points": [
+        "Utilizes atomic node-splitting and axis-bounding CAS primitives to handle multi-threaded spatial partition modifications safely without coarse-grained locking.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of tree nodes actively traversed by concurrent reader threads.",
+        "Facilitates high-throughput multi-dimensional nearest neighbor searches and orthogonal range queries across multiple CPU cores.",
+        "Maintains spatial coherence by dynamically adjusting hyper-rectangle boundaries during concurrent point insertions."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node splitting and hazard pointer protection for concurrent KD-Tree traversal",
+        "correct": "void* search_kd_node(std::atomic<Node*>& root, const Point& target, HazardPointerList& hp_list) {\n    Node* current;\n    do {\n        current = hp_list.protect(root);\n    } while (root != current);\n    // Perform lock-free traversal using protected hazard pointer\n    return current;\n}",
+        "wrong": "Node* current = root.load(); // Unprotected read leads to use-after-free if another thread modifies the tree"
+      },
+      "common_mistakes": [
+        "Failing to protect pointer reads with hazard pointers, leading to race conditions and use-after-free bugs when concurrent splits occur.",
+        "Updating axis bounding boxes non-atomically, causing reader threads to experience inconsistent spatial bounds during queries."
+      ],
+      "best_practices": [
+        "Always bind hazard pointers before dereferencing any child pointer in a lock-free spatial tree structure.",
+        "Keep atomic metadata and bounding coordinates cache-line aligned to minimize false sharing across multi-core processors."
+      ],
+      "when_to_use": "Use when building high-throughput geographic recommendation systems or spatial databases requiring massive concurrent multi-dimensional point queries and updates.",
+      "when_not_to_use": "Avoid when data dimensionality is exceptionally high (curse of dimensionality) or when workloads consist entirely of single-threaded batch loads where simple locks suffice.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent memory reclamation issues during a concurrent KD-Tree search?",
+          "answer": "Hazard pointers allow threads to register nodes they are currently accessing, blocking garbage collection mechanisms from freeing those nodes until the traversal safely completes."
+        },
+        {
+          "question": "Why are standard lock-based spatial trees inefficient for high-core-count multi-dimensional querying?",
+          "answer": "Global or regional locks create severe contention bottlenecks during frequent updates and range searches, whereas lock-free CAS-based node splitting allows fine-grained, parallel progression."
+        }
+      ],
+      "related_topics": [
+        "Concurrent R-Tree",
+        "Lock-free Bw-Tree",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-04T07:40:20.278863+00:00",
+      "run_number": 5593
     }
   ]
 }
