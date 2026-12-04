@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5596,
-    "last_updated": "2026-12-04T07:50:13.229763+00:00",
-    "total_topics_learned": 5596
+    "total_runs": 5597,
+    "last_updated": "2026-12-04T07:53:26.894009+00:00",
+    "total_topics_learned": 5597
   },
   "entries": [
     {
@@ -266096,6 +266096,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-04T07:50:13.229740+00:00",
       "run_number": 5596
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-swapping and fingerprint-relocation CAS primitives alongside hazard pointer memory reclamation for high-throughput dynamic set membership testing and multi-core parallel item deletion execution in real-time distributed caching platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a highly concurrent, lock-free Cuckoo Filter that supports item insertions, lookups, and deletions. By leveraging atomic compare-and-swap (CAS) primitives and hazard pointers, multiple threads can safely manipulate shared hash buckets and relocate fingerprints without blocking or data races.",
+      "key_points": [
+        "Utilizes atomic bucket-swapping and fingerprint-relocation via CAS primitives to achieve lock-free thread safety.",
+        "Employs hazard pointer memory reclamation to safely manage memory when items and buckets are dynamically reorganized.",
+        "Supports dynamic set membership testing with high space efficiency compared to traditional Bloom filters.",
+        "Enables robust multi-core parallel item deletion and insertion execution for high-throughput distributed caching systems."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic fingerprint swapping using CAS in a concurrent cuckoo bucket.",
+        "correct": "bool swap_fingerprint(std::atomic<uint32_t>& bucket, uint32_t expected_fp, uint32_t new_fp) {\n    return bucket.compare_exchange_strong(expected_fp, new_fp, std::memory_order_acq_rel);\n}",
+        "wrong": "bool swap_fingerprint(uint32_t& bucket, uint32_t expected_fp, uint32_t new_fp) {\n    bucket = new_fp; // Non-atomic update causes severe race conditions under multi-threading\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect displaced fingerprints with hazard pointers during cuckoo eviction loops, leading to use-after-free bugs.",
+        "Using weak memory ordering without proper acquire-release semantics during bucket CAS loops, causing stale fingerprint reads."
+      ],
+      "best_practices": [
+        "Always pin target buckets using hazard pointers before attempting any atomic fingerprint swaps or relocations.",
+        "Keep fingerprint sizes small to maximize cache locality while maintaining an acceptable false positive rate."
+      ],
+      "when_to_use": "Use this data structure when you need high-throughput, lock-free set membership testing and item deletion in multi-threaded distributed caches or key-value stores.",
+      "when_not_to_use": "Avoid when memory usage is not constrained or when a simple global mutex-protected hash set is sufficient for the workload's concurrency requirements.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent cuckoo evictions without locking the entire filter?",
+          "answer": "By using atomic compare-and-swap (CAS) operations on individual bucket slots and validating state changes via hazard pointers to safely retry failed fingerprint displacements."
+        },
+        {
+          "question": "Why are hazard pointers required in a lock-free Cuckoo Filter implementation?",
+          "answer": "Hazard pointers prevent other threads from freeing or overwriting bucket memory while a thread is actively reading or displacing a fingerprint during a cuckoo relocation chain."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bloom Filters",
+        "Concurrent Hopscotch Hashing",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-04T07:53:26.893990+00:00",
+      "run_number": 5597
     }
   ]
 }
