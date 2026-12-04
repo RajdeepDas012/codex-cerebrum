@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5599,
-    "last_updated": "2026-12-04T07:59:56.387626+00:00",
-    "total_topics_learned": 5599
+    "total_runs": 5600,
+    "last_updated": "2026-12-04T08:03:10.134110+00:00",
+    "total_topics_learned": 5600
   },
   "entries": [
     {
@@ -266240,6 +266240,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-04T07:59:56.387604+00:00",
       "run_number": 5599
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Vector Clock using atomic version-incrementing and vector-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput causal ordering and multi-core parallel distributed event synchronisation execution in real-time distributed consensus platforms and concurrent multi-master database replication engines",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free, thread-safe concurrent vector clock utilizing atomic version-incrementing and vector-merging Compare-And-Swap (CAS) primitives paired with hazard pointer memory management. It enables high-throughput causal ordering and multi-core parallel event synchronization essential for real-time distributed consensus and multi-master replication engines.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to implement lock-free version increments and vector mergers without blocking threads.",
+        "Employs hazard pointer memory reclamation to safely manage and free dynamically resized timestamp arrays in highly concurrent environments.",
+        "Maintains strict partial ordering guarantees for distributed events across multiple independent nodes in multi-master architectures.",
+        "Optimizes throughput by allowing multiple execution threads to concurrently update local vector clocks and reconcile causal histories."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic vector clock incrementing and merging using compare-and-swap loops.",
+        "correct": "struct VectorClock {\n    std::atomic<uint64_t> timestamps[MAX_NODES];\n    void increment(int node_id) {\n        uint64_t current = timestamps[node_id].load(std::memory_order_relaxed);\n        while (!timestamps[node_id].compare_exchange_weak(current, current + 1, std::memory_order_release, std::memory_order_relaxed));\n    }\n};",
+        "wrong": "struct VectorClock {\n    uint64_t timestamps[MAX_NODES];\n    void increment(int node_id) {\n        timestamps[node_id]++;\n    }\n};"
+      },
+      "common_mistakes": [
+        "Failing to use appropriate memory ordering semantics (acquire-release) during CAS loops, leading to stale reads of remote vector entries.",
+        "Ignoring ABA problems or race conditions when dynamically resizing the underlying node array during concurrent vector mergers."
+      ],
+      "best_practices": [
+        "Pair all concurrent updates with hazard pointers or epoch-based garbage collection to avoid memory leaks during dynamic map resizing.",
+        "Minimize CAS retry contention by structuring vector clock arrays to fit within cache lines and using relaxed loads where strict synchronization is unnecessary."
+      ],
+      "when_to_use": "Use when building distributed databases, multi-master replication systems, or consensus platforms requiring precise causal ordering of concurrent events without lock contention.",
+      "when_not_to_use": "Avoid when system node counts are extremely dynamic or large, as vector clock size scales linearly with the number of participating nodes.",
+      "interview_questions": [
+        {
+          "question": "How do you handle lock-free updates to a vector clock when multiple threads try to increment the same node's counter simultaneously?",
+          "answer": "By using a compare-and-swap (CAS) retry loop that loads the current value, computes the increment, and attempts to swap it atomically."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing concurrent vector clocks in memory-resident multi-master databases?",
+          "answer": "They prevent threads from freeing or mutating vector clock structures while other concurrent threads are actively reading or merging them, avoiding use-after-free bugs without using heavy locks."
+        }
+      ],
+      "related_topics": [
+        "hazard pointers",
+        "lock-free algorithms",
+        "distributed consensus",
+        "causal consistency"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-04T08:03:10.134089+00:00",
+      "run_number": 5600
     }
   ]
 }
