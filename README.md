@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5657** |
-| Last Updated | `2026-12-05T23:13:26.359505+00:00` |
-| Dataset Size | `5657 entries` |
+| Total Topics Learned | **5658** |
+| Last Updated | `2026-12-05T23:16:39.025774+00:00` |
+| Dataset Size | `5658 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4176 |
+| data-structures | 4177 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 226 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Fenwick Tree (Binary Indexed Tree) using atomic prefix-sum-updating and node-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput cumulative frequency queries and multi-core parallel point update execution in real-time streaming analytics platforms and concurrent metrics aggregation engines`
 - `Implementation of a lock-free thread-safe concurrent K-D Tree using atomic bounding-plane-updating and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searching and multi-core parallel spatial query execution in real-time computer graphics platforms and concurrent point cloud processing engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-shifting and run-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership querying and multi-core parallel dynamic resizing execution in real-time distributed storage platforms and concurrent caching indexing engines`
 - `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-val-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct stream aggregation execution in real-time telemetry monitoring platforms and concurrent analytics database engines`
 - `Implementation of a lock-free thread-safe concurrent Lock-Free Work-Stealing Deque using atomic top-bottom-pointer-adjusting and descriptor-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput task parallelism and multi-core parallel load-balancing execution in real-time task-based runtime engines and concurrent thread pool execution frameworks`
-- `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-linking and tree-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel meld execution in real-time task schedulers and concurrent workflow execution engines`
 
 <!-- STATS_END -->
 
