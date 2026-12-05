@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5615** |
-| Last Updated | `2026-12-05T00:06:31.107721+00:00` |
-| Dataset Size | `5615 entries` |
+| Total Topics Learned | **5616** |
+| Last Updated | `2026-12-05T00:09:49.721388+00:00` |
+| Dataset Size | `5616 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4136 |
+| data-structures | 4137 |
 | algorithms | 366 |
 | trading-strategies | 228 |
 | crypto-blockchain | 225 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent TST (Ternary Search Tree) using atomic ternary-branching and path-compressing CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix-based string searching and multi-core parallel dictionary lookup execution in real-time auto-complete platforms and concurrent text processing engines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel spatial database range query execution in real-time geographic information platforms and concurrent location-based service engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-List Map using atomic forward-pointer-linking and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookup and multi-core parallel sorted range scan execution in real-time in-memory database platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic rank-updating and leftist-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput priority queue merging and multi-core parallel mergeable heap execution in real-time event-driven simulation platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation and interval-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput range query processing and multi-core parallel dynamic array aggregation execution in real-time financial trading platforms and concurrent analytics telemetry engines`
-- `Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and prefix-doubling CAS primitives alongside hazard pointer memory reclamation for high-throughput substring searching and multi-core parallel full-text indexing execution in real-time search engine platforms and concurrent document retrieval engines`
 
 <!-- STATS_END -->
 
