@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5661,
-    "last_updated": "2026-12-05T23:26:14.376113+00:00",
-    "total_topics_learned": 5661
+    "total_runs": 5662,
+    "last_updated": "2026-12-05T23:29:25.641335+00:00",
+    "total_topics_learned": 5662
   },
   "entries": [
     {
@@ -269181,6 +269181,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-05T23:26:14.376091+00:00",
       "run_number": 5661
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Interval Tree using atomic endpoint-comparing and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput overlapping range queries and multi-core parallel interval intersection execution in real-time computational geometry platforms and concurrent event-scheduling database engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Interval Tree using atomic endpoint comparisons, node splitting via Compare-And-Swap (CAS), and hazard pointers for safe memory management. It enables high-throughput overlapping range queries and parallel interval intersections without locking overhead, making it ideal for real-time computational geometry and event scheduling.",
+      "key_points": [
+        "Utilizes atomic operations and CAS primitives to manage tree modifications and node insertions without locks.",
+        "Employs hazard pointers to safely track and reclaim memory for nodes removed during concurrent structural rotations or splits.",
+        "Tracks maximum endpoint values dynamically at each node to guide efficient overlapping range and intersection queries.",
+        "Ensures thread safety and high throughput under heavy multi-core contention in dynamic event-scheduling platforms."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual usage of atomic compare-and-swap for updating interval tree node states",
+        "correct": "#include <atomic>\n\nstruct IntervalNode {\n    int low, high, max_high;\n    std::atomic<IntervalNode*> left;\n    std::atomic<IntervalNode*> right;\n};\n\nbool updateMaxHigh(std::atomic<int>& max_high_field, int new_val) {\n    int current = max_high_field.load();\n    while (new_val > current) {\n        if (max_high_field.compare_exchange_weak(current, new_val)) {\n            return true;\n        }\n    }\n    return false;\n}",
+        "wrong": "struct IntervalNode { int low, high, max_high; IntervalNode* left; IntervalNode* right; };\n// Modifying max_high without atomic operations in a multi-threaded environment\nvoid updateMaxHigh(IntervalNode* node, int new_val) {\n    if (new_val > node->max_high) {\n        node->max_high = new_val; // Data race hazard!\n    }\n}"
+      },
+      "common_mistakes": [
+        "Failing to use hazard pointers or epoch-based memory reclamation, leading to use-after-free bugs during concurrent node splitting.",
+        "Neglecting to atomically update propagated maximum endpoint values up the tree during concurrent node insertions."
+      ],
+      "best_practices": [
+        "Always protect shared node traversals with hazard pointers to prevent premature memory deallocation by concurrent threads.",
+        "Keep atomic transaction loops tight and use compare_exchange_weak with appropriate memory ordering guarantees (e.g., acquire-release)."
+      ],
+      "when_to_use": "Use this structure when multiple threads concurrently query and update overlapping ranges or time intervals under high-contention environments.",
+      "when_not_to_use": "Avoid when single-threaded simplicity suffices or when memory overhead from hazard pointers and atomic tracking outweighs performance benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you handle memory reclamation safely in a lock-free Interval Tree where nodes can be split or removed concurrently?",
+          "answer": "Hazard pointers are used to register nodes currently being accessed by a thread, ensuring they are only reclaimed after all threads have released their references."
+        },
+        {
+          "question": "Why is tracking the maximum endpoint in each node critical for performance in an interval tree?",
+          "answer": "It allows search and intersection algorithms to prune subtrees that cannot possibly overlap with the query interval, reducing traversal time."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Segment Tree",
+        "Concurrent K-D Tree",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T23:29:25.641312+00:00",
+      "run_number": 5662
     }
   ]
 }
