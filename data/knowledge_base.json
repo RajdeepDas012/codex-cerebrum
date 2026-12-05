@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5634,
-    "last_updated": "2026-12-05T07:37:33.300603+00:00",
-    "total_topics_learned": 5634
+    "total_runs": 5635,
+    "last_updated": "2026-12-05T07:40:46.920521+00:00",
+    "total_topics_learned": 5635
   },
   "entries": [
     {
@@ -267900,6 +267900,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T07:37:33.300585+00:00",
       "run_number": 5634
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Concurrent Hash Map using atomic bucket-resizing and state-transition CAS primitives alongside hazard pointer memory reclamation for high-throughput thread-safe key-value updates and multi-core parallel dynamic bucket reallocation execution in real-time distributed caching platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent hash map enables multiple threads to perform high-throughput insertions, deletions, and lookups simultaneously without blocking. By utilizing atomic Compare-And-Swap (CAS) primitives for bucket resizing and state transitions, alongside hazard pointers for safe memory reclamation, it prevents race conditions and eliminates lock contention in multi-core environments.",
+      "key_points": [
+        "Employs atomic CAS primitives to safely transition bucket states and perform concurrent resizing without global locks.",
+        "Utilizes hazard pointers to track actively accessed nodes, preventing premature memory deallocation by concurrent threads.",
+        "Supports fine-grained bucket-level synchronization to maximize parallelism and throughput under heavy multi-threaded workloads.",
+        "Handles dynamic resizing gracefully by allowing auxiliary threads to help migrate keys during active reallocations."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic CAS-based bucket state transition and hazard pointer registration for thread-safe map access",
+        "correct": "bool insert_key(AtomicBucket& bucket, HazardPointer& hp, Key k, Value v) {\n    while (true) {\n        Node* current = hp.protect(bucket.head);\n        if (is_locked(current)) { help_transfer(bucket); continue; }\n        Node* new_node = new Node(k, v, current);\n        if (bucket.head.compare_exchange_weak(current, new_node)) {\n            hp.clear();\n            return true;\n        }\n        delete new_node;\n    }\n}",
+        "wrong": "bool insert_key(Bucket& bucket, Key k, Value v) {\n    lock_guard<mutex> guard(bucket.mu);\n    bucket.head = new Node(k, v, bucket.head);\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect accessed nodes with hazard pointers, leading to use-after-free bugs during concurrent resizing.",
+        "Using blocking locks within lock-free routines, which re-introduces thread contention and priority inversion."
+      ],
+      "best_practices": [
+        "Integrate epoch-based reclamation or hazard pointers correctly to manage memory overhead and avoid memory leaks.",
+        "Design resizing algorithms to be progressive so helper threads can assist in migrating elements, reducing latency spikes."
+      ],
+      "when_to_use": "Use when building high-performance distributed caches, in-memory databases, or multi-threaded servers requiring extreme read-write concurrency.",
+      "when_not_to_use": "Avoid in single-threaded applications or low-concurrency environments where standard locked maps or simpler synchronizations offer better maintainability and lower complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation issues in a lock-free hash map?",
+          "answer": "Hazard pointers allow threads to publish references to nodes they are currently accessing, blocking other threads from freeing those specific memory addresses until the accessing threads unprotect them."
+        },
+        {
+          "question": "What is the primary challenge when resizing a lock-free hash map dynamically?",
+          "answer": "Ensuring that concurrent read, write, and delete operations do not miss keys or corrupt buckets while elements are being migrated to a new, larger array."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Lock-Free Skip Lists",
+        "Atomic Compare-And-Swap (CAS) Synchronization Patterns"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T07:40:46.920503+00:00",
+      "run_number": 5635
     }
   ]
 }
