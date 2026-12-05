@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5644,
-    "last_updated": "2026-12-05T17:16:00.058833+00:00",
-    "total_topics_learned": 5644
+    "total_runs": 5645,
+    "last_updated": "2026-12-05T17:19:13.369692+00:00",
+    "total_topics_learned": 5645
   },
   "entries": [
     {
@@ -268374,6 +268374,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T17:16:00.058812+00:00",
       "run_number": 5644
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and node-tower-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value indexing and multi-core parallel sorted range query execution in real-time in-memory database platforms and concurrent caching engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent skip-list that utilizes atomic compare-and-swap (CAS) primitives for forward pointer linking and node tower splicing. Hazard pointers are integrated to safely manage memory reclamation in multi-threaded environments, preventing ABA problems and use-after-free bugs. It is crucial for building high-throughput in-memory key-value stores and concurrent caching layers that require scalable ordered range queries.",
+      "key_points": [
+        "Uses atomic CAS operations to link and unlink multi-level node forward pointers without blocking threads.",
+        "Employs randomized tower heights to maintain probabilistic logarithmic search and insertion performance.",
+        "Integrates hazard pointers to track active thread references to nodes, ensuring safe deferred memory reclamation.",
+        "Supports multi-core parallel sorted range queries by traversing predictable node layers concurrently."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic linking of a skip-list node level using CAS while protecting memory with hazard pointers.",
+        "correct": "bool CASLink(Node* pred, Node* curr, Node* succ, int level) {\n    return pred->next[level].compare_exchange_strong(succ, curr);\n}",
+        "wrong": "bool BadLink(Node* pred, Node* curr, int level) {\n    pred->next[level] = curr; // Non-atomic write causes race conditions\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to mark nodes logically deleted (using a marked bit on pointers) before physically splicing them out of the tower.",
+        "Neglecting hazard pointer registration during node traversal, leading to premature memory deallocation."
+      ],
+      "best_practices": [
+        "Always mark the bottom-level forward pointer first to signify full logical deletion before removing upper levels.",
+        "Batch hazard pointer retirements to reduce synchronization overhead and improve memory reclamation efficiency."
+      ],
+      "when_to_use": "Use when building concurrent in-memory databases or caching engines that require high write throughput and scalable ordered range scans.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or environments where memory footprint overhead of multi-level pointers outweighs concurrency gains.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent a thread from freeing a node while another thread is actively reading its pointers in a lock-free skip-list?",
+          "answer": "By using hazard pointers to publish the node address to a thread-local record before traversal, ensuring memory allocators defer reclamation until no thread holds a hazard reference."
+        },
+        {
+          "question": "What is the purpose of the logical deletion mark on skip-list pointers during concurrent removal?",
+          "answer": "It informs concurrent inserters and searchers that the node is pending physical removal, preventing them from linking new nodes past it or assuming it is a stable part of the structure."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Concurrent Linked Lists",
+        "Concurrent Range Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T17:19:13.369672+00:00",
+      "run_number": 5645
     }
   ]
 }
