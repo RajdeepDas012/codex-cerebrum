@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5651,
-    "last_updated": "2026-12-05T17:38:37.572122+00:00",
-    "total_topics_learned": 5651
+    "total_runs": 5652,
+    "last_updated": "2026-12-05T17:41:51.336904+00:00",
+    "total_topics_learned": 5652
   },
   "entries": [
     {
@@ -268710,6 +268710,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T17:38:37.572102+00:00",
       "run_number": 5651
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-swapping and node-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized binary search tree balancing and multi-core parallel sorted map execution in real-time in-memory caching platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Treap combines binary search tree ordering on keys with heap ordering on random priorities to maintain probabilistic balance without explicit global locks. By utilizing atomic CAS operations for node rotation and priority swapping, combined with hazard pointers, it delivers high-throughput parallel map execution.",
+      "key_points": [
+        "Maintains dual properties: binary search tree order on keys and heap order on randomly assigned priorities.",
+        "Uses atomic compare-and-swap (CAS) primitives to handle lock-free node insertion, rotation, and deletion.",
+        "Employs hazard pointers to safely manage memory reclamation and prevent use-after-free race conditions during concurrent restructuring.",
+        "Ensures probabilistic logarithmic depth, preventing worst-case linear performance typical of unbalanced trees under concurrent modifications."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a lock-free node rotation CAS step for treap balancing.",
+        "correct": "bool rotate_left(std::atomic<Node*>& parent_ptr, Node* curr, Node* right_child) {\n    Node* right_left = right_child->left.load();\n    if (right_child->cas_left(right_left, curr)) {\n        curr->right.store(right_left);\n        return parent_ptr.compare_exchange_strong(curr, right_child);\n    }\n    return false;\n}",
+        "wrong": "bool rotate_left_wrong(Node* curr, Node* right_child) {\n    curr->right = right_child->left;\n    right_child->left = curr;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing pointers, leading to memory corruption or segmentation faults when another thread frees the node.",
+        "Ignoring the ABA problem during lock-free node rotations and pointer updates."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection for any node before reading its child pointers or priority fields in a concurrent environment.",
+        "Keep random priority generation fast and thread-safe to minimize contention during node allocation phases."
+      ],
+      "when_to_use": "Use when you require high-throughput sorted map operations with frequent updates across many concurrent threads without the bottleneck of global locking.",
+      "when_not_to_use": "Avoid when memory usage overhead from hazard pointers and random priority metadata is prohibitive, or when simpler lock-based fine-grained locking suffices.",
+      "interview_questions": [
+        {
+          "question": "How does a Treap maintain balance without explicit rebalancing passes like AVL or Red-Black trees?",
+          "answer": "A Treap maintains probabilistic balance by assigning each node a random priority upon creation and enforcing heap-order invariant alongside standard binary search tree key ordering."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free Treap?",
+          "answer": "Hazard pointers prevent a thread from freeing a node while another concurrent thread is still referencing or traversing pointers within that node, avoiding race conditions and use-after-free errors."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Lock-Free Skip Lists",
+        "Concurrent Binary Search Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T17:41:51.336885+00:00",
+      "run_number": 5652
     }
   ]
 }
