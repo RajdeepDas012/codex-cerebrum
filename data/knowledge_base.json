@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5637,
-    "last_updated": "2026-12-05T07:47:10.742158+00:00",
-    "total_topics_learned": 5637
+    "total_runs": 5638,
+    "last_updated": "2026-12-05T16:56:27.105198+00:00",
+    "total_topics_learned": 5638
   },
   "entries": [
     {
@@ -268043,6 +268043,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T07:47:10.742141+00:00",
       "run_number": 5637
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Lock-Free Queue (Michael-Scott Queue) using atomic head-tail-pointer-updating and node-enqueueing CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-producer multi-consumer message passing and multi-core parallel task queuing execution in real-time asynchronous processing platforms and concurrent event-driven server engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "The Michael-Scott lock-free queue is a classic concurrent FIFO data structure that uses separate head and tail pointers updated via Compare-And-Swap (CAS) primitives. It allows safe multi-producer multi-consumer (MPMC) operations without traditional locking overhead, supported by safe memory reclamation techniques like hazard pointers.",
+      "key_points": [
+        "Employs independent head and tail pointers to reduce lock contention between enqueueing producers and dequeueing consumers.",
+        "Utilizes atomic Compare-And-Swap (CAS) operations to securely advance pointers and link new nodes.",
+        "Maintains a dummy sentinel node at the front of the queue to simplify empty and single-element edge cases.",
+        "Integrates hazard pointers or epoch-based memory reclamation to prevent ABA problems and manage safe node deallocation."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic node-enqueueing logic in a Michael-Scott queue using CAS primitives.",
+        "correct": "struct Node { std::atomic<Node*> next; void* data; };\nstd::atomic<Node*> tail;\nvoid enqueue(void* value) {\n    Node* newNode = new Node{nullptr, value};\n    while (true) {\n        Node* t = tail.load();\n        Node* next = t->next.load();\n        if (t == tail.load()) {\n            if (next == nullptr) {\n                if (t->next.compare_exchange_weak(next, newNode)) {\n                    tail.compare_exchange_strong(t, newNode);\n                    return;\n                }\n            } else {\n                tail.compare_exchange_strong(t, next);\n            }\n        }\n    }\n}",
+        "wrong": "void enqueue(void* value) {\n    Node* newNode = new Node{nullptr, value};\n    tail.load()->next.store(newNode); // Missing atomic synchronization and CAS loops\n    tail.store(newNode);\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to help advance the tail pointer if a previous producer stalled after linking a node but before updating the tail.",
+        "Failing to safely manage memory reclamation, leading to use-after-free bugs when another thread accesses a dequeued node."
+      ],
+      "best_practices": [
+        "Always check if the tail pointer has fallen behind and assist in advancing it before attempting your own enqueue operation.",
+        "Use robust hazard pointer protection or epoch-based garbage collection to track thread-local node references safely."
+      ],
+      "when_to_use": "High-concurrency MPMC scenarios requiring predictable latency, real-time message passing, and event-driven task distribution without mutex bottlenecks.",
+      "when_not_to_use": "Single-threaded applications or systems with low concurrency where simple mutex-backed queues provide better readability and lower instruction overhead.",
+      "interview_questions": [
+        {
+          "question": "Why does the Michael-Scott queue maintain a dummy sentinel node at the head?",
+          "answer": "It ensures that the queue is never truly empty in terms of structure, allowing both head and tail pointers to always point to a valid node and simplifying CAS operations for concurrent enqueues and dequeues."
+        },
+        {
+          "question": "What is the purpose of helping the tail pointer within the enqueue loop?",
+          "answer": "If a producer thread is preempted right after linking a new node but before updating the tail pointer, subsequent producers detect the lagging tail and help advance it before proceeding with their own updates."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Compare-And-Swap (CAS) Primitives",
+        "Lock-Free Stack"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T16:56:27.105179+00:00",
+      "run_number": 5638
     }
   ]
 }

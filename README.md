@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5637** |
-| Last Updated | `2026-12-05T07:47:10.742158+00:00` |
-| Dataset Size | `5637 entries` |
+| Total Topics Learned | **5638** |
+| Last Updated | `2026-12-05T16:56:27.105198+00:00` |
+| Dataset Size | `5638 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4156 |
+| data-structures | 4157 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 226 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Lock-Free Queue (Michael-Scott Queue) using atomic head-tail-pointer-updating and node-enqueueing CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-producer multi-consumer message passing and multi-core parallel task queuing execution in real-time asynchronous processing platforms and concurrent event-driven server engines`
 - `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic node-hashing and branch-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel blockchain state validation execution in real-time distributed ledger platforms and concurrent decentralized storage engines`
 - `Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range queries and multi-core parallel sorted index traversal execution in real-time relational database systems and concurrent in-memory storage engines`
 - `Implementation of a lock-free thread-safe concurrent Concurrent Hash Map using atomic bucket-resizing and state-transition CAS primitives alongside hazard pointer memory reclamation for high-throughput thread-safe key-value updates and multi-core parallel dynamic bucket reallocation execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Lock-Free Stack using atomic head-pointer-swinging and tag-bit-managing CAS primitives alongside hazard pointer memory reclamation for high-throughput LIFO task pushing and multi-core parallel resource pooling execution in real-time asynchronous execution platforms and concurrent memory allocation engines`
-- `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic child-pointer-linking and node-compression CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookup and multi-core parallel prefix matching execution in real-time software-defined networking platforms and concurrent packet forwarding engines`
 
 <!-- STATS_END -->
 
