@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5633,
-    "last_updated": "2026-12-05T07:34:19.624776+00:00",
-    "total_topics_learned": 5633
+    "total_runs": 5634,
+    "last_updated": "2026-12-05T07:37:33.300603+00:00",
+    "total_topics_learned": 5634
   },
   "entries": [
     {
@@ -267852,6 +267852,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T07:34:19.624756+00:00",
       "run_number": 5633
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Lock-Free Stack using atomic head-pointer-swinging and tag-bit-managing CAS primitives alongside hazard pointer memory reclamation for high-throughput LIFO task pushing and multi-core parallel resource pooling execution in real-time asynchronous execution platforms and concurrent memory allocation engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the implementation of a high-performance, thread-safe LIFO stack using atomic compare-and-swap (CAS) primitives and hazard pointers to avoid the ABA problem and lock contention. It enables efficient lock-free task pushing and popping across multiple cores, critical for low-latency asynchronous processing and custom memory allocators.",
+      "key_points": [
+        "Utilizes atomic head-pointer-swinging via compare-and-swap (CAS) loops to safely update the stack top.",
+        "Employs tag bits (or double-word CAS) to mitigate the ABA problem where a node is removed, modified, and re-added between reads.",
+        "Integrates hazard pointer memory reclamation to prevent use-after-free errors without requiring heavy locking mechanisms.",
+        "Optimizes throughput for multi-core parallel resource pooling and real-time asynchronous execution engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a lock-free stack push operation using atomic head-pointer swinging with hazard pointers",
+        "correct": "template<typename T> void push(T const& data) {\n    Node* new_node = new Node(data);\n    new_node->next = head.load();\n    while(!head.compare_exchange_weak(new_node->next, new_node));\n}",
+        "wrong": "template<typename T> void push(T const& data) {\n    Node* new_node = new Node(data);\n    new_node->next = head;\n    head = new_node; // Non-atomic update causes race conditions and data corruption\n}"
+      },
+      "common_mistakes": [
+        "Falling victim to the ABA problem during pop operations where pointer reuse leads to silent data corruption.",
+        "Forgetting to reclaim memory safely, resulting in memory leaks or premature deallocation of nodes still accessed by other threads."
+      ],
+      "best_practices": [
+        "Always pair lock-free data structures with a safe memory reclamation scheme like hazard pointers or epoch-based garbage collection.",
+        "Use weak CAS (`compare_exchange_weak`) inside a loop instead of strong CAS to maximize performance on load-linked/store-conditional architectures.",
+        "Incorporate version tags alongside pointers to uniquely identify structurally distinct updates and eliminate ABA vulnerabilities."
+      ],
+      "when_to_use": "Use when building low-latency, high-concurrency systems such as asynchronous task schedulers, work-stealing queues, or custom memory pools where lock contention would bottleneck performance.",
+      "when_not_to_use": "Avoid when strict FIFO ordering is required, or when standard locks provide adequate throughput and significantly lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "What is the ABA problem in a lock-free stack and how do you solve it?",
+          "answer": "The ABA problem occurs when a thread reads value A, another thread changes it to B and back to A, causing a CAS operation to succeed incorrectly. It is solved using stamped pointers (tag bits) or hazard pointers to track active node usage."
+        },
+        {
+          "question": "Why is compare_exchange_weak preferred over compare_exchange_strong in a retry loop?",
+          "answer": "compare_exchange_weak can spuriously fail even if the value matches the expected value, but on many architectures, it generates more efficient assembly instructions by matching hardware primitives directly."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Queue",
+        "Hazard Pointers",
+        "ABA Problem Mitigation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T07:37:33.300585+00:00",
+      "run_number": 5634
     }
   ]
 }
