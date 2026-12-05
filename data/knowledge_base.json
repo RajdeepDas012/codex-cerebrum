@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5662,
-    "last_updated": "2026-12-05T23:29:25.641335+00:00",
-    "total_topics_learned": 5662
+    "total_runs": 5663,
+    "last_updated": "2026-12-05T23:32:37.251700+00:00",
+    "total_topics_learned": 5663
   },
   "entries": [
     {
@@ -269228,6 +269228,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T23:29:25.641312+00:00",
       "run_number": 5662
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership and multi-core parallel approximate query execution in real-time distributed caching platforms and concurrent database filtering engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Bloom Filter utilizing atomic bitwise operations and Compare-And-Swap (CAS) primitives to support parallel item insertions and probabilistic lookups without locks. By leveraging hazard pointers, it ensures safe memory reclamation, making it ideal for high-throughput distributed caching systems and real-time database query optimization.",
+      "key_points": [
+        "Uses atomic bit-setting operations (such as atomic OR on underlying memory words) to handle parallel updates without traditional mutex locks.",
+        "Employs word-cascading CAS primitives to manage concurrent alterations across bit vector words safely and efficiently.",
+        "Integrates hazard pointers to track thread-local references to dynamically managed internal structures, preventing premature reclamation and ABA problems.",
+        "Provides high-throughput probabilistic set membership suitable for multi-core environments where false positives are acceptable but latency must be minimized."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic bit-setting using fetch_or for a concurrent Bloom Filter bit array",
+        "correct": "#include <atomic>\n#include <vector>\n\nclass ConcurrentBloomFilter {\n    std::vector<std::atomic<uint64_t>> table;\npublic:\n    ConcurrentBloomFilter(size_t size) : table(size) {}\n    void insert(size_t bit_index) {\n        size_t word_idx = bit_index / 64;\n        size_t bit_offset = bit_index % 64;\n        table[word_idx].fetch_or(1ULL << bit_offset, std::memory_order_relaxed);\n    }\n};",
+        "wrong": "#include <vector>\n\nclass ConcurrentBloomFilter {\n    std::vector<uint64_t> table;\npublic:\n    void insert(size_t bit_index) {\n        size_t word_idx = bit_index / 64;\n        size_t bit_offset = bit_index % 64;\n        table[word_idx] |= (1ULL << bit_offset); // Non-atomic write causes race conditions and lost updates\n    }\n};"
+      },
+      "common_mistakes": [
+        "Failing to use atomic read-modify-write instructions (like fetch_or) for setting bits, leading to race conditions and lost bit updates.",
+        "Neglecting proper memory ordering constraints, which can cause inconsistent state visibility across different CPU cores during rapid insertions."
+      ],
+      "best_practices": [
+        "Utilize relaxed memory ordering for individual bit updates where strict sequential consistency between independent bit positions is not required.",
+        "Size the underlying bit array and select the optimal number of hash functions to minimize false positive rates under heavy concurrent workloads."
+      ],
+      "when_to_use": "When building high-throughput distributed caches or database query engines that require fast, lock-free approximate membership checking across multiple threads.",
+      "when_not_to_use": "When absolute zero false positives are required, or when applications demand strict item deletion capabilities without rebuilding the filter (unless using a variant like a Cuckoo Filter).",
+      "interview_questions": [
+        {
+          "question": "How do you ensure thread safety in a Bloom Filter without using heavy mutexes or spinlocks?",
+          "answer": "By organizing the bit array into words and applying atomic bitwise operations (like atomic fetch_or) via hardware-supported CAS primitives."
+        },
+        {
+          "question": "Why might standard non-atomic bit-wise operators fail in a multi-threaded Bloom Filter?",
+          "answer": "Standard read-modify-write operations (like `|=`) are not atomic, meaning two threads updating different bits in the same underlying 64-bit word can overwrite each other's updates, resulting in lost insertions."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Cuckoo Filter",
+        "Lock-free Skip List",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T23:32:37.251679+00:00",
+      "run_number": 5663
     }
   ]
 }
