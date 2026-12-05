@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5643,
-    "last_updated": "2026-12-05T17:12:43.053275+00:00",
-    "total_topics_learned": 5643
+    "total_runs": 5644,
+    "last_updated": "2026-12-05T17:16:00.058833+00:00",
+    "total_topics_learned": 5644
   },
   "entries": [
     {
@@ -268327,6 +268327,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T17:12:43.053256+00:00",
       "run_number": 5643
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent BFD-Tree (Buffered Finding-Dispersing Tree) using atomic buffer-merging and node-buffering CAS primitives alongside hazard pointer memory reclamation for high-throughput write-optimized indexing and multi-core parallel asynchronous update execution in real-time logging platforms and concurrent time-series storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent Buffered Finding-Dispersing Tree (BFD-Tree), utilizing atomic buffer-merging and node-buffering Compare-And-Swap (CAS) operations. By integrating hazard pointer memory reclamation, it ensures safe memory management without traditional locks, making it ideal for high-throughput, write-intensive systems like real-time logging platforms.",
+      "key_points": [
+        "Leverages atomic buffer-merging and node-buffering CAS primitives to manage concurrent writes without lock contention.",
+        "Employs hazard pointer memory reclamation to securely free nodes accessed concurrently by multiple reader and writer threads.",
+        "Optimizes write performance by buffering updates before structural integration, reducing random I/O and cache misses in time-series engines.",
+        "Facilitates multi-core parallel asynchronous update execution for high-throughput stream ingestion and logging frameworks."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe node-buffering and CAS-based buffer updates with hazard pointers in a concurrent BFD-Tree.",
+        "correct": "bool insert_buffered(BFDNode* head, int value, HazardPointerManager& hpm) {\n    HazardPointer hp = hpm.protect(head);\n    while (true) {\n        NodeBuffer* old_buf = head->buffer.load();\n        NodeBuffer* new_buf = append_to_buffer(old_buf, value);\n        if (head->buffer.compare_exchange_weak(old_buf, new_buf)) {\n            hpm.release(hp);\n            return true;\n        }\n    }\n}",
+        "wrong": "bool insert_buffered(BFDNode* head, int value) {\n    head->buffer = append_to_buffer(head->buffer, value); // Not thread-safe, race condition on buffer assignment\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to register and clear hazard pointers before reclaiming memory from merged node buffers, leading to memory corruption.",
+        "Failing to handle ABA problems during atomic buffer-merging sequences on high-contention nodes."
+      ],
+      "best_practices": [
+        "Ensure hazard pointers are acquired immediately before reading shared node references and cleared promptly after traversal.",
+        "Design buffer sizes to balance write-latency reduction against memory consumption overhead in high-throughput pipelines."
+      ],
+      "when_to_use": "Use when building high-throughput, write-optimized data systems like real-time logging platforms and time-series databases that demand lock-free concurrency.",
+      "when_not_to_use": "Avoid in read-heavy applications where immediate global visibility of updates is strictly required over deferred write buffering.",
+      "interview_questions": [
+        {
+          "question": "How do atomic buffer-merging CAS primitives prevent race conditions in a concurrent BFD-Tree?",
+          "answer": "They ensure that updates to node buffers occur atomically, allowing threads to retry safely via compare-and-swap loops if another thread modifies the buffer concurrently."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing memory reclamation in a lock-free BFD-Tree?",
+          "answer": "Hazard pointers protect nodes and buffers from being prematurely freed while other threads are actively traversing or updating them, preventing use-after-free bugs without locks."
+        }
+      ],
+      "related_topics": [
+        "Lock-free skip lists",
+        "Hazard pointer memory management",
+        "Write-optimized B-trees and LSM trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T17:16:00.058812+00:00",
+      "run_number": 5644
     }
   ]
 }
