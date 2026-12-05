@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5635** |
-| Last Updated | `2026-12-05T07:40:46.920521+00:00` |
-| Dataset Size | `5635 entries` |
+| Total Topics Learned | **5636** |
+| Last Updated | `2026-12-05T07:43:58.512559+00:00` |
+| Dataset Size | `5636 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4155 |
+| data-structures | 4156 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 225 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range queries and multi-core parallel sorted index traversal execution in real-time relational database systems and concurrent in-memory storage engines`
 - `Implementation of a lock-free thread-safe concurrent Concurrent Hash Map using atomic bucket-resizing and state-transition CAS primitives alongside hazard pointer memory reclamation for high-throughput thread-safe key-value updates and multi-core parallel dynamic bucket reallocation execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Lock-Free Stack using atomic head-pointer-swinging and tag-bit-managing CAS primitives alongside hazard pointer memory reclamation for high-throughput LIFO task pushing and multi-core parallel resource pooling execution in real-time asynchronous execution platforms and concurrent memory allocation engines`
 - `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic child-pointer-linking and node-compression CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookup and multi-core parallel prefix matching execution in real-time software-defined networking platforms and concurrent packet forwarding engines`
 - `Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership testing and multi-core parallel distributed caching verification execution in real-time content delivery networks and concurrent database query optimization engines`
-- `Implementation of a lock-free thread-safe concurrent Interval Tree using atomic node-overlapping and endpoint-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput temporal range overlapping queries and multi-core parallel event scheduling execution in real-time calendar management platforms and concurrent resource allocation engines`
 
 <!-- STATS_END -->
 
