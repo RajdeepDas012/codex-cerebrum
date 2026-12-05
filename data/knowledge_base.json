@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5664,
-    "last_updated": "2026-12-05T23:35:48.527927+00:00",
-    "total_topics_learned": 5664
+    "total_runs": 5665,
+    "last_updated": "2026-12-05T23:38:59.538833+00:00",
+    "total_topics_learned": 5665
   },
   "entries": [
     {
@@ -269322,6 +269322,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T23:35:48.527906+00:00",
       "run_number": 5664
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Disjoint Set (Union-Find) using atomic parent-pointer-compression and rank-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence class tracking and multi-core parallel connected components execution in real-time network topology analysis platforms and concurrent graph processing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Disjoint Set (Union-Find) structure utilizing atomic operations and hazard pointers. It enables high-throughput equivalence class tracking and parallel connected component analysis across multiple threads without lock contention.",
+      "key_points": [
+        "Uses atomic parent-pointer updates and compare-and-swap (CAS) primitives for lock-free union and find operations.",
+        "Implements atomic path compression to flatten trees concurrently without race conditions.",
+        "Employs hazard pointers to safely manage memory reclamation of deleted or merged nodes.",
+        "Ensures linearizability for concurrent rank-merging to maintain overall tree balance."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic find with lock-free path compression using CAS loops.",
+        "correct": "int find(int i, std::atomic<int>* parent) {\n    int root = i;\n    while (parent[root].load() >= 0) {\n        root = parent[root].load();\n    }\n    int curr = i;\n    while (curr != root) {\n        int next = parent[curr].load();\n        parent[curr].compare_exchange_strong(next, root);\n        curr = next;\n    }\n    return root;\n}",
+        "wrong": "int find(int i, std::vector<int>& parent) {\n    if (parent[i] < 0) return i;\n    return parent[i] = find(parent[i], parent); // Not thread-safe, race conditions on non-atomic updates\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect memory access with hazard pointers during concurrent node reallocation.",
+        "Using standard non-atomic assignments for parent pointer updates and path compression."
+      ],
+      "best_practices": [
+        "Always validate node states using hazard pointers before reading through parent pointers.",
+        "Employ bounded retry loops with backoff strategies on high-contention CAS failures."
+      ],
+      "when_to_use": "Use when managing heavy concurrent graph transformations, dynamic connectivity queries, or network routing topology evaluations across numerous threads.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple scenarios where standard sequential Disjoint Set implementations with trivial overhead suffice.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent ABA problems when performing lock-free pointer compression in a Disjoint Set structure?",
+          "answer": "By coupling version tags or node generation counts with the parent pointers, or by utilizing hazard pointers that prevent node recycling while a thread is traversing the path."
+        },
+        {
+          "question": "Why is rank-merging more complex in a lock-free concurrent Disjoint Set compared to a sequential version?",
+          "answer": "Because multiple threads might attempt to union different sets attached to the same root simultaneously, requiring CAS loops to safely update ranks and parent references without losing updates."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Lock-Free Graph Algorithms",
+        "Atomic Compare-And-Swap Primitives"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T23:38:59.538812+00:00",
+      "run_number": 5665
     }
   ]
 }
