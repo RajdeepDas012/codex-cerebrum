@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5626** |
-| Last Updated | `2026-12-05T07:11:44.875508+00:00` |
-| Dataset Size | `5626 entries` |
+| Total Topics Learned | **5627** |
+| Last Updated | `2026-12-05T07:15:01.583977+00:00` |
+| Dataset Size | `5627 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4146 |
+| data-structures | 4147 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 225 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Fenwick Tree using atomic point-updating and prefix-sum-calculating CAS primitives alongside hazard pointer memory reclamation for high-throughput cumulative frequency tracking and multi-core parallel dynamic array aggregation execution in real-time streaming analytics platforms and concurrent metrics monitoring engines`
 - `Implementation of a lock-free thread-safe concurrent B-Link Tree using atomic right-link-traversing and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index traversal and multi-core parallel page latch-free querying execution in real-time relational database systems and concurrent in-memory storage engines`
 - `Implementation of a lock-free thread-safe concurrent Bounded SPSc Ring Buffer using atomic head-tail-advancing and cache-line-padding CAS primitives alongside hazard pointer memory reclamation for high-throughput single-producer single-consumer streaming and multi-core parallel inter-thread telemetry communication execution in real-time high-frequency trading platforms and concurrent audio processing engines`
 - `Implementation of a lock-free thread-safe concurrent Graph Adjacency List using atomic vertex-adding and edge-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput dynamic graph traversal and multi-core parallel edge modification execution in real-time social networking platforms and concurrent graph database engines`
 - `Implementation of a lock-free thread-safe concurrent Bounded MPMC Queue using atomic head-tail-advancing and ring-buffer-slot-claiming CAS primitives alongside hazard pointer memory reclamation for high-throughput task producer-consumer buffering and multi-core parallel message passing execution in real-time trading systems and concurrent actor-model messaging engines`
-- `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-linking and priority-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable heap operations and multi-core parallel priority queue execution in real-time operating system platforms and concurrent job scheduling engines`
 
 <!-- STATS_END -->
 
