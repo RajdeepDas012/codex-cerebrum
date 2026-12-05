@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5614,
-    "last_updated": "2026-12-05T00:03:10.143301+00:00",
-    "total_topics_learned": 5614
+    "total_runs": 5615,
+    "last_updated": "2026-12-05T00:06:31.107721+00:00",
+    "total_topics_learned": 5615
   },
   "entries": [
     {
@@ -266949,6 +266949,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T00:03:10.143281+00:00",
       "run_number": 5614
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel spatial database range query execution in real-time geographic information platforms and concurrent location-based service engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent R-Tree spatial index utilizing atomic compare-and-swap (CAS) primitives for non-blocking node splits and bounding-box updates. It employs hazard pointers to ensure safe memory reclamation, enabling high-throughput multi-core parallel spatial querying for real-time geographic information systems.",
+      "key_points": [
+        "Utilizes atomic CAS operations to manage concurrent bounding-box adjustments and leaf/internal node splits without global locks.",
+        "Integrates hazard pointer memory reclamation to safely free detached or overwritten spatial nodes in multi-threaded environments.",
+        "Optimizes multi-core parallel spatial queries like bounding box intersections and nearest-neighbor searches.",
+        "Balances tree structures dynamically under high-contention write loads typical of real-time location tracking services."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic bounding box enlargement and node split coordination using CAS primitives.",
+        "correct": "bool update_bbox_cas(RTreeNode* node, const BoundingBox& new_box) {\n    BoundingBox current = node->bbox.load();\n    BoundingBox expanded = current.merge(new_box);\n    while (!node->bbox.compare_exchange_weak(current, expanded)) {\n        expanded = current.merge(new_box);\n    }\n    return true;\n}",
+        "wrong": "bool update_bbox_unsafe(RTreeNode* node, const BoundingBox& new_box) {\n    node->bbox = node->bbox.merge(new_box);\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle ABA problems during concurrent node replacement or splitting phases.",
+        "Not protecting traversed child pointers with hazard pointers, leading to use-after-free race conditions.",
+        "Locking the entire subtree during structural modifications instead of fine-grained node-level CAS operations."
+      ],
+      "best_practices": [
+        "Protect all referenced spatial nodes during traversal using hazard pointers before reading child pointers.",
+        "Design bounding box merging and splitting logic to be idempotent under failed CAS iterations.",
+        "Minimize deep tree traversals within critical retry loops to reduce CPU cache contention."
+      ],
+      "when_to_use": "Use when building high-throughput spatial databases, real-time vehicle tracking platforms, or location-based services requiring low-latency multi-threaded range queries.",
+      "when_not_to_use": "Avoid in single-threaded applications or static datasets where simpler, lock-based spatial indices provide lower memory overhead and simpler code maintenance.",
+      "interview_questions": [
+        {
+          "question": "How do you handle node splits atomically in a lock-free R-Tree without locking the whole path?",
+          "answer": "By using CAS primitives to update child pointers and parent bounding boxes atomically, often relying on version stamps or flags to signal active splits to concurrent readers and writers."
+        },
+        {
+          "question": "Why are hazard pointers preferred over garbage collection in high-performance lock-free spatial data structures?",
+          "answer": "Hazard pointers provide deterministic, low-latency memory reclamation without the unpredictable pause times of tracing garbage collectors, which is crucial for real-time systems."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B+ Trees",
+        "Concurrent Quadtrees",
+        "Hazard Pointers and Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T00:06:31.107700+00:00",
+      "run_number": 5615
     }
   ]
 }
