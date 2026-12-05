@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5630,
-    "last_updated": "2026-12-05T07:24:37.833396+00:00",
-    "total_topics_learned": 5630
+    "total_runs": 5631,
+    "last_updated": "2026-12-05T07:27:52.077004+00:00",
+    "total_topics_learned": 5631
   },
   "entries": [
     {
@@ -267709,6 +267709,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T07:24:37.833377+00:00",
       "run_number": 5630
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Interval Tree using atomic node-overlapping and endpoint-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput temporal range overlapping queries and multi-core parallel event scheduling execution in real-time calendar management platforms and concurrent resource allocation engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent, lock-free Interval Tree designed to safely handle overlapping range queries and dynamic endpoint updates across multiple threads without traditional locking bottlenecks. By employing compare-and-swap (CAS) primitives and hazard pointers, it ensures safe memory reclamation and high-throughput execution for multi-core temporal systems.",
+      "key_points": [
+        "Utilizes atomic node-overlapping operations to safely traverse and detect range intersections in a multi-threaded environment.",
+        "Employs endpoint-updating Compare-And-Swap (CAS) primitives to modify intervals without blocking concurrent readers or writers.",
+        "Integrates hazard pointers for safe, lock-free memory reclamation, preventing use-after-free bugs during concurrent node restructuring.",
+        "Maximizes parallel performance for real-time calendar management platforms and dynamic resource allocation engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic CAS-based hazard pointer protection pattern for accessing a shared interval tree node.",
+        "correct": "template <typename T>\nvoid* safe_read_node(std::atomic<Node<T>*>& node_ptr, HazardPointerRegistry& hp_registry) {\n    HazardPointer* hp = hp_registry.acquire();\n    Node<T>* node;\n    do {\n        node = node_ptr.load(std::memory_order_acquire);\n        hp->set(node);\n    } while (node != node_ptr.load(std::memory_order_relaxed));\n    return node;\n}",
+        "wrong": "template <typename T>\nvoid* unsafe_read_node(std::atomic<Node<T>*>& node_ptr) {\n    return node_ptr.load(std::memory_order_relaxed); // Missing hazard pointer protection, prone to ABA/UAF\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect pointer traversal with hazard pointers, leading to memory corruption when another thread deletes a node.",
+        "Using incorrect memory ordering (e.g., relaxed instead of acquire-release) around CAS primitives, resulting in stale max-endpoint visibility."
+      ],
+      "best_practices": [
+        "Always acquire and publish hazard pointers prior to dereferencing any dynamically allocated tree node pointers.",
+        "Keep critical sections inside lock-free loops as short as possible to minimize CAS retry contention under high thread counts."
+      ],
+      "when_to_use": "Use when building high-concurrency systems like real-time scheduling engines or calendar platforms that undergo frequent, overlapping range lookups and updates.",
+      "when_not_to_use": "Avoid in single-threaded applications or low-concurrency environments where standard locks provide simpler maintenance and comparable performance.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when updating interval endpoints using CAS?",
+          "answer": "By combining the pointer with a monotonically increasing version counter or tag, ensuring that even if a node's address is reused, the CAS operation detects the state change."
+        },
+        {
+          "question": "Why are hazard pointers preferred over garbage collection in high-throughput lock-free interval trees?",
+          "answer": "Hazard pointers offer deterministic, low-latency memory reclamation without the unpredictable pause times and overhead associated with tracing garbage collectors."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointer Memory Management",
+        "Lock-Free Concurrent Search Trees",
+        "Temporal Range Query Optimization"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T07:27:52.076989+00:00",
+      "run_number": 5631
     }
   ]
 }
