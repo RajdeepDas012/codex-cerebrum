@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5619,
-    "last_updated": "2026-12-05T00:19:50.591305+00:00",
-    "total_topics_learned": 5619
+    "total_runs": 5620,
+    "last_updated": "2026-12-05T00:23:07.978117+00:00",
+    "total_topics_learned": 5620
   },
   "entries": [
     {
@@ -267191,6 +267191,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T00:19:50.591285+00:00",
       "run_number": 5619
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent BK-Tree using atomic edit-distance-checking and child-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate string matching and multi-core parallel fuzzy search execution in real-time spell-checking platforms and concurrent biometric identification engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent, lock-free BK-Tree metric tree for approximate string matching, leveraging atomic Compare-And-Swap (CAS) primitives for distance-based child linking and hazard pointers for safe memory management. It enables high-throughput multi-core fuzzy searches without mutex contention.",
+      "key_points": [
+        "Utilizes atomic operations (CAS) for lock-free dynamic insertion and child linking based on edit distances.",
+        "Employs hazard pointers to safely reclaim memory of deleted or unlinked nodes in concurrent environments.",
+        "Optimizes spatial traversal for approximate string matching and metric space searches across multiple cores.",
+        "Eliminates deadlocks and thread blocking during concurrent metric tree reads and writes."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic child-linking via CAS and safe pointer management in a lock-free BK-Tree structure",
+        "correct": "bool link_child(Node* parent, int dist, Node* new_child) {\n    while (true) {\n        Node* current = parent->children[dist].load();\n        new_child->next.store(current);\n        if (parent->children[dist].compare_exchange_weak(current, new_child)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool link_child(Node* parent, int dist, Node* new_child) {\n    // Mutex locking defeats the lock-free design and degrades multi-core throughput\n    std::lock_guard<std::mutex> lock(parent->mtx);\n    parent->children[dist] = new_child;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed child pointers with hazard pointers, leading to use-after-free bugs.",
+        "Using blocking synchronization primitives inside lock-free paths, which introduces priority inversion and contention."
+      ],
+      "best_practices": [
+        "Integrate hazard pointer retirement queues per thread to amortize reclamation overhead.",
+        "Carefully bound the distance array or use dynamic bucket allocations to prevent sparse memory bloat."
+      ],
+      "when_to_use": "Use when building high-throughput spell checkers, biometric identification matching, or autocomplete engines requiring concurrent fuzzy search operations.",
+      "when_not_to_use": "Avoid in single-threaded applications or strict memory-constrained environments where simpler lock-based trees or standard hash maps suffice.",
+      "interview_questions": [
+        {
+          "question": "How do you handle safe memory reclamation when multiple threads traverse and modify a lock-free BK-Tree simultaneously?",
+          "answer": "By using hazard pointers to register nodes currently being accessed by a thread before reading their children, preventing deletion until no thread holds a hazard reference to them."
+        },
+        {
+          "question": "Why is CAS-based node linking preferred over coarse-grained locking for concurrent metric trees?",
+          "answer": "CAS operations avoid thread blocking, context switching overhead, and lock contention, allowing multiple cores to perform insertions and fuzzy queries concurrently with high throughput."
+        }
+      ],
+      "related_topics": [
+        "hazard-pointers",
+        "lock-free-data-structures",
+        "approximate-string-matching"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T00:23:07.978097+00:00",
+      "run_number": 5620
     }
   ]
 }
