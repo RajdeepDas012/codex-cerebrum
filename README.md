@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5649** |
-| Last Updated | `2026-12-05T17:32:10.044969+00:00` |
-| Dataset Size | `5649 entries` |
+| Total Topics Learned | **5650** |
+| Last Updated | `2026-12-05T17:35:22.804839+00:00` |
+| Dataset Size | `5650 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4168 |
+| data-structures | 4169 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 226 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic root-merging and null-path-length-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel meld execution in real-time task schedulers and concurrent job processing engines`
 - `Implementation of a lock-free thread-safe concurrent Y-Fast Trie using atomic leaf-pointer-updating and bucket-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput compact integer searching and multi-core parallel dynamic predecessor-successor query execution in real-time core router platforms and concurrent packet forwarding engines`
 - `Implementation of a lock-free thread-safe concurrent X-Fast Trie using atomic pointer-compression and path-halving CAS primitives alongside hazard pointer memory reclamation for high-throughput integer prefix lookup and multi-core parallel predecessor-successor search execution in real-time IP routing platforms and concurrent packet classification engines`
 - `Implementation of a lock-free thread-safe concurrent TST (Ternary Search Tree) using atomic character-branch-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix-based string searching and multi-core parallel autocomplete execution in real-time search engine platforms and concurrent text indexing engines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel multi-dimensional range query execution in real-time geographic information systems and concurrent spatial database engines`
-- `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and node-tower-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value indexing and multi-core parallel sorted range query execution in real-time in-memory database platforms and concurrent caching engines`
 
 <!-- STATS_END -->
 

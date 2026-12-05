@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5649,
-    "last_updated": "2026-12-05T17:32:10.044969+00:00",
-    "total_topics_learned": 5649
+    "total_runs": 5650,
+    "last_updated": "2026-12-05T17:35:22.804839+00:00",
+    "total_topics_learned": 5650
   },
   "entries": [
     {
@@ -268614,6 +268614,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T17:32:10.044949+00:00",
       "run_number": 5649
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic root-merging and null-path-length-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel meld execution in real-time task schedulers and concurrent job processing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design and implementation of a lock-free concurrent Leftist Heap, utilizing atomic compare-and-swap (CAS) primitives and hazard pointers. It enables high-throughput, thread-safe mergeable priority queue operations and parallel melds essential for real-time task schedulers.",
+      "key_points": [
+        "Uses atomic root-merging and null-path-length (NPL) updates via CAS operations to maintain heap invariants without global locks.",
+        "Employs hazard pointer memory reclamation to safely manage node lifecycles under concurrent modifications.",
+        "Supports efficient mergeable priority queue operations, allowing disparate task queues to combine with sub-linear complexity.",
+        "Optimized for high-throughput multi-core parallel job processing engines and real-time schedulers."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic pointer updating for a leftist heap node merge operation using CAS primitives.",
+        "correct": "bool try_merge(std::atomic<Node*>& dest, Node* new_node, HazardPointer& hp) {\n    Node* current = dest.load(std::memory_order_acquire);\n    hp.protect(current);\n    Node* merged = merge_nodes(current, new_node);\n    return dest.compare_exchange_strong(current, merged, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "Node* try_merge(Node* dest, Node* new_node) {\n    // Missing atomic operations and hazard pointer protection, leading to race conditions.\n    return merge_nodes(dest, new_node);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed nodes with hazard pointers, causing use-after-free bugs during node reclamation.",
+        "Neglecting memory ordering constraints when performing atomic CAS loops on null-path-length values."
+      ],
+      "best_practices": [
+        "Always bind hazard pointer protection to nodes before reading their left or right child pointers.",
+        "Use backoff strategies within retry loops for CAS-heavy root-merging operations under high contention."
+      ],
+      "when_to_use": "Use when building real-time multi-core task schedulers or concurrent job engines requiring frequent, efficient merging of priority queues.",
+      "when_not_to_use": "Avoid when standard single-threaded priority queues suffice or when overheads of hazard pointers and CAS retries outweigh concurrent benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you maintain the leftist heap property (NPL of left child >= NPL of right child) safely under concurrent modifications without locks?",
+          "answer": "By recalculating null-path-lengths locally and applying atomic CAS loops to swap subtrees and update root pointers safely."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard reference counting in lock-free leftist heap implementations?",
+          "answer": "Hazard pointers avoid the high synchronization overhead and memory footprint overhead of atomic reference counters on every node access during fast traversal and merging."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Binomial Heaps",
+        "Concurrent Priority Queues",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T17:35:22.804818+00:00",
+      "run_number": 5650
     }
   ]
 }
