@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5653,
-    "last_updated": "2026-12-05T23:00:39.879574+00:00",
-    "total_topics_learned": 5653
+    "total_runs": 5654,
+    "last_updated": "2026-12-05T23:03:51.830405+00:00",
+    "total_topics_learned": 5654
   },
   "entries": [
     {
@@ -268805,6 +268805,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T23:00:39.879553+00:00",
       "run_number": 5653
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Lock-Free Work-Stealing Deque using atomic top-bottom-pointer-adjusting and descriptor-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput task parallelism and multi-core parallel load-balancing execution in real-time task-based runtime engines and concurrent thread pool execution frameworks",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free work-stealing deque is a specialized double-ended queue that allows an owner thread to push and pop tasks from the bottom with minimal synchronization, while other thief threads can steal tasks from the top using atomic CAS primitives. It is essential for high-performance task-based parallel runtimes like Go, TBB, and ForkJoin pools, maximizing core utilization and throughput.",
+      "key_points": [
+        "Owner thread operates primarily on the bottom pointer, allowing fast local task submission and retrieval.",
+        "Thief threads compete to steal tasks from the top pointer using atomic Compare-And-Swap (CAS) operations.",
+        "Hazard pointers or epoch-based memory reclamation manage safe node recycling under concurrent deque resizing.",
+        "Race conditions occur when the deque has only a single element and both owner pop and thief steal attempt access simultaneously."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic top-bottom pointer adjustment for a lock-free work-stealing deque node pop operation",
+        "correct": "bool pop_bottom(T& item) {\n    long long b = bottom.load(std::memory_order_relaxed) - 1;\n    bottom.store(b, std::memory_order_relaxed);\n    std::atomic_thread_fence(std::memory_order_seq_cst);\n    long long t = top.load(std::memory_order_acquire);\n    if (t > b) {\n        bottom.store(b + 1, std::memory_order_relaxed);\n        return false;\n    }\n    if (t == b) {\n        if (!top.compare_exchange_strong(t, t + 1, std::memory_order_seql_cst, std::memory_order_relaxed)) {\n            bottom.store(b + 1, std::memory_order_relaxed);\n            return false;\n        }\n        bottom.store(b + 1, std::memory_order_relaxed);\n    }\n    item = array[b % capacity];\n    return true;\n}",
+        "wrong": "bool pop_bottom_wrong(T& item) {\n    long long b = bottom.fetch_sub(1);\n    long long t = top.load();\n    if (t > b) { bottom.fetch_add(1); return false; }\n    item = array[b % capacity];\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to establish a strict sequential consistency memory fence or atomic acquire-release ordering between bottom decrement and top load, leading to missed race conditions.",
+        "Incorrectly handling the single-element contention case where the owner pop and thief steal collide on the same array index."
+      ],
+      "best_practices": [
+        "Use relaxed memory orderings where safe combined with explicit fences to minimize cache invalidation overhead.",
+        "Implement hazard pointers to safely defer deallocation of dynamically resized backing arrays in multi-threaded environments."
+      ],
+      "when_to_use": "When building high-throughput task-based parallelism frameworks or thread pools requiring efficient work-distribution across many cores.",
+      "when_not_to_use": "In simple single-threaded applications or low-concurrency environments where standard mutex-backed deques or blocking queues are simpler and sufficiently fast.",
+      "interview_questions": [
+        {
+          "question": "How do you resolve a collision between an owner popping the last element and a thief stealing the same element?",
+          "answer": "By using a CAS operation on the top pointer; only one thread will successfully increment the top pointer, while the loser detects the conflict and backs off."
+        },
+        {
+          "question": "Why is memory reclamation difficult in a lock-free work-stealing deque?",
+          "answer": "Because backing arrays can be resized and freed concurrently while other thief threads might still hold stale references to the old array slots, requiring mechanisms like hazard pointers or epoch-based garbage collection."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Work-Stealing Schedulers",
+        "Lock-Free Concurrent Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T23:03:51.830384+00:00",
+      "run_number": 5654
     }
   ]
 }
