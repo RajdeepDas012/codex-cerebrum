@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5613,
-    "last_updated": "2026-12-04T23:59:47.483939+00:00",
-    "total_topics_learned": 5613
+    "total_runs": 5614,
+    "last_updated": "2026-12-05T00:03:10.143301+00:00",
+    "total_topics_learned": 5614
   },
   "entries": [
     {
@@ -266900,6 +266900,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-04T23:59:47.483919+00:00",
       "run_number": 5613
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List Map using atomic forward-pointer-linking and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookup and multi-core parallel sorted range scan execution in real-time in-memory database platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Skip-List Map utilizes atomic forward-pointer-linking and node-splicing CAS primitives alongside hazard pointers to achieve high-throughput ordered key-value operations and parallel sorted range scans without lock contention. This architecture is vital for real-time in-memory databases and concurrent key-value storage engines requiring scalable multi-core data access.",
+      "key_points": [
+        "Leverages multi-level probabilistic balancing to achieve expected O(log n) search, insertion, and deletion times without global locks.",
+        "Employs atomic compare-and-swap (CAS) primitives for forward-pointer-linking and node-splicing to manage concurrent structural modifications safely.",
+        "Integrates hazard pointer memory reclamation to prevent premature deallocation of nodes currently traversed by concurrent threads.",
+        "Enables high-throughput ordered key-value lookup and parallel sorted range scans suited for modern multi-core in-memory database workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node insertion using CAS primitives in a lock-free skip-list environment",
+        "correct": "bool CASInsert(Node* expected_next, Node* new_node, std::atomic<Node*>& forward_ptr) {\n    return forward_ptr.compare_exchange_weak(expected_next, new_node, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool UnsafeInsert(Node* new_node, std::atomic<Node*>& forward_ptr) {\n    Node* old = forward_ptr.load();\n    forward_ptr.store(new_node);\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle the marked bit pattern on node deletion, allowing concurrent threads to insert after logically deleted nodes.",
+        "Neglecting hazard pointer protection during multi-level traversals, leading to use-after-free race conditions.",
+        "Using sequential consistency everywhere instead of optimized acquire-release memory orderings, causing severe scalability bottlenecks."
+      ],
+      "best_practices": [
+        "Use distinct mark bits on next pointers to flag nodes undergoing logical deletion before physical unlinking.",
+        "Protect all traversed nodes with hazard pointers until the traversal step completes or references are dropped.",
+        "Profile memory reclamation intervals carefully to balance reclamation latency and memory overhead."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory databases, concurrent key-value stores, or real-time indexing engines that require frequent ordered range scans under heavy multi-threaded contention.",
+      "when_not_to_use": "Avoid when memory footprint is extremely constrained or when simple single-threaded performance suffices, as skip-list pointer overhead and hazard management introduce complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you safely handle concurrent deletion and insertion in a lock-free skip-list without using locks?",
+          "answer": "By using a two-step deletion process: first logically marking the node's forward pointers using a CAS bit, and then physically unlinking the node via subsequent CAS operations while protecting accessed nodes with hazard pointers."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard reference counting in lock-free skip-lists?",
+          "answer": "Hazard pointers avoid the high cache-line contention and atomic overhead associated with updating centralized reference counters on every single node access during deep traversal paths."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Safe Memory Reclamation",
+        "Lock-Free Concurrent Hash Maps",
+        "Lock-Free B-Trees and Range Queries"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T00:03:10.143281+00:00",
+      "run_number": 5614
     }
   ]
 }

@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5613** |
-| Last Updated | `2026-12-04T23:59:47.483939+00:00` |
-| Dataset Size | `5613 entries` |
+| Total Topics Learned | **5614** |
+| Last Updated | `2026-12-05T00:03:10.143301+00:00` |
+| Dataset Size | `5614 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4134 |
+| data-structures | 4135 |
 | algorithms | 366 |
 | trading-strategies | 228 |
 | crypto-blockchain | 225 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Skip-List Map using atomic forward-pointer-linking and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookup and multi-core parallel sorted range scan execution in real-time in-memory database platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic rank-updating and leftist-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput priority queue merging and multi-core parallel mergeable heap execution in real-time event-driven simulation platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation and interval-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput range query processing and multi-core parallel dynamic array aggregation execution in real-time financial trading platforms and concurrent analytics telemetry engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and prefix-doubling CAS primitives alongside hazard pointer memory reclamation for high-throughput substring searching and multi-core parallel full-text indexing execution in real-time search engine platforms and concurrent document retrieval engines`
 - `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-balancing and tree-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized search balancing and multi-core parallel priority-ordered map execution in real-time in-memory caching platforms and concurrent key-value indexing engines`
-- `Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic min-pointer-updating and root-list-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput Dijkstra's shortest path calculation and multi-core parallel priority updates execution in real-time network routing platforms and concurrent graph processing engines`
 
 <!-- STATS_END -->
 
