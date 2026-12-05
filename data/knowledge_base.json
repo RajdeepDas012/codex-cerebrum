@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5645,
-    "last_updated": "2026-12-05T17:19:13.369692+00:00",
-    "total_topics_learned": 5645
+    "total_runs": 5646,
+    "last_updated": "2026-12-05T17:22:26.667426+00:00",
+    "total_topics_learned": 5646
   },
   "entries": [
     {
@@ -268421,6 +268421,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T17:19:13.369672+00:00",
       "run_number": 5645
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel multi-dimensional range query execution in real-time geographic information systems and concurrent spatial database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent R-Tree data structure utilizing atomic Compare-And-Swap (CAS) operations for bounding box updates and node splits, combined with hazard pointers for safe memory reclamation. It enables high-throughput spatial indexing and multi-dimensional range queries across multiple CPU cores without lock contention, crucial for modern real-time spatial databases and GIS platforms.",
+      "key_points": [
+        "Utilizes atomic bounding-box-adjusting CAS operations to safely expand or adjust MBRs (Minimum Bounding Rectangles) concurrently.",
+        "Implements atomic node-splitting primitives to handle concurrent insertions that overflow node capacity without global locking.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safely free nodes removed during structural modifications.",
+        "Enables high-throughput multi-dimensional range queries and spatial indexing across multi-core architectures in real-time GIS."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic bounding-box update using CAS primitives in a lock-free concurrent R-Tree node.",
+        "correct": "bool update_bbox(std::atomic<BoundingBox*>& current_bbox, BoundingBox* expected, BoundingBox* desired) {\n    return current_bbox.compare_exchange_weak(expected, desired, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "BoundingBox* current = current_bbox.load();\ncurrent->expand(new_point);\ncurrent_bbox.store(current); // Non-atomic read-modify-write prone to race conditions"
+      },
+      "common_mistakes": [
+        "Failing to use hazard pointers during tree traversal, leading to use-after-free bugs when concurrent threads split nodes.",
+        "Relying on standard mutexes for structural adjustments, which destroys concurrent throughput in multi-core spatial applications.",
+        "Ignoring the ABA problem when updating child node pointers or bounding box references with simple pointer CAS operations."
+      ],
+      "best_practices": [
+        "Integrate hazard pointer protection epochs carefully around pointer reads during top-down R-Tree traversals for range queries.",
+        "Keep atomic bounding-box structures lightweight to minimize CAS retry contention during high-frequency parallel insertions.",
+        "Design node-splitting algorithms to be cleanly divisible into distinct preparatory and atomic commit phases."
+      ],
+      "when_to_use": "Use this structure when building high-performance spatial databases, real-time tracking systems, or GIS applications requiring intensive multi-dimensional range queries across many concurrent threads.",
+      "when_not_to_use": "Avoid when data is primarily static, single-threaded, or when memory overhead and implementation complexity of lock-free primitives outweigh throughput gains.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem when performing atomic updates on bounding boxes and child pointers in a lock-free R-Tree?",
+          "answer": "By leveraging hazard pointers to track active threads accessing specific nodes and incorporating version counters or tagged pointers into the CAS primitives."
+        },
+        {
+          "question": "What is the primary challenge when implementing lock-free node splits in a hierarchical spatial index like an R-Tree?",
+          "answer": "Ensuring that parent pointer updates and child re-distributions occur atomically or via cooperative helper mechanisms so that traversing threads never encounter a detached or corrupted subtree."
+        }
+      ],
+      "related_topics": [
+        "Priority Search Tree",
+        "Skip-List",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-05T17:22:26.667406+00:00",
+      "run_number": 5646
     }
   ]
 }
