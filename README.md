@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5646** |
-| Last Updated | `2026-12-05T17:22:26.667426+00:00` |
-| Dataset Size | `5646 entries` |
+| Total Topics Learned | **5647** |
+| Last Updated | `2026-12-05T17:25:40.767252+00:00` |
+| Dataset Size | `5647 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4165 |
+| data-structures | 4166 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 226 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent TST (Ternary Search Tree) using atomic character-branch-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix-based string searching and multi-core parallel autocomplete execution in real-time search engine platforms and concurrent text indexing engines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel multi-dimensional range query execution in real-time geographic information systems and concurrent spatial database engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and node-tower-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value indexing and multi-core parallel sorted range query execution in real-time in-memory database platforms and concurrent caching engines`
 - `Implementation of a lock-free thread-safe concurrent BFD-Tree (Buffered Finding-Dispersing Tree) using atomic buffer-merging and node-buffering CAS primitives alongside hazard pointer memory reclamation for high-throughput write-optimized indexing and multi-core parallel asynchronous update execution in real-time logging platforms and concurrent time-series storage engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and rank-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput substring indexing and multi-core parallel full-text search execution in real-time document retrieval platforms and concurrent text analysis engines`
-- `Implementation of a lock-free thread-safe concurrent Priority Search Tree using atomic coordinate-comparing and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput orthogonal range searching and multi-core parallel spatial-temporal query execution in real-time geographic database platforms and concurrent spatial indexing engines`
 
 <!-- STATS_END -->
 
