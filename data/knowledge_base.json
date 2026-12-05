@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5624,
-    "last_updated": "2026-12-05T07:05:17.358317+00:00",
-    "total_topics_learned": 5624
+    "total_runs": 5625,
+    "last_updated": "2026-12-05T07:08:31.286991+00:00",
+    "total_topics_learned": 5625
   },
   "entries": [
     {
@@ -267426,6 +267426,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-05T07:05:17.358299+00:00",
       "run_number": 5624
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded SPSc Ring Buffer using atomic head-tail-advancing and cache-line-padding CAS primitives alongside hazard pointer memory reclamation for high-throughput single-producer single-consumer streaming and multi-core parallel inter-thread telemetry communication execution in real-time high-frequency trading platforms and concurrent audio processing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free single-producer single-consumer (SPSC) ring buffer leverages atomic head and tail pointers alongside cache-line padding to eliminate false sharing and locks. It enables ultra-low-latency, high-throughput inter-thread communication critical for real-time streaming and high-frequency trading pipelines.",
+      "key_points": [
+        "Utilizes atomic operations for head and tail pointer updates to maintain thread safety without heavy OS mutexes.",
+        "Employs cache-line padding (typically 64 bytes) to prevent false sharing between producer and consumer cores sharing L1/L2 caches.",
+        "Operates over a fixed-size contiguous memory array, completely avoiding dynamic allocation overhead during steady-state execution.",
+        "Integrates hazard pointer memory reclamation or explicit safe buffer indexing to guarantee memory safety under heavy concurrent access."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic head and tail advancement for a lock-free SPSC queue.",
+        "correct": "template <typename T, size_t Capacity>\nclass SPSCRingBuffer {\n    std::atomic<size_t> head_{0};\n    alignas(64) std::atomic<size_t> tail_{0};\n    alignas(64) T buffer_[Capacity];\npublic:\n    bool push(const T& item) {\n        size_t h = head_.load(std::memory_order_relaxed);\n        size_t t = tail_.load(std::memory_order_acquire);\n        if ((h - t) == Capacity) return false;\n        buffer_[h % Capacity] = item;\n        head_.store(h + 1, std::memory_order_release);\n        return true;\n    }\n};",
+        "wrong": "template <typename T, size_t Capacity>\nclass SPSCRingBuffer {\n    size_t head_{0}, tail_{0};\n    std::mutex mtx;\n    T buffer_[Capacity];\npublic:\n    bool push(const T& item) {\n        std::lock_guard<std::mutex> lock(mtx);\n        // Violates lock-free execution by relying on system mutexes\n        buffer_[head_++] = item;\n        return true;\n    }\n};"
+      },
+      "common_mistakes": [
+        "Failing to apply cache-line padding, leading to severe performance degradation from false sharing on multi-socket architectures.",
+        "Using incorrect memory ordering semantics (e.g., sequentially consistent instead of acquire-release), which incurs unnecessary hardware synchronization overhead."
+      ],
+      "best_practices": [
+        "Align head and tail pointers to distinct hardware cache lines using compiler alignas directives.",
+        "Prefer relaxed memory orders where cross-thread visibility constraints permit, and use acquire-release semantics only for data synchronization boundaries.",
+        "Ensure capacity is a power of two to optimize modulo index wrapping using fast bitwise operations."
+      ],
+      "when_to_use": "When passing messages, logs, or audio samples strictly between one producer thread and one consumer thread with absolute minimum latency.",
+      "when_not_to_use": "When multiple concurrent producer or consumer threads must push or pop items to/from the same ring buffer instance.",
+      "interview_questions": [
+        {
+          "question": "Why is cache-line padding crucial when designing an SPSC ring buffer?",
+          "answer": "It prevents false sharing, where two threads on different cores update variables residing on the same cache line, causing constant cache invalidation and severe performance drops."
+        },
+        {
+          "question": "Why are mutexes avoided in an SPSC ring buffer implementation?",
+          "answer": "Mutexes can trigger costly context switches and operating system kernel interventions, whereas atomic operations maintain continuous thread execution and predictable low latency."
+        }
+      ],
+      "related_topics": [
+        "Concurrent MPMC Queue",
+        "False Sharing and CPU Cache Coherency",
+        "Hazard Pointers and Memory Reclamation"
+      ],
+      "confidence_score": 0.99,
+      "learned_at": "2026-12-05T07:08:31.286976+00:00",
+      "run_number": 5625
     }
   ]
 }
