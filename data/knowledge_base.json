@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5671,
-    "last_updated": "2026-12-06T07:02:26.390412+00:00",
-    "total_topics_learned": 5671
+    "total_runs": 5672,
+    "last_updated": "2026-12-06T07:05:37.661848+00:00",
+    "total_topics_learned": 5672
   },
   "entries": [
     {
@@ -269658,6 +269658,55 @@
       "confidence_score": 0.96,
       "learned_at": "2026-12-06T07:02:26.390389+00:00",
       "run_number": 5671
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and matrix-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput heavy hitters estimation and multi-core parallel streaming frequency query execution in real-time telemetry monitoring platforms and concurrent analytics database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent Count-Min Sketch using atomic frequency increments and matrix-cascading Compare-And-Swap (CAS) operations. It enables multi-core, high-throughput streaming frequency queries and heavy-hitters estimation without lock contention in real-time analytics engines.",
+      "key_points": [
+        "Utilizes independent hash functions mapped to a 2D matrix of frequency counters.",
+        "Employs atomic CAS operations to increment frequency counters safely across multiple concurrent threads.",
+        "Integrates hazard pointer memory reclamation to manage dynamic resizing or structural updates safely without blocking.",
+        "Provides probabilistic heavy hitters estimation with bounded error bounds for high-throughput streaming data."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic frequency increments on a sketch row using CAS loops.",
+        "correct": "void increment(const std::string& key, int hash_idx, std::atomic<uint32_t>* row) {\n    uint32_t current = row[hash_idx].load(std::memory_order_relaxed);\n    while (!row[hash_idx].compare_exchange_weak(current, current + 1,\n            std::memory_order_release, std::memory_order_relaxed)) {}\n}",
+        "wrong": "void increment(const std::string& key, int hash_idx, uint32_t* row) {\n    row[hash_idx]++; // Not atomic; causes race conditions under multi-threading\n}"
+      },
+      "common_mistakes": [
+        "Using non-atomic increments on shared frequency cells leading to lost updates.",
+        "Failing to handle hash collisions properly, resulting in overestimated frequency counts.",
+        "Improper memory ordering constraints during atomic CAS loops causing stale reads."
+      ],
+      "best_practices": [
+        "Use relaxed memory order for load operations and release-acquire semantics for CAS loops.",
+        "Size the matrix depth and width appropriately to control for acceptable estimation error bounds.",
+        "Leverage thread-local batching before updating global sketch counters to reduce atomic contention."
+      ],
+      "when_to_use": "Use when building high-throughput real-time telemetry systems, streaming data processors, or analytics database engines requiring concurrent frequency estimation with low memory footprints.",
+      "when_not_to_use": "Avoid when exact frequency counts are strictly required without any probabilistic overestimation error.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent updates to the same cell in a Count-Min Sketch without locks?",
+          "answer": "By using a compare-and-swap (CAS) retry loop on atomic counter types to ensure atomic increments."
+        },
+        {
+          "question": "Why are hash collisions inherent to a Count-Min Sketch, and how does concurrency affect error bounds?",
+          "answer": "Collisions cause frequency overestimations; concurrent threads updating cells simultaneously do not alter the theoretical error bounds but require atomic operations to prevent lost updates."
+        }
+      ],
+      "related_topics": [
+        "HyperLogLog",
+        "Bloom Filters",
+        "Lock-free Hash Tables"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T07:05:37.661825+00:00",
+      "run_number": 5672
     }
   ]
 }
