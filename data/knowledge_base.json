@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5672,
-    "last_updated": "2026-12-06T07:05:37.661848+00:00",
-    "total_topics_learned": 5672
+    "total_runs": 5673,
+    "last_updated": "2026-12-06T07:08:49.088675+00:00",
+    "total_topics_learned": 5673
   },
   "entries": [
     {
@@ -269707,6 +269707,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T07:05:37.661825+00:00",
       "run_number": 5672
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-Graph using atomic peer-pointer-linking and node-routing CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed peer-to-peer lookup and multi-core parallel decentralized search execution in real-time distributed hash table platforms and concurrent overlay network engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Skip-Graph utilizing atomic peer-pointer linking and hazard pointers. It enables high-throughput multi-core parallel decentralized search operations without traditional locking overhead.",
+      "key_points": [
+        "Utilizes atomic peer-pointer-linking and node-routing CAS primitives for lock-free updates across multiple levels.",
+        "Employs hazard pointer memory reclamation to safely manage deleted nodes without blocking concurrent readers.",
+        "Maintains logarithmic search performance in distributed peer-to-peer lookup and decentralized environments.",
+        "Prevents race conditions during simultaneous node insertion and multi-level membership vector modifications."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic CAS-based peer pointer linking and hazard pointer protection during search and insertion in a concurrent Skip-Graph node.",
+        "correct": "bool link_peer(Node* target, Node* new_peer, int level) {\n    HazardPointer hp(new_peer);\n    while (true) {\n        PeerPtr old_next = target->levels[level].load();\n        new_peer->levels[level].store(old_next);\n        if (target->levels[level].compare_exchange_weak(old_next, new_peer)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool link_peer(Node* target, Node* new_peer, int level) {\n    target->levels[level] = new_peer; // Missing atomic CAS and memory protection, leading to severe data races\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to protect traversed nodes with hazard pointers before reading peer pointers across multiple levels.",
+        "Failing to account for the ABA problem when performing compare-and-swap operations on shared peer pointers."
+      ],
+      "best_practices": [
+        "Always wrap node traversal references within thread-local hazard pointer domains to prevent premature memory deallocation.",
+        "Ensure membership vectors are atomically updated before linking peer pointers to maintain structural invariants."
+      ],
+      "when_to_use": "Use when building high-performance distributed hash tables or decentralized overlay networks that require lock-free parallel search and routing.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the overhead of lock-free atomics and hazard pointers outweighs throughput gains.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free bugs in a concurrent lock-free Skip-Graph?",
+          "answer": "Hazard pointers allow threads to publish which nodes they are currently accessing, preventing memory reclaimers from freeing those nodes until all referencing threads have unpinned them."
+        },
+        {
+          "question": "Why is atomic peer-pointer-linking preferred over fine-grained locking in multi-core decentralized search engines?",
+          "answer": "Atomic primitives avoid lock contention, thread suspension overhead, and convoy effects, thereby significantly scaling throughput across multiple cores."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip-List",
+        "Hazard Pointer Memory Management",
+        "Distributed Hash Tables"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T07:08:49.088655+00:00",
+      "run_number": 5673
     }
   ]
 }
