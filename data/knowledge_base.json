@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5695,
-    "last_updated": "2026-12-06T16:53:33.357745+00:00",
-    "total_topics_learned": 5695
+    "total_runs": 5696,
+    "last_updated": "2026-12-06T16:56:46.375115+00:00",
+    "total_topics_learned": 5696
   },
   "entries": [
     {
@@ -270795,6 +270795,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T16:53:33.357721+00:00",
       "run_number": 5695
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Disjoint-Set (Union-Find) data structure using atomic path-compression and rank-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence relation queries and multi-core parallel connected components execution in real-time network clustering platforms and concurrent graph processing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free thread-safe Disjoint-Set data structure utilizing atomic compare-and-swap (CAS) primitives for concurrent rank-based union operations and path compression. It employs hazard pointers to safely manage memory reclamation without locks, maximizing throughput for parallel graph connected component analysis and network clustering.",
+      "key_points": [
+        "Uses atomic operations (CAS) on parent and rank pointers to allow concurrent updates without global locks.",
+        "Implements lock-free path compression to flatten trees asynchronously during find operations under high contention.",
+        "Leverages hazard pointers to prevent the ABA problem and safe node reclamation during concurrent structural updates.",
+        "Enables high-throughput parallel connected components and equivalence relation queries in multi-core graph algorithms."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node representation and safe hazard pointer protected find operation in a concurrent Disjoint-Set.",
+        "correct": "struct Node { std::atomic<Node*> parent; std::atomic<int> rank; }; Node* find(Node* node, HazardPointerManager& hpm) { while (true) { Node* p = hpm.protect(node->parent); if (p == node) return node; Node* pp = hpm.protect(p->parent); node->parent.compare_exchange_weak(p, pp); node = p; } }",
+        "wrong": "Node* find(Node* node) { while (node->parent != node) { node->parent = node->parent->parent; node = node->parent; } return node; }"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate pointer reads with hazard pointers, leading to use-after-free bugs during concurrent node re-linking.",
+        "Applying unsafe non-atomic path compression which results in race conditions and corrupted tree structures."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection before dereferencing atomic node parent pointers in lock-free traversals.",
+        "Use weak CAS in loops for path compression and rank linking to gracefully handle multi-threaded contention."
+      ],
+      "when_to_use": "Use when high-frequency parallel disjoint-set operations (like Kruskal's algorithm or connected components) run across numerous threads.",
+      "when_not_to_use": "Avoid in single-threaded environments or low-concurrency settings where standard sequential Union-Find with path compression provides lower overhead.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem during lock-free path compression in a concurrent Union-Find data structure?",
+          "answer": "By utilizing hazard pointers or tagged pointers that ensure nodes cannot be freed or structurally re-attached while another thread holds a reference."
+        },
+        {
+          "question": "Why is lock-free rank-linking more complex than lock-based linking in Disjoint-Sets?",
+          "answer": "Because multiple threads may attempt to attach different trees to the same root simultaneously, requiring atomic CAS operations to resolve conflicting root updates."
+        }
+      ],
+      "related_topics": [
+        "Lock-free algorithms",
+        "Hazard pointers and memory reclamation",
+        "Concurrent graph processing algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T16:56:46.375093+00:00",
+      "run_number": 5696
     }
   ]
 }
