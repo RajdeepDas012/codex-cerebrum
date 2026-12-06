@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5682,
-    "last_updated": "2026-12-06T07:37:28.718359+00:00",
-    "total_topics_learned": 5682
+    "total_runs": 5683,
+    "last_updated": "2026-12-06T16:14:41.087838+00:00",
+    "total_topics_learned": 5683
   },
   "entries": [
     {
@@ -270178,6 +270178,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T07:37:28.718338+00:00",
       "run_number": 5682
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Treap using atomic priority-rotating and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized balanced binary search tree operations and multi-core parallel search execution in real-time in-memory databases and concurrent sorted collection engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A concurrent Treap combines binary search tree keys with randomized heap priorities in a lock-free structure using Compare-And-Swap (CAS) primitives and hazard pointers. It ensures probabilistic balancing across multi-core systems, avoiding global bottlenecks during intensive insertions, deletions, and searches.",
+      "key_points": [
+        "Uses atomic priority-rotating operations to maintain the heap property of randomized priorities without locking.",
+        "Employs node-splicing CAS primitives to safely insert and delete nodes concurrently without blocking reader threads.",
+        "Utilizes hazard pointer memory reclamation to prevent the ABA problem and safely free nodes deleted by competing threads.",
+        "Provides expected logarithmic time complexity for dynamic set operations while scaling linearly across multiple CPU cores."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic CAS loop for inserting a node into a lock-free Treap while managing hazard pointers.",
+        "correct": "bool insert(Node*& root, int key, int priority) {\n    Node* new_node = new Node(key, priority);\n    HazardPointer hp;\n    while (true) {\n        Node* curr = hp.protect(root);\n        if (cas(&root, curr, new_node)) return true;\n    }\n}",
+        "wrong": "bool insert(Node*& root, int key, int priority) {\n    mutex.lock();\n    root = insert_recursive(root, key, priority);\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect traversed nodes with hazard pointers, leading to use-after-free vulnerabilities during concurrent structural modifications.",
+        "Over-rotating priorities during node insertion, which can corrupt the binary search tree property if not synchronized with key orders."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointers before reading through node pointers in lock-free traversal loops.",
+        "Keep priority generation uniformly random to ensure the expected O(log n) tree depth and prevent worst-case linear performance degradation."
+      ],
+      "when_to_use": "Use when building high-throughput, read-heavy or write-heavy in-memory sorted collections requiring fine-grained parallelism without lock contention.",
+      "when_not_to_use": "Avoid when memory overhead from hazard pointers and random priority generation outweighs the benefits of lock-free concurrency, or in deterministic worst-case constrained environments.",
+      "interview_questions": [
+        {
+          "question": "How do randomized priorities help maintain balance in a lock-free Treap?",
+          "answer": "Randomized priorities decouple structural balancing from key values, allowing localized rotations via CAS without needing global rebalancing algorithms."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a concurrent Treap?",
+          "answer": "Hazard pointers protect nodes currently being accessed by a thread from being reclaimed by another thread executing a concurrent deletion, preventing memory corruption and the ABA problem."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip Lists",
+        "Concurrent AVL Trees",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T16:14:41.087812+00:00",
+      "run_number": 5683
     }
   ]
 }
