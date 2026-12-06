@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5687** |
-| Last Updated | `2026-12-06T16:27:33.813759+00:00` |
-| Dataset Size | `5687 entries` |
+| Total Topics Learned | **5688** |
+| Last Updated | `2026-12-06T16:30:45.375330+00:00` |
+| Dataset Size | `5688 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4204 |
+| data-structures | 4205 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 227 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Bloom-Cascading Filter using atomic bit-vector-resizing and hash-layer-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic lookups and multi-core parallel dynamic scaling execution in real-time distributed storage platforms and concurrent caching verification engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-shifting and run-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient quotienting and multi-core parallel approximate membership execution in real-time distributed caching platforms and concurrent database lookup engines`
 - `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-val-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel approximate distinct count execution in real-time analytics platforms and concurrent stream processing engines`
 - `Implementation of a lock-free thread-safe concurrent Splay Tree using atomic zig-zag-rotating and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search tree operations and multi-core parallel frequently-accessed element querying execution in real-time caching platforms and concurrent memory-mapped database engines`
 - `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic binomial-tree-linking and root-list-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel priority management execution in real-time simulation platforms and concurrent task scheduling engines`
-- `Implementation of a lock-free thread-safe concurrent Treap using atomic priority-rotating and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized balanced binary search tree operations and multi-core parallel search execution in real-time in-memory databases and concurrent sorted collection engines`
 
 <!-- STATS_END -->
 

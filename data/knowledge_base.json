@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5687,
-    "last_updated": "2026-12-06T16:27:33.813759+00:00",
-    "total_topics_learned": 5687
+    "total_runs": 5688,
+    "last_updated": "2026-12-06T16:30:45.375330+00:00",
+    "total_topics_learned": 5688
   },
   "entries": [
     {
@@ -270415,6 +270415,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T16:27:33.813737+00:00",
       "run_number": 5687
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom-Cascading Filter using atomic bit-vector-resizing and hash-layer-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic lookups and multi-core parallel dynamic scaling execution in real-time distributed storage platforms and concurrent caching verification engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Bloom-Cascading Filter that scales dynamically under high concurrency without standard locking mechanisms. By utilizing atomic bit-vector resizing, hash-layer cascading primitives, and hazard pointers, it ensures safe memory reclamation and high-throughput probabilistic lookups for distributed storage and caching platforms.",
+      "key_points": [
+        "Employs lock-free synchronization via Compare-And-Swap (CAS) primitives to eliminate thread contention during filter updates.",
+        "Utilizes atomic bit-vector resizing and hash-layer cascading to dynamically accommodate growing datasets without global locks.",
+        "Integrates hazard pointers to safely manage memory reclamation and prevent use-after-free bugs in concurrent environments.",
+        "Provides high-throughput probabilistic membership testing and scaling suitable for real-time distributed storage systems."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic bit-vector update and cascading layer expansion using CAS operations",
+        "correct": "bool add_element(std::atomic<uint64_t>* bit_vector, size_t hash_idx) {\n    uint64_t mask = (1ULL << (hash_idx % 64));\n    uint64_t old_val = bit_vector[hash_idx / 64].load(std::memory_order_relaxed);\n    while (true) {\n        uint64_t new_val = old_val | mask;\n        if (bit_vector[hash_idx / 64].compare_exchange_weak(old_val, new_val, std::memory_order_release, std::memory_order_relaxed)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool add_element(uint64_t* bit_vector, size_t hash_idx) {\n    // Missing atomic operations and CAS loop leading to race conditions under multi-threading\n    bit_vector[hash_idx / 64] |= (1ULL << (hash_idx % 64));\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle ABA problems or memory ordering constraints correctly during atomic bit-vector resizing.",
+        "Reclaiming memory of old cascading layers prematurely before all concurrent reader threads have released their hazard pointers."
+      ],
+      "best_practices": [
+        "Use appropriate memory ordering semantics (acquire-release) to guarantee visibility of resized bit vectors across cores.",
+        "Design hazard pointer protection blocks around any read phase traversing multi-layered hash filters."
+      ],
+      "when_to_use": "When building high-throughput distributed caching systems or databases requiring lock-free probabilistic membership checks that scale dynamically under intense multi-core parallel workloads.",
+      "when_not_to_use": "When memory footprint is severely constrained or deterministic membership answers (zero false positives) are required, in which case exact sets or lock-free hash tables are preferred.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent memory leaks and use-after-free bugs during dynamic resizing of a lock-free Bloom filter?",
+          "answer": "Hazard pointers allow threads to temporarily register ownership of a node or layer structure, ensuring that memory reclamation routines defer freeing retired blocks until no active thread holds a reference to them."
+        },
+        {
+          "question": "Why are standard mutexes suboptimal for high-throughput cascading probabilistic filters, and how do atomic CAS primitives solve this?",
+          "answer": "Mutexes introduce lock contention and context-switching overhead under high concurrency. Atomic CAS primitives allow optimistic concurrent modifications directly on bit-vectors and layer pointers, maximizing parallelism."
+        }
+      ],
+      "related_topics": [
+        "lock-free data structures",
+        "hazard pointers",
+        "probabilistic data structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T16:30:45.375308+00:00",
+      "run_number": 5688
     }
   ]
 }
