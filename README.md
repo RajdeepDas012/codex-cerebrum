@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5668** |
-| Last Updated | `2026-12-06T06:52:51.685168+00:00` |
-| Dataset Size | `5668 entries` |
+| Total Topics Learned | **5669** |
+| Last Updated | `2026-12-06T06:56:03.215982+00:00` |
+| Dataset Size | `5669 entries` |
 
 ## 📂 Categories Learned
 
@@ -20,7 +20,7 @@
 | data-structures | 4187 |
 | algorithms | 367 |
 | trading-strategies | 228 |
-| crypto-blockchain | 226 |
+| crypto-blockchain | 227 |
 | technical-analysis | 147 |
 | system-design | 121 |
 | market-analysis | 114 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic hash-cascading and node-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel state-root computation in real-time blockchain platforms and concurrent distributed ledger storage engines`
 - `Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput indexed range scans and multi-core parallel database query execution in real-time transactional storage platforms and concurrent in-memory database engines`
 - `Implementation of a lock-free thread-safe concurrent Pairing Heap using atomic multi-child-linking and root-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput priority queue operations and multi-core parallel decrease-key execution in real-time graph routing platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent B-Link Tree using atomic right-link-updating and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index traversal and multi-core parallel sorted range query execution in real-time transactional database systems and concurrent storage engines`
 - `Implementation of a lock-free thread-safe concurrent Disjoint Set (Union-Find) using atomic parent-pointer-compression and rank-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence class tracking and multi-core parallel connected components execution in real-time network topology analysis platforms and concurrent graph processing engines`
-- `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic child-pointer-linking and node-compression CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing lookups and multi-core parallel prefix match execution in real-time telecommunications packet forwarding platforms and concurrent network routing engines`
 
 <!-- STATS_END -->
 
