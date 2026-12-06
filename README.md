@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5681** |
-| Last Updated | `2026-12-06T07:34:17.235417+00:00` |
-| Dataset Size | `5681 entries` |
+| Total Topics Learned | **5682** |
+| Last Updated | `2026-12-06T07:37:28.718359+00:00` |
+| Dataset Size | `5682 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4198 |
+| data-structures | 4199 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 227 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Scapegoat Tree using atomic height-balancing and subtree-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput amortized balanced binary search tree operations and multi-core parallel dynamic rebalancing execution in real-time in-memory databases and concurrent sorted collection engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and heap-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel merge execution in real-time event-driven platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-cascading and pointer-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent task scheduling and multi-core parallel work distribution execution in real-time operating systems and concurrent job execution engines`
 - `Implementation of a lock-free thread-safe concurrent Aho-Corasick Automaton using atomic failure-link-updating and state-transition-cascading CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-pattern string matching and multi-core parallel keyword search execution in real-time intrusion detection systems and concurrent security log filtering engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and rank-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput substring searching and multi-core parallel full-text indexing execution in real-time search engine platforms and concurrent bioinformatics sequence analysis engines`
-- `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-updating and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial index querying and multi-core parallel geometric range search execution in real-time geographic information systems and concurrent geospatial database engines`
 
 <!-- STATS_END -->
 

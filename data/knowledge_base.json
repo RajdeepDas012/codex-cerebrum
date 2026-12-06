@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5681,
-    "last_updated": "2026-12-06T07:34:17.235417+00:00",
-    "total_topics_learned": 5681
+    "total_runs": 5682,
+    "last_updated": "2026-12-06T07:37:28.718359+00:00",
+    "total_topics_learned": 5682
   },
   "entries": [
     {
@@ -270131,6 +270131,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T07:34:17.235397+00:00",
       "run_number": 5681
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Scapegoat Tree using atomic height-balancing and subtree-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput amortized balanced binary search tree operations and multi-core parallel dynamic rebalancing execution in real-time in-memory databases and concurrent sorted collection engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Scapegoat Tree combines relaxed balance criteria with atomic compare-and-swap (CAS) primitives and hazard pointers to safely manage dynamic memory and rebalancing without global locks. It guarantees high-throughput amortized logarithmic search and modification times in multi-threaded in-memory databases and sorted collections.",
+      "key_points": [
+        "Utilizes atomic height-balancing and subtree-rebuilding CAS primitives to achieve lock-free thread-safe node insertions and deletions.",
+        "Employs hazard pointer memory reclamation to safely reclaim memory of structurally rebuilt subtrees without race conditions.",
+        "Maintains relaxed balance invariants based on subtree weights rather than strict color or balance factors, deferring structural restructuring.",
+        "Enables high-throughput parallel execution for dynamic range queries and key-value updates in multi-core in-memory database engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic node insertion pattern with hazard pointer protection for a lock-free Scapegoat Tree node.",
+        "correct": "bool insert_node(AtomicNode* root, Node* new_node, HazardPointerRegistry& hp_reg) {\n    while (true) {\n        Node* curr = hp_reg.protect(0, root->load());\n        if (!curr) { if (root.compare_exchange_weak(curr, new_node)) return true; continue; }\n        if (new_node->key < curr->key) {\n            if (curr->left.compare_exchange_strong(empty_node, new_node)) return true;\n        } else {\n            if (curr->right.compare_exchange_strong(empty_node, new_node)) return true;\n        }\n    }\n}",
+        "wrong": "bool insert_node(Node* root, Node* new_node) {\n    // Missing CAS loop, atomic operations, and hazard pointer protection, causing race conditions\n    if (new_node->key < root->key) root->left = new_node;\n    else root->right = new_node;\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to protect traversed nodes with hazard pointers before reading child pointers, leading to use-after-free vulnerabilities during concurrent subtree rebuilding.",
+        "Failing to handle ABA problems when multiple threads attempt to restructure overlapping subtrees via CAS primitives."
+      ],
+      "best_practices": [
+        "Retire replaced subtrees to a hazard pointer deferred-free list rather than immediately freeing memory during bulk structural rebalance operations.",
+        "Keep scapegoat weight-imbalance thresholds configurable to tune the trade-off between insertion cost and search performance under heavy concurrent workloads."
+      ],
+      "when_to_use": "Use when building high-throughput concurrent in-memory databases or sorted collection engines requiring frequent ordered range lookups and dynamic updates without global lock bottlenecks.",
+      "when_not_to_use": "Avoid in single-threaded environments or systems with low concurrency where simpler sequential binary search trees or standard libraries offer superior performance and lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How does a Scapegoat Tree differ from an AVL or Red-Black Tree in a concurrent lock-free setting?",
+          "answer": "Scapegoat Trees use relaxed weight-balance criteria and defer structural adjustments, making localized subtree rebuilding more amenable to lock-free CAS operations compared to strict per-node rotation dependencies."
+        },
+        {
+          "question": "Why are hazard pointers essential when implementing a lock-free Scapegoat Tree?",
+          "answer": "Hazard pointers protect threads from accessing nodes that are concurrently detached and freed during heavy structural rebuilding operations, preventing use-after-free race conditions."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Concurrent AVL Tree",
+        "Hazard Pointer Memory Management",
+        "Non-Blocking Concurrent Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T07:37:28.718338+00:00",
+      "run_number": 5682
     }
   ]
 }
