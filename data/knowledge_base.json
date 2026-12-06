@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5704,
-    "last_updated": "2026-12-06T23:27:22.886198+00:00",
-    "total_topics_learned": 5704
+    "total_runs": 5705,
+    "last_updated": "2026-12-06T23:30:33.826336+00:00",
+    "total_topics_learned": 5705
   },
   "entries": [
     {
@@ -271224,6 +271224,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T23:27:22.886175+00:00",
       "run_number": 5704
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and row-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput stream frequency estimation and multi-core parallel heavy-hitters query execution in real-time analytics platforms and concurrent network monitoring engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free, thread-safe Count-Min Sketch data structure leveraging atomic compare-and-swap (CAS) primitives and hazard pointers. It enables high-throughput stream frequency estimation and multi-core parallel heavy-hitters detection without the bottleneck of traditional mutual exclusion locks.",
+      "key_points": [
+        "Utilizes atomic frequency-incrementing and row-merging CAS primitives to safely update sketch counters concurrently across multiple threads.",
+        "Employs hazard pointer memory reclamation to safely manage memory without blocking reader or writer threads during dynamic structural modifications.",
+        "Achieves high-throughput stream frequency estimation by mapping incoming stream items through multiple independent hash functions onto a 2D matrix of counters.",
+        "Facilitates multi-core parallel heavy-hitters query execution for real-time analytics platforms and high-speed network monitoring engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic frequency incrementing using compare-and-swap on a sketch counter cell",
+        "correct": "bool increment_counter(std::atomic<uint64_t>& cell) {\n    uint64_t current = cell.load(std::memory_order_relaxed);\n    while (!cell.compare_exchange_weak(current, current + 1, std::memory_order_release, std::memory_order_relaxed)) {\n        // Retry automatically on contention\n    }\n    return true;\n}",
+        "wrong": "uint64_t increment_counter(uint64_t& cell) {\n    return ++cell; // Not thread-safe, vulnerable to race conditions\n}"
+      },
+      "common_mistakes": [
+        "Failing to use appropriate memory ordering semantics (like acquire-release), leading to stale counter reads or missed increments under high concurrency.",
+        "Neglecting proper memory reclamation strategies, which can introduce severe memory leaks or use-after-free bugs during dynamic row expansion or merging."
+      ],
+      "best_practices": [
+        "Leverage thread-local hazard pointers to protect shared table nodes or counter rows from premature reclamation during concurrent traversals.",
+        "Use relaxed memory orderings for initial loads within CAS retry loops, upgrading to acquire-release semantics only when synchronization is strictly required."
+      ],
+      "when_to_use": "Use when building high-throughput real-time stream processing systems or network monitoring tools that require concurrent, lock-free frequency estimation and heavy-hitters detection across multiple cores.",
+      "when_not_to_use": "Avoid when exact frequency counts are mandatory (since Count-Min Sketch provides probabilistic upper bounds) or when memory footprint constraints are minimal and simple mutex-protected maps suffice.",
+      "interview_questions": [
+        {
+          "question": "How do atomic CAS primitives prevent race conditions when multiple threads increment the same bucket in a Count-Min Sketch?",
+          "answer": "CAS primitives ensure that a counter is updated only if its expected value has not changed since it was last read. If another thread modified it concurrently, the CAS fails, and the thread retries the operation with the updated value."
+        },
+        {
+          "question": "Why are hazard pointers preferred over garbage collection or reference counting in lock-free sketches?",
+          "answer": "Hazard pointers provide deterministic, lock-free memory reclamation by allowing threads to announce which memory nodes they are currently accessing, preventing premature deallocation without introducing the latency spikes of global stop-the-world garbage collectors."
+        }
+      ],
+      "related_topics": [
+        "Lock-free concurrent hash tables",
+        "Probabilistic data structures",
+        "Hazard pointer memory management"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-06T23:30:33.826316+00:00",
+      "run_number": 5705
     }
   ]
 }
