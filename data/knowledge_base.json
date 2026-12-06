@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5701,
-    "last_updated": "2026-12-06T23:17:47.624286+00:00",
-    "total_topics_learned": 5701
+    "total_runs": 5702,
+    "last_updated": "2026-12-06T23:20:59.016956+00:00",
+    "total_topics_learned": 5702
   },
   "entries": [
     {
@@ -271082,6 +271082,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T23:17:47.624265+00:00",
       "run_number": 5701
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic root-linking and minimum-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput amortized priority queue operations and multi-core parallel decrease-key execution in real-time graph algorithm platforms and concurrent network routing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent Fibonacci Heap, utilizing atomic compare-and-swap (CAS) operations for root-linking and minimum pointer tracking alongside hazard pointers. It enables high-throughput multi-core priority queue operations, allowing parallel decrease-key executions without global locks, essential for real-time graph search and network routing.",
+      "key_points": [
+        "Uses atomic root-linking and minimum-updating CAS primitives to maintain heap integrity without blocking mutexes.",
+        "Employs hazard pointer memory reclamation to safely manage dynamic node allocations and prevent ABA problems.",
+        "Supports high-throughput amortized priority queue operations across multiple cores simultaneously.",
+        "Optimizes multi-core parallel decrease-key execution for performance-critical graph algorithms and routing protocols."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic CAS-based root linking for a concurrent node insertion in a lock-free Fibonacci heap",
+        "correct": "bool link_roots(std::atomic<Node*>& root_list, Node* new_root) {\n    Node* old_head = root_list.load();\n    do {\n        new_root->right = old_head;\n    } while (!root_list.compare_exchange_weak(old_head, new_root));\n    return true;\n}",
+        "wrong": "Node* link_roots(Node* root_list, Node* new_root) {\n    mutex.lock();\n    new_root->right = root_list;\n    root_list = new_root;\n    mutex.unlock();\n    return root_list;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed pointers with hazard pointers, leading to use-after-free vulnerabilities during node consolidation.",
+        "Ignoring the ABA problem when updating minimum pointers with standard CAS primitives instead of tagged pointers or epoch-based reclamation."
+      ],
+      "best_practices": [
+        "Utilize hazard pointers to track threads reading shared heap nodes during structural modification phases.",
+        "Keep critical sections inside atomic loops as tight as possible to minimize CAS retry contention under heavy multi-core loads."
+      ],
+      "when_to_use": "Use this structure when building extreme-scale real-time graph processing or routing platforms that require heavy concurrent decrease-key operations.",
+      "when_not_to_use": "Avoid in simpler single-threaded applications or environments where the high memory overhead and complexity of lock-free design outweigh performance gains.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem when updating the minimum pointer in a lock-free Fibonacci Heap?",
+          "answer": "By using tagged pointers (combining a version counter with the memory address) or hazard pointers combined with epoch-based reclamation to ensure nodes are not recycled while a thread is examining them."
+        },
+        {
+          "question": "Why are standard mutexes inefficient for concurrent Fibonacci heaps executing frequent decrease-key operations?",
+          "answer": "Mutexes introduce global serialization points that cause thread contention, destroying the theoretical parallel speedup benefits expected from multi-core graph algorithms."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Van Emde Boas Trees",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T23:20:59.016936+00:00",
+      "run_number": 5702
     }
   ]
 }
