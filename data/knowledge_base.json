@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5670,
-    "last_updated": "2026-12-06T06:59:14.827203+00:00",
-    "total_topics_learned": 5670
+    "total_runs": 5671,
+    "last_updated": "2026-12-06T07:02:26.390412+00:00",
+    "total_topics_learned": 5671
   },
   "entries": [
     {
@@ -269609,6 +269609,55 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-06T06:59:14.827181+00:00",
       "run_number": 5670
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic root-list-splicing and minimum-pointer-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput graph algorithm optimization and multi-core parallel Dijkstra's shortest path execution in real-time routing platforms and concurrent network optimization engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free, thread-safe concurrent Fibonacci Heap leveraging atomic root-list splicing and minimum-pointer-updating Compare-And-Swap (CAS) primitives. It utilizes hazard pointer memory reclamation to ensure safe, high-throughput multi-core execution for complex graph algorithms like parallel Dijkstra's shortest path.",
+      "key_points": [
+        "Employs atomic root-list-splicing CAS operations to enable lock-free concurrent insertions and node merges.",
+        "Uses atomic minimum-pointer updates to safely track and shift the global minimum reference across competing threads.",
+        "Integrates hazard pointer memory reclamation to prevent premature freeing of nodes actively traversed by concurrent workers.",
+        "Optimizes multi-core parallel graph workloads such as Dijkstra's shortest path execution in real-time routing engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the safe lock-free minimum extraction pattern using atomic CAS and hazard pointers in a concurrent heap.",
+        "correct": "std::shared_ptr<Node> extract_min_lock_free(std::atomic<Node*>& min_ptr, HazardPointerRegistry& hp_reg) {\n    while (true) {\n        Node* current_min = min_ptr.load(std::memory_order_acquire);\n        if (!current_min) return nullptr;\n        hp_reg.protect(0, current_min);\n        if (min_ptr.load(std::memory_order_relaxed) != current_min) continue;\n        Node* next_root = current_min->right;\n        if (min_ptr.compare_exchange_weak(current_min, next_root, std::memory_order_release, std::memory_order_relaxed)) {\n            hp_reg.clear(0);\n            return std::shared_ptr<Node>(current_min);\n        }\n    }\n}",
+        "wrong": "Node* extract_min_naive(std::atomic<Node*>& min_ptr) {\n    Node* current_min = min_ptr.load();\n    min_ptr.store(current_min->right);\n    return current_min;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before reading pointer chains, leading to severe use-after-free race conditions.",
+        "Relying on standard mutexes within performance-critical graph algorithm loops instead of fine-grained lock-free CAS primitives.",
+        "Ignoring the ABA problem when performing atomic updates on root list pointers and minimum references."
+      ],
+      "best_practices": [
+        "Pair every hazard pointer acquisition with a validation check to ensure the referenced node was not concurrently unlinked.",
+        "Minimize CAS retry loops by batching independent structural modifications where possible.",
+        "Employ memory-order acquisition and release semantics correctly to maintain strict visibility of heap structural updates across cores."
+      ],
+      "when_to_use": "Use when implementing high-throughput concurrent graph processing engines and parallel shortest-path algorithms that demand minimal thread contention and lock-free guarantees.",
+      "when_not_to_use": "Avoid in low-concurrency environments or simple embedded systems where the overhead of hazard pointers and atomic CAS retry loops outweighs the performance gains of parallelism.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when updating the minimum pointer in a lock-free Fibonacci Heap?",
+          "answer": "By using tagged pointers that combine the node address with a monotonically increasing sequence or version counter within a double-word CAS operation (DCAS or 128-bit atomic)."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard garbage collection or reference counting in lock-free heap implementations?",
+          "answer": "Hazard pointers avoid the atomic RMW overhead and memory contention associated with shared reference counters, providing predictable, bounded memory reclamation suitable for high-frequency lock-free operations."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointer Memory Reclamation",
+        "Lock-Free Concurrent Priority Queues",
+        "Parallel Dijkstra's Algorithm Optimization"
+      ],
+      "confidence_score": 0.96,
+      "learned_at": "2026-12-06T07:02:26.390389+00:00",
+      "run_number": 5671
     }
   ]
 }
