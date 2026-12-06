@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5690,
-    "last_updated": "2026-12-06T16:37:12.087876+00:00",
-    "total_topics_learned": 5690
+    "total_runs": 5691,
+    "last_updated": "2026-12-06T16:40:26.928461+00:00",
+    "total_topics_learned": 5691
   },
   "entries": [
     {
@@ -270556,6 +270556,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-06T16:37:12.087855+00:00",
       "run_number": 5690
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent TST (Ternary Search Tree) using atomic ternary-branching and node-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix string searching and multi-core parallel autocomplete query execution in real-time search suggestion platforms and concurrent dictionary indexing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Ternary Search Tree combines space-efficient multi-way string indexing with atomic compare-and-swap primitives and hazard pointers. It enables high-throughput, multi-core parallel prefix searches and autocomplete queries without global locks.",
+      "key_points": [
+        "Utilizes atomic ternary-branching (low, equal, high child pointers) via CAS for thread-safe tree mutations.",
+        "Employs hazard pointers to safely manage node memory reclamation without garbage collection stalls or use-after-free bugs.",
+        "Combines the space efficiency of tries with the search efficiency of binary search trees across multiple cores.",
+        "Supports high-throughput prefix matching and autocomplete operations in concurrent dictionary and search engines."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates hazard pointer protected concurrent node traversal and atomic linking in a TST structure.",
+        "correct": "class TSTNode:\n    def __init__(self, char):\n        self.char = char\n        self.low = None\n        self.eq = None\n        self.high = None\n        self.is_end = False\n\ndef safe_search(root, word, hazard_mgr):\n    curr = root\n    for char in word:\n        hazard_mgr.protect(curr)\n        if not curr: return False\n        if char < curr.char: curr = curr.low\n        elif char > curr.char: curr = curr.high\n        else: curr = curr.eq\n    return curr is not None and curr.is_end",
+        "wrong": "def unsafe_search(root, word):\n    curr = root\n    for char in word:\n        if not curr: return False\n        # Unsafe pointer traversal vulnerable to concurrent deletion\n        curr = curr.eq if char == curr.char else (curr.low if char < curr.char else curr.high)\n    return curr.is_end"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing references, leading to use-after-free race conditions.",
+        "Using coarse-grained locks on subtrees instead of fine-grained atomic CAS operations for node linking.",
+        "Neglecting memory reclamation entirely, resulting in high memory leaks during heavy concurrent insertion and deletion cycles."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointers for parent and child nodes prior to executing any CAS-based link modification.",
+        "Batch retired nodes in thread-local lists before passing them to the hazard pointer reclamation engine.",
+        "Keep critical sections inside CAS loops minimal to reduce contention during high-throughput prefix lookups."
+      ],
+      "when_to_use": "Use when building high-concurrency autocomplete systems, real-time search suggestion engines, or multi-threaded dictionary lookup platforms requiring frequent prefix queries.",
+      "when_not_to_use": "Avoid when memory overhead must be strictly minimized compared to a compressed trie, or when workloads are single-threaded where locking overhead outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free issues in a lock-free Ternary Search Tree?",
+          "answer": "Hazard pointers allow threads to register nodes they are currently accessing so that other threads cannot prematurely free or reclaim those memory blocks via atomic retirement lists."
+        },
+        {
+          "question": "Why is a Ternary Search Tree often preferred over a standard Hash Table for autocomplete engines?",
+          "answer": "TSTs inherently preserve lexicographical order and support efficient prefix-based range queries and autocomplete lookups, whereas hash tables only support exact key matches."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent Trie",
+        "Hazard Pointer Memory Management",
+        "Lock-free Cuckoo Filter"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-06T16:40:26.928441+00:00",
+      "run_number": 5691
     }
   ]
 }
