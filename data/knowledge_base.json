@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5739,
-    "last_updated": "2026-12-07T22:14:01.102312+00:00",
-    "total_topics_learned": 5739
+    "total_runs": 5740,
+    "last_updated": "2026-12-07T22:17:28.658838+00:00",
+    "total_topics_learned": 5740
   },
   "entries": [
     {
@@ -272877,6 +272877,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-07T22:14:01.102295+00:00",
       "run_number": 5739
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Priority Search Tree using atomic coordinate-dominance and range-clipping CAS primitives alongside hazard pointer memory reclamation for high-throughput two-dimensional orthogonal range queries and multi-core parallel spatial database execution in real-time geographic tracking platforms and concurrent spatial analytics engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a concurrent Priority Search Tree that supports lock-free multi-core execution through atomic coordinate-dominance and range-clipping compare-and-swap (CAS) primitives. It leverages hazard pointers to manage memory safely without locks, enabling ultra-fast two-dimensional orthogonal range queries in high-performance spatial engines.",
+      "key_points": [
+        "Combines heap-order on one coordinate (e.g., y-axis) with search-tree-order on the other (e.g., x-axis) for efficient 2D spatial filtering.",
+        "Utilizes atomic coordinate-dominance and range-clipping CAS operations to modify tree nodes without global locks.",
+        "Employs hazard pointers to securely track and reclaim memory reclaimed during concurrent node insertions, deletions, and structural rebalances.",
+        "Maximizes thread throughput and scales linearly across multiple cores for real-time geographic tracking and spatial analytic workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe concurrent node traversal and hazard pointer registration in a lock-free priority search tree.",
+        "correct": "Node* current = head.load(std::memory_order_acquire);\nwhile (current) {\n    hazard_pointers.protect(0, current);\n    if (head.load(std::memory_order_acquire) != current) continue;\n    // perform atomic validation and coordinate check\n    current = current->next.load(std::memory_order_relaxed);\n}",
+        "wrong": "Node* current = head.load();\n// accessing memory without protecting with hazard pointers or checking for concurrent deletion\nprocess(current->x, current->y);"
+      },
+      "common_mistakes": [
+        "Failing to re-verify node pointers after acquiring hazard protection, leading to use-after-free conditions.",
+        "Incorrectly handling range-clipping boundaries during concurrent structural modifications, which can cause missed orthogonal query results."
+      ],
+      "best_practices": [
+        "Always validate that the protected hazard pointer node has not been unlinked from the tree before executing coordinate checks.",
+        "Batch hazard pointer clearance operations to reduce thread-local synchronization overhead during dense spatial range scans.",
+        "Align node structures to cache lines to minimize false sharing across concurrent worker threads executing spatial aggregations."
+      ],
+      "when_to_use": "Use when building real-time geographic tracking systems or spatial analytics engines that require massive concurrent 2D orthogonal range queries with zero lock contention.",
+      "when_not_to_use": "Avoid when dealing with simple one-dimensional datasets or low-concurrency environments where standard locking priority queues or basic R-Trees offer simpler implementation overhead.",
+      "interview_questions": [
+        {
+          "question": "How do atomic coordinate-dominance and range-clipping primitives facilitate lock-free operations in a Priority Search Tree?",
+          "answer": "They allow threads to validate spatial bounds and update node references atomically via CAS without acquiring explicit mutual exclusion locks, ensuring progress even under high contention."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a concurrent Priority Search Tree instead of relying purely on garbage collection or reference counting?",
+          "answer": "Hazard pointers provide deterministic, lock-free memory reclamation by publishing pointers currently accessed by threads, preventing premature deallocation while avoiding the heavy synchronization overhead of reference counting."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Segment Tree",
+        "Concurrent R-Tree",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-07T22:17:28.658819+00:00",
+      "run_number": 5740
     }
   ]
 }
