@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5729,
-    "last_updated": "2026-12-07T21:40:27.853112+00:00",
-    "total_topics_learned": 5729
+    "total_runs": 5730,
+    "last_updated": "2026-12-07T21:43:46.130574+00:00",
+    "total_topics_learned": 5730
   },
   "entries": [
     {
@@ -272404,6 +272404,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-07T21:40:27.853094+00:00",
       "run_number": 5729
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Deque (Double-Ended Queue) using atomic head-tail-pointer-updating and work-stealing CAS primitives alongside hazard pointer memory reclamation for high-throughput task pool load balancing and multi-core parallel job execution in real-time actor framework platforms and concurrent thread pool engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free double-ended queue that supports concurrent insertions and deletions from both ends using Compare-And-Swap (CAS) primitives and work-stealing strategies. It matters because it eliminates lock contention in multithreaded task schedulers, achieving maximum CPU core utilization and high-throughput job execution.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to update head and tail pointers without blocking locks.",
+        "Implements a work-stealing algorithm where owner threads push/pop locally while idle threads steal from the opposite end.",
+        "Employs hazard pointers to safely manage memory reclamation and prevent ABA problems without heavy garbage collection overhead.",
+        "Optimizes multi-core parallel job execution in real-time actor frameworks and work-stealing thread pools."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic tail updates with CAS for thread-safe work stealing in a concurrent deque.",
+        "correct": "bool push_bottom(Node* new_node) {\n    int t = tail.load(std::memory_order_relaxed);\n    int h = head.load(std::memory_order_acquire);\n    // Allocate and update bottom using CAS\n    if (tail.compare_exchange_weak(t, t + 1, std::memory_order_release)) {\n        store_node(t, new_node);\n        return true;\n    }\n    return false;\n}",
+        "wrong": "bool push_bottom(Node* new_node) {\n    // Missing atomic operations and memory ordering leads to race conditions\n    tail++;\n    store_node(tail, new_node);\n}"
+      },
+      "common_mistakes": [
+        "Neglecting memory reclamation strategies like hazard pointers, causing memory leaks or unsafe premature frees.",
+        "Using weak memory orderings incorrectly without proper acquire-release semantics during pointer updates.",
+        "Ignoring race conditions between a local pop operation and a remote stealing thread attempting to grab the last remaining element."
+      ],
+      "best_practices": [
+        "Always pair lock-free operations with hazard pointers or epoch-based reclamation to safely manage node lifetimes.",
+        "Design the owner thread to access the queue from one end (bottom) while thief threads operate on the opposite end (top) to minimize contention points.",
+        "Thoroughly test concurrent structures under high thread counts using thread sanitizers to catch subtle ABA problems."
+      ],
+      "when_to_use": "Use when building high-performance task schedulers, work-stealing thread pools, or actor frameworks requiring low-latency parallel job execution across multiple CPU cores.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or environments where standard synchronized blocking queues provide sufficient performance with drastically lower code complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions when a local worker pops the last element of a concurrent deque while a thief thread attempts to steal it?",
+          "answer": "By implementing a multi-step CAS protocol on the head and tail pointers where the thief first attempts to increment the head pointer via CAS, resolving collisions if the queue contains only one element."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard garbage collection in lock-free work-stealing deques?",
+          "answer": "Hazard pointers provide deterministic, lock-free memory management without the pause times and overhead associated with tracing garbage collectors, which is critical for real-time performance."
+        }
+      ],
+      "related_topics": [
+        "Work-Stealing Schedulers",
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Ring Buffers"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-07T21:43:46.130557+00:00",
+      "run_number": 5730
     }
   ]
 }
