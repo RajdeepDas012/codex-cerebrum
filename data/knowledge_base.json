@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5732,
-    "last_updated": "2026-12-07T21:50:26.337850+00:00",
-    "total_topics_learned": 5732
+    "total_runs": 5733,
+    "last_updated": "2026-12-07T21:53:56.287453+00:00",
+    "total_topics_learned": 5733
   },
   "entries": [
     {
@@ -272547,6 +272547,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-07T21:50:26.337829+00:00",
       "run_number": 5732
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic root-list-merging and min-pointer-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput decrease-key operations and multi-core parallel shortest path execution in real-time graph processing platforms and concurrent network routing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Fibonacci Heap coordinates multiple worker threads modifying a priority queue concurrently without mutual exclusion locks. By utilizing atomic root-list merging, min-pointer updates via Compare-And-Swap (CAS), and hazard pointers for safe memory reclamation, it delivers exceptional throughput for high-frequency decrease-key operations in multi-core graph algorithms like Dijkstra's shortest path.",
+      "key_points": [
+        "Employs atomic CAS primitives for root list insertion and global minimum pointer tracking across competing threads.",
+        "Utilizes hazard pointers to prevent premature memory deallocation of nodes concurrently accessed during heap consolidation or decrease-key operations.",
+        "Achieves amortized $O(1)$ time complexity for insertions and decrease-key operations in a parallelized context.",
+        "Eliminates lock contention bottlenecks in real-time network routing and multi-core graph processing pipelines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic min-pointer updating via CAS in a concurrent Fibonacci Heap node structure.",
+        "correct": "bool update_min(std::atomic<Node*>& current_min, Node* new_node) {\n    Node* old_min = current_min.load(std::memory_order_acquire);\n    while (new_node->key < old_min->key) {\n        if (current_min.compare_exchange_weak(old_min, new_node, std::memory_order_release, std::memory_order_relaxed)) {\n            return true;\n        }\n    }\n    return false;\n}",
+        "wrong": "Node* update_min(Node* current_min, Node* new_node) {\n    if (new_node->key < current_min->key) {\n        current_min = new_node; // Non-atomic update prone to race conditions in multithreaded environments\n    }\n    return current_min;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed heap nodes with hazard pointers, leading to ABA problems and use-after-free bugs.",
+        "Relying on coarse-grained locking inside structural consolidation steps, which destroys the performance benefits of lock-free design."
+      ],
+      "best_practices": [
+        "Always pair atomic pointer reads with hazard pointer registration to ensure safe concurrent traversal.",
+        "Keep critical sections inside CAS retry loops as lightweight as possible to minimize cache-line bouncing."
+      ],
+      "when_to_use": "Use when multiple threads frequently perform decrease-key operations on a shared priority queue, such as in parallel Dijkstra's shortest path computations.",
+      "when_not_to_use": "Avoid in single-threaded applications or environments where standard sequential priority queues provide sufficient throughput without added synchronization overhead.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when updating the minimum pointer in a lock-free Fibonacci Heap?",
+          "answer": "By using hazard pointers or tagged pointers (version counts combined with the pointer) within the CAS operation to ensure the node has not been structurally replaced."
+        },
+        {
+          "question": "Why are standard mutex-based Fibonacci Heaps inefficient for multi-core graph routing engines?",
+          "answer": "Global lock contention causes threads to serialize during frequent decrease-key and extract-min operations, drastically reducing multi-core parallel scaling."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-link Tree",
+        "Concurrent Deque",
+        "Hazard Pointer Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-07T21:53:56.287433+00:00",
+      "run_number": 5733
     }
   ]
 }
