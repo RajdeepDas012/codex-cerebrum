@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5712** |
-| Last Updated | `2026-12-06T23:52:51.963748+00:00` |
-| Dataset Size | `5712 entries` |
+| Total Topics Learned | **5713** |
+| Last Updated | `2026-12-07T07:25:10.429226+00:00` |
+| Dataset Size | `5713 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4227 |
+| data-structures | 4228 |
 | algorithms | 367 |
 | trading-strategies | 228 |
 | crypto-blockchain | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Scapegoat Tree using atomic subtree-weight-rebalancing and node-insertion CAS primitives alongside hazard pointer memory reclamation for high-throughput self-balanced binary search tree operations and multi-core parallel amortized logarithmic search execution in real-time in-memory databases and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and heap-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel meld execution in real-time simulation platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Pairing Heap using atomic root-linking and multi-pass-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput flexible priority queue operations and multi-core parallel merge execution in real-time simulation platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Tree using atomic suffix-link-updating and node-branching CAS primitives alongside hazard pointer memory reclamation for high-throughput pattern matching and multi-core parallel exact string search execution in real-time genome sequencing platforms and concurrent text analysis database engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-Quadtree using atomic quadrant-partitioning and spatial-pointer-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput 2D spatial indexing and multi-core parallel bounding-box query execution in real-time location-based tracking platforms and concurrent geographic information database engines`
-- `Implementation of a lock-free thread-safe concurrent Persistent Segment Tree using atomic version-branching and node-sharing CAS primitives alongside hazard pointer memory reclamation for high-throughput historical range querying and multi-core parallel time-travel analytical execution in real-time financial auditing platforms and concurrent versioned database engines`
 
 <!-- STATS_END -->
 
