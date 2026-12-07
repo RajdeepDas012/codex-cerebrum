@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5724,
-    "last_updated": "2026-12-07T08:00:17.580196+00:00",
-    "total_topics_learned": 5724
+    "total_runs": 5725,
+    "last_updated": "2026-12-07T08:03:31.497065+00:00",
+    "total_topics_learned": 5725
   },
   "entries": [
     {
@@ -272167,6 +272167,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-07T08:00:17.580173+00:00",
       "run_number": 5724
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent BK-Tree using atomic edit-distance-calculating and child-pointer-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate string matching and multi-core parallel spell-checking execution in real-time text processing platforms and concurrent dictionary search engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent BK-Tree uses atomic operations and hazard pointers to safely manage dynamic tree structures for approximate string matching under high contention. It enables multi-core threads to insert words and query Levenshtein distances concurrently without incurring mutex overhead or memory safety violations.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives for thread-safe child-pointer-linking and node expansion.",
+        "Employs hazard pointers to guarantee safe memory reclamation for dynamically added tree nodes without global locks.",
+        "Optimizes approximate string matching by organizing strings based on discrete metric spaces like Levenshtein distance.",
+        "Prevents thread contention bottlenecks in multi-core parallel spell-checking and real-time dictionary search pipelines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic node attachment in a concurrent BK-Tree using hazard pointers.",
+        "correct": "bool link_child_atomically(BKNode* parent, int distance, BKNode* new_child, HazardPointerList& hp_list) {\n    HPGuard guard(hp_list, new_child);\n    while (true) {\n        BKNode* current = parent->children[distance].load(std::memory_order_acquire);\n        if (current == nullptr) {\n            if (parent->children[distance].compare_exchange_weak(current, new_child, std::memory_order_release, std::memory_order_relaxed)) {\n                return true;\n            }\n        } else {\n            return false; // Traversal required\n        }\n    }\n}",
+        "wrong": "bool link_child_unsafe(BKNode* parent, int distance, BKNode* new_child) {\n    if (parent->children[distance] == nullptr) {\n        parent->children[distance] = new_child;\n        return true;\n    }\n    return false;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect newly allocated tree nodes with hazard pointers before linking them into the concurrent structure, leading to use-after-free race conditions.",
+        "Using incorrect memory ordering constraints (e.g., relaxed instead of acquire-release) during CAS pointer updates, causing stale child node visibility across threads."
+      ],
+      "best_practices": [
+        "Ensure hazard pointers are published prior to traversing child links to safely prevent premature memory reclamation by concurrent writer threads.",
+        "Pre-calculate edit distances outside critical sections to minimize CAS retry contention during deep tree traversals."
+      ],
+      "when_to_use": "Use when multiple concurrent worker threads need to query and update a large dictionary for approximate string matching or spell-checking with minimal latency.",
+      "when_not_to_use": "Avoid in single-threaded applications or environments where standard coarse-grained locking provides sufficient throughput without concurrency overhead.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent memory reclamation race conditions when updating nodes in a lock-free BK-Tree?",
+          "answer": "Hazard pointers allow threads to temporarily register ownership of a node they are accessing, preventing other threads from freeing it until the pointer is explicitly unprotected."
+        },
+        {
+          "question": "Why is CAS-based child-pointer linking preferred over mutexes in high-throughput real-time spell-checking engines?",
+          "answer": "CAS operations avoid thread blocking and context-switch overhead, ensuring progressive system-wide lock-free progress even under extreme multi-core contention."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Cuckoo Filter",
+        "Hazard Pointer Memory Management",
+        "Metric Tree Concurrent Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-07T08:03:31.496922+00:00",
+      "run_number": 5725
     }
   ]
 }
