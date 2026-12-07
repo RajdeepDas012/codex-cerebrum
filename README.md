@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5730** |
-| Last Updated | `2026-12-07T21:43:46.130574+00:00` |
-| Dataset Size | `5730 entries` |
+| Total Topics Learned | **5731** |
+| Last Updated | `2026-12-07T21:47:03.953725+00:00` |
+| Dataset Size | `5731 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4243 |
+| data-structures | 4244 |
 | algorithms | 369 |
 | trading-strategies | 228 |
 | crypto-blockchain | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-traversal and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index maintenance and multi-core parallel range scan execution in real-time database management systems and concurrent storage engines`
 - `Implementation of a lock-free thread-safe concurrent Deque (Double-Ended Queue) using atomic head-tail-pointer-updating and work-stealing CAS primitives alongside hazard pointer memory reclamation for high-throughput task pool load balancing and multi-core parallel job execution in real-time actor framework platforms and concurrent thread pool engines`
 - `Implementation of a lock-free thread-safe concurrent Aho-Corasick automaton using atomic failure-link-updating and state-transition CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-pattern string matching and multi-core parallel keyword search execution in real-time intrusion detection systems and concurrent log analysis engines`
 - `Implementation of a lock-free thread-safe concurrent Disjoint-Set (Union-Find) data structure using atomic path-compression and rank-union CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence relation queries and multi-core parallel connected-components execution in real-time network connectivity analysis platforms and concurrent graph processing engines`
 - `Implementation of a lock-free thread-safe concurrent Tries (Prefix Tree) using atomic node-allocating and child-pointer-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput dictionary searches and multi-core parallel autocomplete execution in real-time search engine platforms and concurrent text processing engines`
-- `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic prefix-matching and child-node-allocating CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel prefix search execution in real-time telecommunications networking platforms and concurrent packet forwarding engines`
 
 <!-- STATS_END -->
 
