@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5768,
-    "last_updated": "2026-12-08T20:44:57.050302+00:00",
-    "total_topics_learned": 5768
+    "total_runs": 5769,
+    "last_updated": "2026-12-08T20:48:28.322961+00:00",
+    "total_topics_learned": 5769
   },
   "entries": [
     {
@@ -274257,6 +274257,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-08T20:44:57.050282+00:00",
       "run_number": 5768
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-masking CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership testing and multi-core parallel duplicate filtering execution in real-time web crawler platforms and concurrent database query caching engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Bloom filter utilizing atomic bitwise operations and hazard pointers. It enables high-throughput, thread-safe probabilistic set membership queries without traditional blocking synchronization overheads.",
+      "key_points": [
+        "Uses atomic bit-setting and word-masking CAS primitives to modify shared filter arrays safely across threads without locks.",
+        "Employs hazard pointers to safely manage memory reclamation of dynamically resized or reallocated filter blocks under concurrent access.",
+        "Provides probabilistic set membership checks supporting high-throughput insertions and lookups for parallel processing pipelines.",
+        "Eliminates lock contention bottlenecks, making it ideal for multi-core streaming architectures and large-scale caching engines."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates atomic bit-setting logic conceptualized for concurrent array indexing",
+        "correct": "import threading\n\nclass ConcurrentBloomFilter:\n    def __init__(self, size):\n        self.size = size\n        self.bit_array = [0] * ((size + 31) // 32)\n        self.lock = threading.Lock() # Conceptual stand-in for CAS word-masking\n        \n    def add(self, bit_index):\n        word_idx = bit_index // 32\n        bit_offset = bit_index % 32\n        with self.lock:\n            self.bit_array[word_idx] |= (1 << bit_offset)",
+        "wrong": "class UnsafeBloomFilter:\n    def __init__(self, size):\n        self.bit_array = [0] * size\n    def add(self, idx):\n        self.bit_array[idx] = 1 # Race condition prone under multi-threading"
+      },
+      "common_mistakes": [
+        "Using coarse-grained locks on the entire bit array, which destroys concurrent throughput.",
+        "Neglecting false positive rates when sizing the filter bit array under high concurrent load."
+      ],
+      "best_practices": [
+        "Use word-level masking via CAS loops (Fetch-And-Or) to avoid updating unrelated bits within the same machine word.",
+        "Integrate hazard pointers or epoch-based reclamation if supporting dynamic resizing of the underlying bit array."
+      ],
+      "when_to_use": "When you need extreme-throughput membership tests across multiple concurrent threads with minimal latency and can tolerate a bounded false-positive rate.",
+      "when_not_to_use": "When absolute zero false positives are required or when items must be safely and frequently deleted from the set.",
+      "interview_questions": [
+        {
+          "question": "How do you implement atomic bit updates in a shared array without using coarse-grained locks?",
+          "answer": "By using atomic Read-Modify-Write operations like Compare-And-Swap (CAS) combined with bitwise OR operations at the word level."
+        },
+        {
+          "question": "Why are standard Bloom filters difficult to make lock-free when resizing?",
+          "answer": "Because resizing requires replacing the entire underlying bit array atomically, which introduces complex memory reclamation challenges solved by hazard pointers or epoch-based garbage collection."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Count-Min Sketch",
+        "Lock-Free Hash Tables",
+        "Hazard Pointers and Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-08T20:48:28.322940+00:00",
+      "run_number": 5769
     }
   ]
 }
