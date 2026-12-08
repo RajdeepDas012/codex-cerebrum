@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5755,
-    "last_updated": "2026-12-08T08:08:04.052041+00:00",
-    "total_topics_learned": 5755
+    "total_runs": 5756,
+    "last_updated": "2026-12-08T08:11:16.010098+00:00",
+    "total_topics_learned": 5756
   },
   "entries": [
     {
@@ -273638,6 +273638,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-08T08:08:04.052019+00:00",
       "run_number": 5755
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-access-pivoting and semi-splaying CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search tree operations and multi-core parallel frequently-accessed element retrieval execution in real-time in-memory cache platforms and concurrent dictionary storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Splay Tree utilizes atomic root-access-pivoting and semi-splaying compare-and-swap (CAS) primitives combined with hazard pointers to allow multiple threads to perform self-adjusting search, insertion, and deletion operations simultaneously. This approach ensures high throughput and safe memory reclamation in multi-core in-memory caching platforms without using traditional global locks.",
+      "key_points": [
+        "Employs atomic root-access-pivoting and semi-splaying operations via CAS primitives to restructure the tree without blocking other threads.",
+        "Utilizes hazard pointers for safe memory management, preventing premature reclamation of nodes undergoing concurrent rotations.",
+        "Optimizes for locality by moving frequently accessed elements closer to the root, improving overall retrieval performance.",
+        "Eliminates coarse-grained locking bottlenecks, enabling scalable execution across multi-core environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic node rotation and hazard pointer protection routine in a concurrent splay tree.",
+        "correct": "void* safe_find_and_splay(HazardPointerManager& hpm, AtomicNode* root, int key) {\n    HazardPointer hp = hpm.acquire();\n    while (true) {\n        Node* curr = hp.protect(root->load());\n        if (!curr) { hpm.release(hp); return nullptr; }\n        if (curr->key == key) { splay(curr); hpm.release(hp); return curr->value; }\n        // Traverse and pivot atomically\n    }\n}",
+        "wrong": "void* unsafe_find_and_splay(Node* root, int key) {\n    // Deleting nodes without hazard pointers leads to use-after-free races in lock-free trees\n    Node* curr = root;\n    while (curr && curr->key != key) {\n        curr = (key < curr->key) ? curr->left : curr->right;\n    }\n    delete curr; // Race condition if another thread accesses curr\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate traversal nodes with hazard pointers, leading to memory corruption or use-after-free bugs.",
+        "Executing full structural splays that modify too many pointers at once, resulting in high CAS failure contention under heavy multi-core load."
+      ],
+      "best_practices": [
+        "Implement semi-splaying or top-down restructuring strategies to limit the scope of atomic pointer modifications during a single operation.",
+        "Batch memory reclamation requests using hazard pointer epochs to reduce synchronization overhead."
+      ],
+      "when_to_use": "Use when building high-performance in-memory caching systems or concurrent dictionaries where access patterns exhibit strong temporal locality and low lock contention is critical.",
+      "when_not_to_use": "Avoid in environments where strict worst-case time bounds are required, as splay trees lack guaranteed logarithmic height per operation under concurrent updates.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during lock-free tree rotations?",
+          "answer": "Hazard pointers allow threads to register nodes they are currently accessing, preventing other threads from reclaiming or freeing those memory addresses until the read operation completes."
+        },
+        {
+          "question": "Why is semi-splaying preferred over full bottom-up splaying in lock-free concurrent splay trees?",
+          "answer": "Semi-splaying and top-down approaches limit the chain of dependent CAS operations required for a single rotation, significantly reducing contention and CAS failure rates among concurrent threads."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Binary Search Trees",
+        "Cache-Conscious Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-08T08:11:16.010076+00:00",
+      "run_number": 5756
     }
   ]
 }
