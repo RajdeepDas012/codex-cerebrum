@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5762,
-    "last_updated": "2026-12-08T20:23:59.178949+00:00",
-    "total_topics_learned": 5762
+    "total_runs": 5763,
+    "last_updated": "2026-12-08T20:27:16.161382+00:00",
+    "total_topics_learned": 5763
   },
   "entries": [
     {
@@ -273972,6 +273972,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-08T20:23:59.178927+00:00",
       "run_number": 5762
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Sieve of Eratosthenes using atomic bit-array-setting and segment-boundary-partitioning CAS primitives alongside hazard pointer memory reclamation for high-throughput prime number generation and multi-core parallel number-theoretic computation execution in real-time cryptographic key generation platforms and concurrent mathematical modeling engines",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a highly concurrent, lock-free Sieve of Eratosthenes using atomic operations and segmented memory layouts. It ensures safe, high-throughput multi-core prime generation without traditional mutex bottlenecks, making it ideal for distributed cryptography and massive mathematical simulations.",
+      "key_points": [
+        "Utilizes atomic bit-array updates via compare-and-swap (CAS) to mark composite numbers without race conditions.",
+        "Employs segmented sieve boundaries to fit working sets within CPU cache hierarchies, maximizing multi-core efficiency.",
+        "Integrates hazard pointers for safe memory reclamation of dynamically allocated sieve blocks during parallel execution.",
+        "Eliminates global lock contention, allowing multiple worker threads to independently discover primes and eliminate multiples simultaneously."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic bit manipulation for marking primes in a concurrent segment.",
+        "correct": "void mark_composite(std::atomic<uint64_t>* bit_array, size_t index) {\n    size_t word_idx = index / 64;\n    uint64_t bit_mask = 1ULL << (index % 64);\n    uint64_t old_val = bit_array[word_idx].load(std::memory_order_relaxed);\n    while (!(old_val & bit_mask) && !bit_array[word_idx].compare_exchange_weak(old_val, old_val | bit_mask, std::memory_order_release, std::memory_order_relaxed));\n}",
+        "wrong": "void mark_composite(uint64_t* bit_array, size_t index) {\n    bit_array[index / 64] |= (1ULL << (index % 64));\n}"
+      },
+      "common_mistakes": [
+        "Using non-atomic bitwise operations in multi-threaded contexts leading to lost updates and missed composite markings.",
+        "Failing to properly manage memory reclamation for dynamically allocated segments, causing severe memory leaks in long-running cryptographic services."
+      ],
+      "best_practices": [
+        "Design sieve segments to closely match the L1/L2 CPU cache size to minimize cache thrashing across parallel worker threads.",
+        "Use relaxed memory ordering for load operations where strict synchronization is unnecessary, reserving acquire-release semantics for CAS mutations."
+      ],
+      "when_to_use": "Use when building real-time cryptographic key generators or high-throughput mathematical modeling platforms that demand maximum multi-core utilization for prime number finding.",
+      "when_not_to_use": "Avoid in single-threaded environments or for small numeric ranges where the overhead of atomic primitives and memory management outweighs parallel speedups.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent multiple worker threads from redundantly marking the same composite numbers in a concurrent sieve?",
+          "answer": "By using atomic compare-and-swap (CAS) operations on the bit-array representation, ensuring only the thread that successfully transitions the bit from 0 to 1 performs subsequent operations or claims ownership of that marking step."
+        },
+        {
+          "question": "Why are segmented boundaries critical for multi-core performance in a parallel Sieve of Eratosthenes?",
+          "answer": "Segmenting the range keeps the active working set small enough to fit within CPU cache lines, drastically reducing memory bus contention and cache invalidation overhead across multiple cores."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Segmented Sieve",
+        "Atomic Bit Manipulation",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-08T20:27:16.161360+00:00",
+      "run_number": 5763
     }
   ]
 }
