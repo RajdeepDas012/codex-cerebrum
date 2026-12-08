@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5743** |
-| Last Updated | `2026-12-08T07:29:37.970730+00:00` |
-| Dataset Size | `5743 entries` |
+| Total Topics Learned | **5744** |
+| Last Updated | `2026-12-08T07:32:50.108225+00:00` |
+| Dataset Size | `5744 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4254 |
+| data-structures | 4255 |
 | algorithms | 370 |
 | crypto-blockchain | 229 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Scapegoat Tree using atomic subtree-weight-balancing and partial-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput self-balancing search tree operations and multi-core parallel amortized rebalancing execution in real-time in-memory databases and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Pairing Heap using atomic multi-child-linking and root-list-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel meld execution in real-time simulation platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Graph Coloring algorithm using atomic conflict-resolving and vertex-relabeling CAS primitives alongside hazard pointer memory reclamation for high-throughput register allocation and multi-core parallel resource scheduling execution in real-time compiler optimization platforms and concurrent graph processing engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Tree using atomic node-splitting and edge-compressing CAS primitives alongside hazard pointer memory reclamation for high-throughput substring pattern searching and multi-core parallel bioinformatics sequence alignment execution in real-time genomic analysis platforms and concurrent text indexing engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Search Tree using atomic coordinate-dominance and range-clipping CAS primitives alongside hazard pointer memory reclamation for high-throughput two-dimensional orthogonal range queries and multi-core parallel spatial database execution in real-time geographic tracking platforms and concurrent spatial analytics engines`
-- `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation and range-update CAS primitives alongside hazard pointer memory reclamation for high-throughput interval aggregation and multi-core parallel range query execution in real-time financial trading platforms and concurrent analytics database engines`
 
 <!-- STATS_END -->
 
