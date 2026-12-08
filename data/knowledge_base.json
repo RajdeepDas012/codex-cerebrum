@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5770,
-    "last_updated": "2026-12-08T20:51:44.602711+00:00",
-    "total_topics_learned": 5770
+    "total_runs": 5771,
+    "last_updated": "2026-12-08T20:55:03.464953+00:00",
+    "total_topics_learned": 5771
   },
   "entries": [
     {
@@ -274351,6 +274351,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-08T20:51:44.602691+00:00",
       "run_number": 5770
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bx Tree using atomic node-splitting and key-redistribution CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-version concurrency control and multi-core parallel index scan execution in real-time enterprise database systems and concurrent storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A concurrent Bx Tree is an advanced self-balancing search tree variant optimized for multi-version concurrency control and parallel index scans in high-throughput database engines. By combining atomic node-splitting and key-redistribution primitives with hazard pointers, it eliminates global locks, preventing thread contention during multi-core operations.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations for thread-safe node-splitting and key redistribution without blocking.",
+        "Employs hazard pointer memory reclamation to safely manage node deallocations and prevent ABA problems in lock-free traversals.",
+        "Supports multi-version concurrency control (MVCC) to provide consistent snapshot reads alongside concurrent parallel index updates.",
+        "Optimizes multi-core index scan execution by leveraging lock-free leaf-node chaining for rapid range queries."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic node-splitting CAS pattern for safe concurrent tree growth.",
+        "correct": "bool split_node(std::atomic<Node*>& parent_slot, Node* old_node, Node* new_left, Node* new_right) {\n    Node* expected = old_node;\n    return parent_slot.compare_exchange_strong(expected, new_right);\n}",
+        "wrong": "bool split_node(Node* parent, Node* old_node, Node* new_node) {\n    parent->child = new_node; // Non-atomic update causes data races and memory corruption in concurrent threads.\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to protect node traversal pointers with hazard pointers, leading to use-after-free errors when concurrent threads split or delete nodes.",
+        "Failing to handle the ABA problem during pointer modifications in atomic node-splitting cycles."
+      ],
+      "best_practices": [
+        "Always register accessed nodes with a thread-local hazard pointer registry before reading their internal fields during traversal.",
+        "Design memory reclamation routines to defer actual node destruction until no active hazard pointers reference the target memory."
+      ],
+      "when_to_use": "Use when building enterprise database systems or high-throughput storage engines that require massive multi-core parallelism, MVCC support, and lock-free index scans.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the implementation complexity of hazard pointers and lock-free CAS loops outweighs performance benefits.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the memory reclamation race condition in lock-free trees?",
+          "answer": "Hazard pointers allow threads to publish a globally visible reference to a node they are currently accessing, signaling memory management subsystems to defer deallocation until the pointer is unregistered."
+        },
+        {
+          "question": "What is the primary challenge when implementing atomic node splitting in a lock-free Bx Tree?",
+          "answer": "Ensuring that structural modifications like splitting and key redistribution appear atomic to concurrent readers and updaters without utilizing coarse-grained mutexes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "Multi-Version Concurrency Control (MVCC)",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-08T20:55:03.464932+00:00",
+      "run_number": 5771
     }
   ]
 }
