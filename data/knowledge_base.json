@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5763,
-    "last_updated": "2026-12-08T20:27:16.161382+00:00",
-    "total_topics_learned": 5763
+    "total_runs": 5764,
+    "last_updated": "2026-12-08T20:30:49.134371+00:00",
+    "total_topics_learned": 5764
   },
   "entries": [
     {
@@ -274019,6 +274019,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-08T20:27:16.161360+00:00",
       "run_number": 5763
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic min-pointer-updating and node-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput amortized mergeable priority queue operations and multi-core parallel shortest path execution in real-time network routing platforms and concurrent graph optimization engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Fibonacci Heap coordinates multi-threaded updates to a collection of trees using atomic Compare-And-Swap (CAS) operations on root lists and minimum pointers, combined with hazard pointers for safe memory management. It enables high-throughput priority queue operations like meld and decrease-key without locks, making it ideal for parallel graph algorithms such as Dijkstra's shortest path.",
+      "key_points": [
+        "Utilizes atomic min-pointer-updating and node-linking CAS primitives to manage concurrent structural modifications without blocking.",
+        "Employs hazard pointer memory reclamation to securely free nodes extracted or eliminated during cascading cuts and consolidation phases.",
+        "Maintains amortized O(1) complexity for insertions and heap merges in a concurrent multi-core environment.",
+        "Supports parallel graph optimization and network routing by permitting multiple threads to safely query and modify minimum priorities simultaneously."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates an atomic CAS-based attempt to update the global minimum pointer of a concurrent heap",
+        "correct": "import threading\nfrom atomicwrites import *\n\nclass ConcurrentFibHeap:\n    def __init__(self):\n        self.min_node = None\n    \n    def cas_min(self, expected, desired):\n        # Simulated atomic CAS on min pointer\n        if self.min_node == expected:\n            self.min_node = desired\n            return True\n        return False",
+        "wrong": "    def update_min(self, new_node):\n        # Not thread-safe: unprotected read-modify-write race condition\n        if not self.min_node or new_node.key < self.min_node.key:\n            self.min_node = new_node"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted or consolidated nodes with hazard pointers, leading to ABA problems and use-after-free crashes.",
+        "Attempting to implement exact lazy consolidation concurrently without bounds, causing excessive thread contention on tree degree arrays."
+      ],
+      "best_practices": [
+        "Isolate root-list restructuring steps into fine-grained atomic operations using retry loops for CAS failures.",
+        "Pre-allocate hazard pointer slots for every active worker thread performing traversal or extraction routines."
+      ],
+      "when_to_use": "Use when multiple threads require concurrent mergeable priority queue operations with frequent decrease-key actions, such as in parallel network routing algorithms.",
+      "when_not_to_use": "Avoid in single-threaded contexts or environments where simple binary heaps or standard locks provide lower constant overhead and simpler maintenance.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem when multiple threads concurrently modify root pointers in a lock-free Fibonacci Heap?",
+          "answer": "By pairing pointers with monotonically increasing version counters or epochs verified atomically via double-word CAS (DCAS) or by utilizing hazard pointers that prevent node recycling while another thread holds a reference."
+        },
+        {
+          "question": "Why is structural lazy consolidation challenging to make lock-free in a Fibonacci Heap?",
+          "answer": "Because multiple threads may simultaneously attempt to link roots of matching degrees, requiring careful synchronization and CAS coordination on parent pointers and root-list indicators to prevent lost updates."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Concurrent Priority Queues",
+        "Parallel Graph Shortest Path Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-08T20:30:49.134351+00:00",
+      "run_number": 5764
     }
   ]
 }
