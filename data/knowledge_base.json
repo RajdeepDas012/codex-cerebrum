@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5774,
-    "last_updated": "2026-12-09T05:27:37.312327+00:00",
-    "total_topics_learned": 5774
+    "total_runs": 5775,
+    "last_updated": "2026-12-09T05:30:48.346339+00:00",
+    "total_topics_learned": 5775
   },
   "entries": [
     {
@@ -274539,6 +274539,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-09T05:27:37.312305+00:00",
       "run_number": 5774
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent T-Digest data structure using atomic centroid-merging and weight-accumulating CAS primitives alongside hazard pointer memory reclamation for high-throughput accurate percentile estimation and multi-core parallel streaming quantile aggregation execution in real-time telemetry monitoring platforms and concurrent distributed metrics engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a highly concurrent, lock-free T-Digest algorithm designed for streaming percentile estimation. It utilizes atomic compare-and-swap operations for centroid updates and hazard pointers for safe memory reclamation under high-frequency multi-core telemetry ingestion.",
+      "key_points": [
+        "Leverages atomic centroid merging and weight accumulation to avoid global mutex locks during concurrent inserts.",
+        "Employs hazard pointers to guarantee safe memory reclamation for dynamic centroid allocations and compressions.",
+        "Optimizes quantile accuracy at the tails of the distribution by scaling compression functions dynamically.",
+        "Enables parallel streaming data aggregation across multiple cores for high-throughput telemetry pipelines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a lock-free atomic update step for a T-Digest centroid using compare-and-swap primitives.",
+        "correct": "void add_centroid(std::atomic<Centroid*>& head, double mean, double weight) {\n    Centroid* old_head = head.load();\n    Centroid* new_head = new Centroid{mean, weight, old_head};\n    while (!head.compare_exchange_weak(old_head, new_head)) {\n        new_head->next = old_head;\n    }\n}",
+        "wrong": "void add_centroid(Centroid* head, double mean, double weight) {\n    mutex.lock();\n    head = new Centroid{mean, weight, head};\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect freed centroid nodes with hazard pointers, leading to use-after-free bugs during compression.",
+        "Using coarse-grained locks on the entire digest structure instead of atomic operations for centroid weighting."
+      ],
+      "best_practices": [
+        "Keep hazard pointer tracking lists thread-local to minimize cache contention during high-frequency updates.",
+        "Trigger background compression passes incrementally using atomic state flags to prevent sudden latency spikes."
+      ],
+      "when_to_use": "Use when you need real-time, highly accurate tail-percentile latency metrics across thousands of concurrent metric-emitting threads without blocking.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory setups where simpler exact quantile arrays or basic histograms suffice.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent centroid compression in a lock-free T-Digest structure?",
+          "answer": "By using atomic state flags to designate a compression thread via CAS, allowing other threads to continue inserting into uncompressed buffers while merging occurs."
+        },
+        {
+          "question": "Why are hazard pointers necessary when merging centroids in a concurrent T-Digest?",
+          "answer": "They prevent other threads from accessing a centroid node while it is being unlinked and deallocated during a compression or merging operation."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "Hazard Pointers",
+        "Streaming Quantile Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-09T05:30:48.346317+00:00",
+      "run_number": 5775
     }
   ]
 }
