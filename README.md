@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5773** |
-| Last Updated | `2026-12-09T05:24:25.536576+00:00` |
-| Dataset Size | `5773 entries` |
+| Total Topics Learned | **5774** |
+| Last Updated | `2026-12-09T05:27:37.312327+00:00` |
+| Dataset Size | `5774 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4281 |
+| data-structures | 4282 |
 | algorithms | 372 |
 | crypto-blockchain | 230 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-swapping and pointer-cas primitives alongside hazard pointer memory reclamation for high-throughput concurrent task scheduling and multi-core parallel asynchronous job execution in real-time operating systems and distributed task processing engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Tree using atomic node-splitting and suffix-link-cas primitives alongside hazard pointer memory reclamation for high-throughput string pattern matching and multi-core parallel biological sequence alignment execution in real-time genomic analysis platforms and concurrent bioinformatics database engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and heap-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel meld execution in real-time simulation platforms and concurrent task scheduling engines`
 - `Implementation of a lock-free thread-safe concurrent Bx Tree using atomic node-splitting and key-redistribution CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-version concurrency control and multi-core parallel index scan execution in real-time enterprise database systems and concurrent storage engines`
 - `Implementation of a lock-free thread-safe concurrent Skip List using atomic forward-pointer-linking and tower-height-adjustment CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered set operations and multi-core parallel sorted range query execution in real-time in-memory databases and concurrent key-value storage engines`
-- `Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-masking CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership testing and multi-core parallel duplicate filtering execution in real-time web crawler platforms and concurrent database query caching engines`
 
 <!-- STATS_END -->
 
