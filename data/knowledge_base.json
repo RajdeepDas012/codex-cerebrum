@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5788,
-    "last_updated": "2026-12-09T20:22:45.862916+00:00",
-    "total_topics_learned": 5788
+    "total_runs": 5789,
+    "last_updated": "2026-12-09T20:26:10.548426+00:00",
+    "total_topics_learned": 5789
   },
   "entries": [
     {
@@ -275201,6 +275201,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-09T20:22:45.862897+00:00",
       "run_number": 5788
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and rank-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput substring indexing and multi-core parallel full-text search execution in real-time document analysis platforms and concurrent log search engines",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architectural design of a lock-free concurrent suffix array optimized for parallel text analysis and high-throughput substring matching. It leverages atomic primitives like CAS (Compare-And-Swap) for index reordering and hazard pointers to safely manage dynamic memory reclamation across multiple concurrent threads.",
+      "key_points": [
+        "Utilizes atomic index-sorting and rank-updating CAS operations to maintain consistent suffix sorting states without blocking global locks.",
+        "Employs hazard pointer memory reclamation to prevent race conditions and use-after-free anomalies during concurrent updates to the suffix array structures.",
+        "Enables high-throughput multi-core parallel substring matching and full-text search across streaming document repositories.",
+        "Crucial for real-time log ingestion engines and document analytics platforms requiring low-latency query performance under heavy concurrency."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the concept of concurrent hazard pointer registration and safe pointer traversal during suffix array reads.",
+        "correct": "void* hazard_read(std::atomic<void*>& node_ptr, HazardPointer& hp) {\n    void* ptr;\n    do {\n        ptr = node_ptr.load(std::memory_order_acquire);\n        hp.protect(ptr);\n    } while (node_ptr.load(std::memory_order_acquire) != ptr);\n    return ptr;\n}",
+        "wrong": "void* hazard_read_wrong(std::atomic<void*>& node_ptr) {\n    return node_ptr.load(std::memory_order_relaxed);\n}"
+      },
+      "common_mistakes": [
+        "Failing to clear hazard pointers promptly after critical sections, leading to memory leaks as retired nodes accumulate.",
+        "Using weaker memory ordering models than acquire-release on pointer reads, resulting in stale data visibility across cores."
+      ],
+      "best_practices": [
+        "Always publish hazard pointers prior to reading shared reference-counted or pointer-swapped suffix array nodes.",
+        "Batch retired node deletions using epoch-based or thread-local threshold queues to minimize synchronization overhead."
+      ],
+      "when_to_use": "Use when building high-performance, multi-threaded document search systems or log analysis engines that demand lock-free concurrency and minimal read latency.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where standard locking mechanisms provide sufficient throughput with less implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation races in a lock-free suffix array?",
+          "answer": "Hazard pointers protect active nodes by registering them in a thread-local list before traversal, ensuring no other thread can free the memory until the referencing thread explicitly unprotects the pointer."
+        },
+        {
+          "question": "Why is lock-free index sorting more challenging than standard lock-based sorting for suffix arrays?",
+          "answer": "Lock-free sorting requires atomic primitives like CAS to adjust permutation arrays and ranks incrementally, which can lead to high contention and expensive retry loops when multiple threads modify overlapping index ranges."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent B-Trees",
+        "Hazard Pointer Memory Management",
+        "Parallel String Matching Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-09T20:26:10.548407+00:00",
+      "run_number": 5789
     }
   ]
 }
