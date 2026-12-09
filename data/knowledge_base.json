@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5789,
-    "last_updated": "2026-12-09T20:26:10.548426+00:00",
-    "total_topics_learned": 5789
+    "total_runs": 5790,
+    "last_updated": "2026-12-09T20:29:26.819034+00:00",
+    "total_topics_learned": 5790
   },
   "entries": [
     {
@@ -275248,6 +275248,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-09T20:26:10.548407+00:00",
       "run_number": 5789
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LSB (Least Significant Bit) Radix Priority Queue using atomic bucket-pointer-cas and bitmap-scanning primitives alongside hazard pointer memory reclamation for high-throughput integer priority queue operations and multi-core parallel packet scheduling execution in real-time software-defined networking platforms and concurrent traffic management engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent LSB Radix Priority Queue organizes integer-keyed elements using bit-level distribution buckets combined with atomic bucket-pointer updates and bitmap scanning to achieve lock-free synchronization. By integrating hazard pointers, it ensures safe memory reclamation for multi-core packet schedulers and traffic management engines without performance-degrading global locks.",
+      "key_points": [
+        "Utilizes Least Significant Bit (LSB) radix sorting structures to group elements by integer priority bits for fast hierarchical bucket navigation.",
+        "Employs atomic bucket-pointer Compare-And-Swap (CAS) primitives to safely insert and extract priority items without mutual exclusion locks.",
+        "Leverages atomic bitmap-scanning operations to instantly locate non-empty buckets, bypassing linear scans over empty priority ranges.",
+        "Integrates hazard pointer memory reclamation to prevent use-after-free anomalies during concurrent node reallocations and extractions."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe atomic bucket pointer CAS updates and hazard pointer protection for lock-free node extraction.",
+        "correct": "template <typename T> bool RadixQueue<T>::try_dequeue(T& out_val) {\n    while (true) {\n        uint32_t active_bitmap = bitmap.load(std::memory_order_acquire);\n        if (active_bitmap == 0) return false;\n        int lowest_bit = __builtin_ctz(active_bitmap);\n        Node* head = buckets[lowest_bit].load(std::memory_order_acquire);\n        if (!head) {\n            bitmap.fetch_and(~(1U << lowest_bit), std::memory_order_release);\n            continue;\n        }\n        hazard_pointers[get_thread_id()].store(head);\n        if (buckets[lowest_bit].load(std::memory_order_relaxed) != head) continue;\n        Node* next = head->next.load(std::memory_order_relaxed);\n        if (buckets[lowest_bit].compare_exchange_weak(head, next, std::memory_order_release, std::memory_order_relaxed)) {\n            out_val = head->data;\n            retire_node(head);\n            hazard_pointers[get_thread_id()].store(nullptr);\n            return true;\n        }\n    }\n}",
+        "wrong": "template <typename T> bool RadixQueue<T>::try_dequeue(T& out_val) {\n    Node* head = buckets[index].load();\n    out_val = head->data;\n    buckets[index].store(head->next);\n    delete head;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to clear or update the bitmap when the last element of a specific radix bucket is successfully extracted.",
+        "Accessing hazard-protected nodes without re-verifying the bucket pointer after acquiring protection, leading to race conditions."
+      ],
+      "best_practices": [
+        "Use hardware intrinsic bit-scanning instructions (such as __builtin_ctz or TZCNT) to optimize non-empty bucket discovery.",
+        "Batch hazard pointer retirements to amortize synchronization overhead across high-throughput worker threads."
+      ],
+      "when_to_use": "Ideal for high-throughput software-defined networking packet schedulers and real-time multi-core traffic managers requiring non-blocking integer priority queues.",
+      "when_not_to_use": "Unsuitable when keys are non-integer, floating-point, or span an excessively wide, sparse domain that degrades bitmap efficiency.",
+      "interview_questions": [
+        {
+          "question": "How does an LSB Radix Priority Queue maintain lock-free synchronization during concurrent bucket updates?",
+          "answer": "It relies on atomic Compare-And-Swap (CAS) primitives on bucket pointers and atomic bitmap updates to ensure safe state transitions without locks."
+        },
+        {
+          "question": "Why are hazard pointers necessary in a lock-free concurrent radix queue implementation?",
+          "answer": "They prevent threads from freeing memory of nodes that other concurrent threads are currently reading or traversing during dequeue operations."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Radix Trees",
+        "Hazard Pointer Memory Management",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-09T20:29:26.819015+00:00",
+      "run_number": 5790
     }
   ]
 }
