@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5785** |
-| Last Updated | `2026-12-09T06:03:09.408829+00:00` |
-| Dataset Size | `5785 entries` |
+| Total Topics Learned | **5786** |
+| Last Updated | `2026-12-09T06:06:23.437523+00:00` |
+| Dataset Size | `5786 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4293 |
+| data-structures | 4294 |
 | algorithms | 372 |
 | crypto-blockchain | 230 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-list-merging and binomial-tree-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel asynchronous task scheduling execution in real-time operating systems and concurrent job queue platforms`
 - `Implementation of a lock-free thread-safe concurrent KD-Tree using atomic bounding-box-splitting and child-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional point searching and multi-core parallel spatial nearest neighbor execution in real-time geographic information platforms and concurrent multi-attribute indexing engines`
 - `Implementation of a lock-free thread-safe concurrent Van Em de Boas tree using atomic summary-bit-updating and cluster-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput integer universe sorting and multi-core parallel predecessor query execution in real-time network packet scheduling platforms and concurrent routing table management engines`
 - `Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-kicking and fingerprint-relocation CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership testing and multi-core parallel item deletion execution in real-time distributed caching platforms and concurrent database storage engines`
 - `Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-updating and child-pointer-cas primitives alongside hazard pointer memory reclamation for high-throughput concurrent tree navigation and multi-core parallel sorted index scan execution in real-time enterprise database systems and concurrent storage engines`
-- `Implementation of a lock-free thread-safe concurrent Skip-Graph using atomic peer-routing and membership-vector-CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed peer-to-peer routing and multi-core parallel decentralized lookup execution in real-time distributed overlay platforms and concurrent cloud storage engines`
 
 <!-- STATS_END -->
 
