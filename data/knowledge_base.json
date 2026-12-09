@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5787,
-    "last_updated": "2026-12-09T06:09:36.366253+00:00",
-    "total_topics_learned": 5787
+    "total_runs": 5788,
+    "last_updated": "2026-12-09T20:22:45.862916+00:00",
+    "total_topics_learned": 5788
   },
   "entries": [
     {
@@ -275154,6 +275154,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-09T06:09:36.366232+00:00",
       "run_number": 5787
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Radix Tree using atomic edge-splitting and node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix-based routing table lookups and multi-core parallel IP address matching execution in real-time network packet processing platforms and concurrent high-speed networking engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Radix Tree implements prefix-based key-value lookups by employing atomic Compare-And-Swap (CAS) primitives for edge splitting and node allocation. By leveraging hazard pointers for memory reclamation, it safely manages concurrent reads and structural modifications across multiple cores without utilizing blocking locks.",
+      "key_points": [
+        "Utilizes atomic edge-splitting and node-allocation CAS operations to safely modify tree topology under high thread contention.",
+        "Employs hazard pointers to track active threads and prevent premature memory deallocation of deleted internal or leaf nodes.",
+        "Accelerates prefix-based routing table lookups and IP address matching for high-speed network packet processing.",
+        "Avoids global lock contention, ensuring predictable latency profiles and high throughput in multi-core environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the concept of an atomic pointer swap during a lock-free node addition in a concurrent data structure.",
+        "correct": "#include <atomic>\n#include <iostream>\n\nstruct Node {\n    std::atomic<Node*> next;\n    int value;\n    Node(int val) : next(nullptr), value(val) {}\n};\n\nvoid insertNode(std::atomic<Node*>& head, int val) {\n    Node* newNode = new Node(val);\n    Node* oldHead;\n    do {\n        oldHead = head.load(std::memory_order_relaxed);\n        newNode->next.store(oldHead, std::memory_order_relaxed);\n    } while (!head.compare_exchange_weak(oldHead, newNode, std::memory_order_release, std::memory_order_relaxed));\n}",
+        "wrong": "#include <atomic>\n// Incorrect implementation using a standard lock instead of atomic CAS\nstd::atomic<Node*> head;\nvoid insertNode(Node* newNode) {\n    // Missing lock-free loop and CAS validation\n    head.store(newNode);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed nodes with hazard pointers, leading to use-after-free bugs during structural modifications.",
+        "Improper memory ordering configurations that cause stale reads or missed pointer updates across multiple CPU cores."
+      ],
+      "best_practices": [
+        "Always pair memory allocation with hazard pointer registration before traversing mutable child pointers.",
+        "Utilize relaxed memory orderings for independent loads, and acquire-release semantics strictly around atomic CAS operations."
+      ],
+      "when_to_use": "Use when building high-throughput routing tables or IP matching engines requiring ultra-low latency lookups and frequent concurrent updates.",
+      "when_not_to_use": "Avoid when memory constraints are tight and simple sequential map structures or traditional lock-based trees suffice.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation issues in a lock-free Radix Tree?",
+          "answer": "Hazard pointers allow threads to publish references to nodes they are actively accessing, ensuring that concurrent memory reclamation routines do not free these nodes until all referencing threads have un-published their hazards."
+        },
+        {
+          "question": "What is the primary challenge when performing atomic edge-splitting in a concurrent Radix Tree?",
+          "answer": "The primary challenge is ensuring that readers traversing the tree during an ongoing split safely navigate either the old path or the new structural configuration without observing partially constructed nodes or missing updates."
+        }
+      ],
+      "related_topics": [
+        "lock-free concurrency",
+        "hazard pointer memory reclamation",
+        "prefix-based routing algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-09T20:22:45.862897+00:00",
+      "run_number": 5788
     }
   ]
 }
