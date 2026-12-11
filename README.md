@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5794** |
-| Last Updated | `2026-12-11T03:09:03.438414+00:00` |
-| Dataset Size | `5794 entries` |
+| Total Topics Learned | **5795** |
+| Last Updated | `2026-12-11T03:12:23.926663+00:00` |
+| Dataset Size | `5795 entries` |
 
 ## 📂 Categories Learned
 
@@ -19,7 +19,7 @@
 |---|---|
 | data-structures | 4301 |
 | algorithms | 373 |
-| crypto-blockchain | 230 |
+| crypto-blockchain | 231 |
 | trading-strategies | 228 |
 | technical-analysis | 147 |
 | system-design | 121 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic node-hashing and branch-root-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel state synchronization execution in real-time blockchain validation platforms and concurrent distributed ledger engines`
 - `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation and range-update CAS primitives alongside hazard pointer memory reclamation for high-throughput range-sum queries and multi-core parallel interval update execution in real-time financial trading platforms and concurrent analytics database engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-Graph using atomic peer-routing and membership-vector-CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed peer-to-peer routing and multi-core parallel decentralized lookup execution in real-time distributed overlay platforms and concurrent cloud storage engines`
 - `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-balancing and tree-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized search tree operations and multi-core parallel balanced set execution in real-time in-memory databases and concurrent dynamic dictionary engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Search Tree using atomic coordinate-bounding and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range-maximum queries and multi-core parallel spatial-temporal data execution in real-time geographic tracking platforms and concurrent analytical database engines`
-- `Implementation of a lock-free thread-safe concurrent LSB (Least Significant Bit) Radix Priority Queue using atomic bucket-pointer-cas and bitmap-scanning primitives alongside hazard pointer memory reclamation for high-throughput integer priority queue operations and multi-core parallel packet scheduling execution in real-time software-defined networking platforms and concurrent traffic management engines`
 
 <!-- STATS_END -->
 
