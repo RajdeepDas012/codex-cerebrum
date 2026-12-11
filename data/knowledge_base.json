@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5811,
-    "last_updated": "2026-12-11T20:43:47.122345+00:00",
-    "total_topics_learned": 5811
+    "total_runs": 5812,
+    "last_updated": "2026-12-11T20:47:08.153384+00:00",
+    "total_topics_learned": 5812
   },
   "entries": [
     {
@@ -276294,6 +276294,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-11T20:43:47.122324+00:00",
       "run_number": 5811
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-cas and node-level-splicing primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value map operations and multi-core parallel range query execution in real-time in-memory databases and concurrent caching storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip-list utilizes atomic compare-and-swap operations on multi-level forward pointers and node-splicing primitives to achieve high-throughput ordered key-value map operations without mutual exclusion locks. By pairing these atomic structural updates with hazard pointers for safe memory reclamation, it eliminates thread contention and prevents memory corruption during multi-core parallel range queries.",
+      "key_points": [
+        "Utilizes multi-level node structures where each node contains an array of atomic forward pointers to skip across intervals efficiently.",
+        "Employs atomic forward-pointer CAS operations to insert nodes level-by-level from bottom to top, ensuring linearizability.",
+        "Uses node-level-splicing and logical deletion markers (marked pointers) to safely handle concurrent deletions without race conditions.",
+        "Integrates hazard pointer memory reclamation to securely defer the deallocation of retired nodes until all active reader threads traverse away."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic forward pointer CAS and node-level splicing for lock-free insertion in a concurrent skip-list",
+        "correct": "bool insert(Node* head, int key, int val) {\n    Node* preds[MAX_LEVEL];\n    Node* succs[MAX_LEVEL];\n    int top_level = random_level();\n    while (true) {\n        if (find(key, preds, succs)) return false;\n        Node* newNode = new Node(key, val, top_level);\n        for (int i = 0; i <= top_level; ++i) {\n            newNode->forward[i].store(succs[i], std::memory_order_relaxed);\n        }\n        if (preds[0]->forward[0].compare_exchange_weak(succs[0], newNode, std::memory_order_release, std::memory_order_relaxed)) {\n            for (int i = 1; i <= top_level; ++i) {\n                while (true) {\n                    Node* pred = preds[i];\n                    Node* succ = succs[i];\n                    if (pred->forward[i].compare_exchange_weak(succ, newNode, std::memory_order_release, std::memory_order_relaxed))\n                        break;\n                    find(key, preds, succs);\n                }\n            }\n            return true;\n        }\n        delete newNode;\n    }\n}",
+        "wrong": "bool insert_wrong(Node* head, int key, int val) {\n    std::lock_guard<std::mutex> lock(mtx);\n    // Mutex locking defeats the lock-free design and degrades multi-core throughput\n    return unsafe_insert(head, key, val);\n}"
+      },
+      "common_mistakes": [
+        "Failing to mark nodes as logically deleted before performing physical pointer removal, leading to data corruption for concurrent readers.",
+        "Forgetting to validate that predecessor and successor pointers remain unchanged across multiple levels during multi-step node splicing."
+      ],
+      "best_practices": [
+        "Always use hazard pointers or epoch-based memory management to safely track reader references before freeing logically deleted nodes.",
+        "Keep atomic memory ordering strict (acquire-release) on structural pointer modifications while utilizing relaxed ordering for local traversals where appropriate."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory databases, concurrent caching layers, or ordered key-value stores that demand heavy concurrent read, write, and range query workloads across multiple CPU cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory systems where the overhead of multi-level node pointers, randomized heights, and hazard pointer tracking outweighs lock-based alternatives.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent ABA problems when performing atomic pointer updates in a lock-free skip-list?",
+          "answer": "By pairing pointers with version stamps, using hazard pointers, or employing pointer-tagging to ensure that recycled node memory is not mistakenly accepted as a fresh state."
+        },
+        {
+          "question": "Why is logical deletion required before physical node-splicing in concurrent skip-lists?",
+          "answer": "Logical deletion marks the node as removed by setting a bit on the forward pointer, preventing concurrent insertion or traversal threads from interacting with a node that is mid-removal."
+        }
+      ],
+      "related_topics": [
+        "lock-free concurrent hash tables",
+        "hazard pointer memory reclamation",
+        "epoch-based garbage collection"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-11T20:47:08.153363+00:00",
+      "run_number": 5812
     }
   ]
 }
