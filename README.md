@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5817** |
-| Last Updated | `2026-12-11T21:03:42.933988+00:00` |
-| Dataset Size | `5817 entries` |
+| Total Topics Learned | **5818** |
+| Last Updated | `2026-12-11T21:07:03.914852+00:00` |
+| Dataset Size | `5818 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4321 |
+| data-structures | 4322 |
 | algorithms | 375 |
 | crypto-blockchain | 231 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Disjoint-Set (Union-Find) data structure using atomic path-compression and rank-union CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence class merging and multi-core parallel connected components execution in real-time graph analysis platforms and concurrent network clustering engines`
 - `Implementation of a lock-free thread-safe concurrent BK-Tree using atomic edit-distance-thresholding and child-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate string matching and multi-core parallel spell-checking execution in real-time text analysis platforms and concurrent autocomplete engines`
 - `Implementation of a lock-free thread-safe concurrent Fenwick Tree using atomic point-updating and prefix-sum-calculating CAS primitives alongside hazard pointer memory reclamation for high-throughput cumulative frequency queries and multi-core parallel dynamic rank execution in real-time statistical streaming platforms and concurrent analytics database engines`
 - `Implementation of a lock-free thread-safe concurrent Tries (Trie) using atomic node-allocation and child-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput string key-value lookups and multi-core parallel dictionary execution in real-time routing tables and concurrent text-processing engines`
 - `Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic fingerprint-swapping and alternate-bucket-locating CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient item deletion testing and multi-core parallel duplicate filtering execution in real-time distributed stream processing platforms and concurrent memory cache engines`
-- `Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and structural-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput block-device index operations and multi-core parallel sorted record retrieval execution in real-time storage systems and concurrent file-system database engines`
 
 <!-- STATS_END -->
 
