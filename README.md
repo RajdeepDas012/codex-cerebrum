@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5812** |
-| Last Updated | `2026-12-11T20:47:08.153384+00:00` |
-| Dataset Size | `5812 entries` |
+| Total Topics Learned | **5813** |
+| Last Updated | `2026-12-11T20:50:37.363404+00:00` |
+| Dataset Size | `5813 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4316 |
+| data-structures | 4317 |
 | algorithms | 375 |
 | crypto-blockchain | 231 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and structural-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput block-device index operations and multi-core parallel sorted record retrieval execution in real-time storage systems and concurrent file-system database engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-cas and node-level-splicing primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value map operations and multi-core parallel range query execution in real-time in-memory databases and concurrent caching storage engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-shifting and run-marker-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership testing and multi-core parallel quotient merging execution in real-time distributed caching platforms and concurrent database storage engines`
 - `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-value-CAS primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct count execution in real-time telemetry streaming platforms and concurrent analytics database engines`
 - `Implementation of a lock-free thread-safe concurrent Persistent Segment Tree using atomic version-branching and node-sharing CAS primitives alongside hazard pointer memory reclamation for high-throughput historical range queries and multi-core parallel time-travel analytics execution in real-time financial auditing platforms and concurrent versioned database engines`
-- `Implementation of a lock-free thread-safe concurrent Left-Leaning Red-Black Tree using atomic color-flipping and rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput self-balancing search operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent dictionary platforms`
 
 <!-- STATS_END -->
 

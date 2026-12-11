@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5812,
-    "last_updated": "2026-12-11T20:47:08.153384+00:00",
-    "total_topics_learned": 5812
+    "total_runs": 5813,
+    "last_updated": "2026-12-11T20:50:37.363404+00:00",
+    "total_topics_learned": 5813
   },
   "entries": [
     {
@@ -276341,6 +276341,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-11T20:47:08.153363+00:00",
       "run_number": 5812
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and structural-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput block-device index operations and multi-core parallel sorted record retrieval execution in real-time storage systems and concurrent file-system database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent B-Tree index structure using atomic Compare-And-Swap (CAS) primitives for operations like node-splitting and structural merging. It leverages hazard pointers for safe memory reclamation, enabling high-throughput, multi-core parallel lookups and updates crucial for modern storage systems and file-system databases.",
+      "key_points": [
+        "Utilizes atomic node-splitting and structural-merging CAS primitives to avoid coarse-grained locking bottlenecks.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safely free nodes in multi-threaded environments.",
+        "Optimizes block-device index operations by maintaining high branching factors for efficient disk and in-memory traversal.",
+        "Supports multi-core parallel sorted record retrieval, ensuring linearizable concurrent reads and writes."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a conceptual lock-free child pointer update using atomic CAS with hazard pointers in a B-Tree node.",
+        "correct": "bool updateChildPointer(BTreeNode* parent, int index, BTreeNode* oldChild, BTreeNode* newChild, HazardPointerRegistry& hp) {\n    HazardPointer& hp_ref = hp.acquire();\n    hp_ref.protect(oldChild);\n    if (parent->children[index].load() != oldChild) {\n        hp.release(hp_ref);\n        return false;\n    }\n    bool success = parent->children[index].compare_exchange_strong(oldChild, newChild);\n    hp.release(hp_ref);\n    return success;\n}",
+        "wrong": "bool updateChildPointer(BTreeNode* parent, int index, BTreeNode* oldChild, BTreeNode* newChild) {\n    return parent->children[index].compare_exchange_strong(oldChild, newChild);\n}\n// Missing hazard pointer protection can lead to use-after-free bugs if another thread frees oldChild."
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before reading pointers, resulting in use-after-free vulnerabilities during concurrent node splits.",
+        "Not handling intermediate structural states (such as half-split nodes) correctly during multi-threaded traversals.",
+        "Neglecting the ABA problem on atomic pointer references during structural rebalancing."
+      ],
+      "best_practices": [
+        "Always register accessed nodes with hazard pointers prior to dereferencing child pointers in lock-free trees.",
+        "Design split and merge operations to be idempotent or gracefully retry upon CAS failure.",
+        "Batch memory deallocations via hazard pointer epoch-based reclamation to reduce synchronization overhead."
+      ],
+      "when_to_use": "Use this structure when building high-performance storage engines, file systems, or in-memory databases requiring extreme write concurrency and sorted range query capabilities without lock contention.",
+      "when_not_to_use": "Avoid this pattern for simple applications or read-mostly single-threaded workloads where standard lock-based B-Trees or simpler concurrent maps provide lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when performing atomic node-splitting in a lock-free B-Tree?",
+          "answer": "By using tagged pointers (version counts combined with memory addresses) or epoch-based hazard pointers that track thread references to nodes before modifications occur."
+        },
+        {
+          "question": "What is the primary challenge when implementing lock-free structural merging in a B-Tree compared to a Skip-List?",
+          "answer": "B-Tree nodes have rigid structural invariants regarding minimum and maximum keys and branching factors, requiring coordinated multi-node atomic updates (or cooperative state marking) to merge underflowed nodes safely."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Skip-Lists",
+        "Hazard Pointer Memory Reclamation",
+        "Concurrent Quotient Filters"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-11T20:50:37.363382+00:00",
+      "run_number": 5813
     }
   ]
 }
