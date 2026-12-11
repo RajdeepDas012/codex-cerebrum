@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5801,
-    "last_updated": "2026-12-11T03:32:06.694790+00:00",
-    "total_topics_learned": 5801
+    "total_runs": 5802,
+    "last_updated": "2026-12-11T03:35:21.929553+00:00",
+    "total_topics_learned": 5802
   },
   "entries": [
     {
@@ -275819,6 +275819,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-11T03:32:06.694770+00:00",
       "run_number": 5801
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-node-splitting and sibling-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput range scans and multi-core parallel transaction processing execution in real-time enterprise database platforms and concurrent in-memory storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B+ Tree combines atomic node splitting, sibling pointer updates via compare-and-swap (CAS), and hazard pointers for safe memory management. It enables high-throughput range scans and multi-core parallel transactions without traditional mutual exclusion bottlenecks.",
+      "key_points": [
+        "Utilizes atomic leaf-node-splitting and sibling-pointer CAS primitives to coordinate structural modifications safely across multiple threads without locks.",
+        "Employs hazard pointer memory reclamation to ensure nodes being traversed or modified are not freed prematurely by concurrent writer threads.",
+        "Maintains linked leaf nodes to facilitate highly efficient lock-free range queries and sequential scans across multi-core systems.",
+        "Minimizes contention and avoids deadlock scenarios common in lock-based tree implementations during intense enterprise database workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a conceptual atomic CAS loop for updating sibling pointers in a concurrent B+ Tree leaf node",
+        "correct": "bool update_sibling(std::atomic<Node*>& current_next, Node* expected_next, Node* new_node) {\n    return current_next.compare_exchange_strong(expected_next, new_node);\n}",
+        "wrong": "Node* current_next = node->next;\n// Missing atomicity: another thread could modify node->next here\nnode->next = new_node;"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during structural modification operations, leading to use-after-free bugs.",
+        "Neglecting ABA problems on atomic pointer fields when reusing memory nodes within concurrent environments."
+      ],
+      "best_practices": [
+        "Retire nodes safely using a deferred reclamation mechanism backed by hazard pointers once no threads hold active references.",
+        "Keep atomic operations granular, targeting specific fields like sibling pointers and split flags rather than locking entire subtrees."
+      ],
+      "when_to_use": "Ideal for high-throughput in-memory storage engines and enterprise database systems requiring low latency, heavy concurrent reads/writes, and fast range scans.",
+      "when_not_to_use": "Avoid when memory usage is tightly constrained or when workloads are strictly single-threaded, as lock-free overhead outweighs benefits.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free errors in a lock-free B+ Tree?",
+          "answer": "Hazard pointers allow threads to publish a pointer they are currently accessing so that concurrent reclamation mechanisms defer freeing that memory until no thread references it."
+        },
+        {
+          "question": "Why are linked sibling pointers critical for lock-free B+ Tree range scans?",
+          "answer": "They allow scanner threads to traverse sequentially across leaf nodes without having to re-navigate down from the root if structural splits happen concurrently."
+        }
+      ],
+      "related_topics": [
+        "hazard pointers",
+        "lock-free algorithms",
+        "concurrent data structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-11T03:35:21.929535+00:00",
+      "run_number": 5802
     }
   ]
 }
