@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5805,
-    "last_updated": "2026-12-11T03:44:59.505641+00:00",
-    "total_topics_learned": 5805
+    "total_runs": 5806,
+    "last_updated": "2026-12-11T03:48:12.158787+00:00",
+    "total_topics_learned": 5806
   },
   "entries": [
     {
@@ -276009,6 +276009,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-11T03:44:59.505623+00:00",
       "run_number": 5805
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Spatial Index Grid using atomic cell-allocation and bounding-box-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput 2D collision detection and multi-core parallel spatial query execution in real-time game simulation platforms and concurrent physics engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "An implementation of a lock-free spatial index grid utilizes atomic operations for cell allocation and bounding-box merging to enable safe concurrent access across multiple CPU cores. It leverages hazard pointers for memory reclamation, making it ideal for high-throughput 2D collision detection and real-time game physics engines without thread contention bottlenecks.",
+      "key_points": [
+        "Utilizes atomic cell-allocation and bounding-box-merging compare-and-swap (CAS) primitives for synchronization without traditional mutex locks.",
+        "Employs hazard pointer memory reclamation to prevent memory leaks and premature deallocation during concurrent spatial reads and writes.",
+        "Optimizes spatial queries and 2D collision detection across multi-core architectures for real-time simulation engines.",
+        "Prevents race conditions when multiple worker threads simultaneously insert or update dynamic entities within overlapping grid cells."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe concurrent cell allocation using atomic CAS operations and hazard pointers.",
+        "correct": "bool SpatialGrid::insert_entity(Entity* entity, int cell_x, int cell_y) {\n    GridCell* expected = nullptr;\n    GridCell* desired = new GridCell(cell_x, cell_y);\n    while (!cells[cell_x][cell_y].compare_exchange_weak(expected, desired)) {\n        if (expected != nullptr) {\n            delete desired;\n            return expected->add_entity_lock_free(entity);\n        }\n        expected = nullptr;\n    }\n    return true;\n}",
+        "wrong": "bool SpatialGrid::insert_entity(Entity* entity, int cell_x, int cell_y) {\n    mutex.lock();\n    if (!cells[cell_x][cell_y]) {\n        cells[cell_x][cell_y] = new GridCell(cell_x, cell_y);\n    }\n    cells[cell_x][cell_y]->add(entity);\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect freed grid nodes with hazard pointers, leading to ABA problems and use-after-free bugs.",
+        "Relying on coarse-grained global locking which eliminates the throughput benefits of a multi-core concurrent spatial structure."
+      ],
+      "best_practices": [
+        "Design fine-grained atomic state transitions for cell allocation to minimize CAS retry contention under heavy thread load.",
+        "Integrate epoch-based or hazard-pointer-based memory management to safely reclaim removed bounding boxes and empty cells."
+      ],
+      "when_to_use": "Use this structure when building real-time multi-threaded physics engines, massively multiplayer online game servers, or high-frequency 2D spatial simulation platforms requiring high throughput and low latency.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications with low update frequencies where simpler lock-based quadtrees or standard grid structures offer easier maintenance and lower code complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during concurrent cell allocation and bounding-box updates in a lock-free spatial grid?",
+          "answer": "Hazard pointers protect shared nodes by allowing threads to announce which memory addresses they are currently accessing, preventing other threads from reclaiming or freeing those addresses until the reader thread safely detaches."
+        },
+        {
+          "question": "Why are atomic CAS primitives preferred over mutexes for managing cell allocation in multi-core physics engines?",
+          "answer": "Atomic CAS primitives prevent thread blocking and context-switch overhead, ensuring higher throughput and resilience against thread contention during high-frequency parallel spatial queries."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Quadtrees",
+        "Concurrent R-Trees",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-11T03:48:12.158767+00:00",
+      "run_number": 5806
     }
   ]
 }
