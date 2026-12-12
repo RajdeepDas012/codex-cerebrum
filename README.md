@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5825** |
-| Last Updated | `2026-12-12T11:02:51.616962+00:00` |
-| Dataset Size | `5825 entries` |
+| Total Topics Learned | **5826** |
+| Last Updated | `2026-12-12T11:06:07.047326+00:00` |
+| Dataset Size | `5826 entries` |
 
 ## 📂 Categories Learned
 
@@ -19,7 +19,7 @@
 |---|---|
 | data-structures | 4329 |
 | algorithms | 375 |
-| crypto-blockchain | 231 |
+| crypto-blockchain | 232 |
 | trading-strategies | 228 |
 | technical-analysis | 147 |
 | system-design | 121 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic hash-propagating and node-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel blockchain validation execution in real-time distributed ledger platforms and concurrent decentralized storage engines`
 - `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-assigning and tree-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic balanced search operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-degree-linking and minimum-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable heap operations and multi-core parallel priority scheduling execution in real-time operating systems and concurrent task graph engines`
 - `Implementation of a lock-free thread-safe concurrent KD-Tree using atomic bounding-hyperplane-partitioning and leaf-node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searches and multi-core parallel point-cloud query execution in real-time robotics perception platforms and concurrent computer vision engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-swapping and priority-inversion-prevention CAS primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel job dispatch execution in real-time operating systems and concurrent task execution engines`
-- `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic bitwise-branching and node-compaction CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel prefix match execution in real-time software-defined networking platforms and concurrent packet-processing engines`
 
 <!-- STATS_END -->
 

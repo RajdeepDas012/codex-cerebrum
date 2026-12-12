@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5825,
-    "last_updated": "2026-12-12T11:02:51.616962+00:00",
-    "total_topics_learned": 5825
+    "total_runs": 5826,
+    "last_updated": "2026-12-12T11:06:07.047326+00:00",
+    "total_topics_learned": 5826
   },
   "entries": [
     {
@@ -276956,6 +276956,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-12T11:02:51.616933+00:00",
       "run_number": 5825
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic hash-propagating and node-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel blockchain validation execution in real-time distributed ledger platforms and concurrent decentralized storage engines",
+      "category": "crypto-blockchain",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Merkle Tree leverages atomic Compare-And-Swap (CAS) primitives and hazard pointers to allow multiple threads to update leaf values, recalculate cryptographic hashes upward, and verify data integrity simultaneously without traditional locking bottlenecks. This architecture maximizes throughput in multi-core blockchain validation and decentralized storage engines by eliminating lock contention during parallel transaction processing.",
+      "key_points": [
+        "Utilizes atomic hash-propagating and node-updating CAS primitives to modify tree nodes safely across threads.",
+        "Employs hazard pointer memory reclamation to safely manage deleted or reallocated nodes in a lock-free environment.",
+        "Enables parallel cryptographic hash recalculations up the tree hierarchy from updated leaves to the root.",
+        "Prevents race conditions during concurrent multi-core block validation and state transitions in distributed ledgers."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node updating and hash propagation via CAS in a concurrent Merkle Tree node.",
+        "correct": "bool update_leaf(Node* leaf, const std::string& new_data, HazardPointerManager& hp_mgr) {\n    std::string new_hash = compute_hash(new_data);\n    Node* current = leaf;\n    while (true) {\n        HazardPointer hp = hp_mgr.protect(current);\n        if (current != leaf) { hp_mgr.unprotect(hp); current = leaf; continue; }\n        std::string old_hash = current->hash;\n        if (current->hash.compare_exchange_weak(old_hash, new_hash)) {\n            propagate_upward(current->parent, hp_mgr);\n            hp_mgr.unprotect(hp);\n            return true;\n        }\n        hp_mgr.unprotect(hp);\n    }\n}",
+        "wrong": "bool update_leaf_bad(Node* leaf, const std::string& new_data) {\n    std::lock_guard<std::mutex> lock(leaf->mutex);\n    leaf->hash = compute_hash(new_data);\n    propagate_upward_with_locks(leaf->parent);\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect dynamically reallocated nodes with hazard pointers, leading to ABA problems or use-after-free bugs.",
+        "Triggering cascading lock-like behavior during upward hash propagation, which destroys the lock-free concurrency benefits."
+      ],
+      "best_practices": [
+        "Keep hazard pointer protection windows as short as possible to prevent memory reclamation stalls.",
+        "Use fine-grained optimistic validation loops that recheck node pointers when CAS operations fail.",
+        "Batch cryptographic operations where possible outside the critical CAS loops to reduce core contention."
+      ],
+      "when_to_use": "Use when building high-throughput blockchain validation engines, decentralized storage systems, or real-time distributed ledgers requiring maximum parallelism for cryptographic proofs.",
+      "when_not_to_use": "Avoid in single-threaded environments or systems with low write concurrency where standard pointer-based Merkle trees with simple mutexes are easier to maintain and debug.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during lock-free node updates in a concurrent Merkle Tree?",
+          "answer": "Hazard pointers explicitly mark nodes as currently accessed by a specific thread, preventing memory allocators from recycling or freeing those node addresses until all referencing threads release their hazard pointers."
+        },
+        {
+          "question": "What is the primary synchronization challenge when propagating hash updates upward to the root in a lock-free tree?",
+          "answer": "Ensuring that parent hash recalculations remain consistent when multiple worker threads concurrently modify sibling leaves, requiring atomic CAS loops on parent pointers and hashes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Radix Trees",
+        "Hazard Pointer Memory Management",
+        "Parallel Blockchain State Validation"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-12T11:06:07.047309+00:00",
+      "run_number": 5826
     }
   ]
 }
