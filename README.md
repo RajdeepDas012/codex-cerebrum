@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5832** |
-| Last Updated | `2026-12-12T11:25:26.957873+00:00` |
-| Dataset Size | `5832 entries` |
+| Total Topics Learned | **5833** |
+| Last Updated | `2026-12-12T11:28:38.258001+00:00` |
+| Dataset Size | `5833 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4334 |
+| data-structures | 4335 |
 | algorithms | 376 |
 | crypto-blockchain | 232 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-splaying and double-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search operations and multi-core parallel frequently-accessed record retrieval execution in real-time caching platforms and concurrent memory-pool engines`
 - `Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic root-list-splicing and minimum-pointer-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput amortized graph algorithm operations and multi-core parallel shortest path execution in real-time network routing platforms and concurrent optimization engines`
 - `Implementation of a lock-free thread-safe concurrent Interval Tree using atomic endpoint-updating and max-high-tracking CAS primitives alongside hazard pointer memory reclamation for high-throughput overlapping range queries and multi-core parallel event scheduling execution in real-time calendar management platforms and concurrent computational geometry engines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-overflow-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel geometric range query execution in real-time geographic information systems and concurrent spatial database engines`
 - `Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and hash-bucket-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput heavy-hitter stream frequency estimation and multi-core parallel event tracking execution in real-time network monitoring platforms and concurrent telemetry analytics engines`
-- `Implementation of a lock-free thread-safe concurrent Lock-Free Ring Buffer using atomic head-tail-advancing and sequence-number-stamping CAS primitives alongside hazard pointer memory reclamation for high-throughput single-producer multi-consumer message passing and multi-core parallel event streaming execution in real-time trading platforms and concurrent asynchronous messaging engines`
 
 <!-- STATS_END -->
 
