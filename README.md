@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5824** |
-| Last Updated | `2026-12-12T10:59:38.404500+00:00` |
-| Dataset Size | `5824 entries` |
+| Total Topics Learned | **5825** |
+| Last Updated | `2026-12-12T11:02:51.616962+00:00` |
+| Dataset Size | `5825 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4328 |
+| data-structures | 4329 |
 | algorithms | 375 |
 | crypto-blockchain | 231 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-assigning and tree-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic balanced search operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-degree-linking and minimum-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable heap operations and multi-core parallel priority scheduling execution in real-time operating systems and concurrent task graph engines`
 - `Implementation of a lock-free thread-safe concurrent KD-Tree using atomic bounding-hyperplane-partitioning and leaf-node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional nearest neighbor searches and multi-core parallel point-cloud query execution in real-time robotics perception platforms and concurrent computer vision engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-swapping and priority-inversion-prevention CAS primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel job dispatch execution in real-time operating systems and concurrent task execution engines`
 - `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic bitwise-branching and node-compaction CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel prefix match execution in real-time software-defined networking platforms and concurrent packet-processing engines`
-- `Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and rank-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput substring search and multi-core parallel full-text indexing execution in real-time search engine platforms and concurrent log analytics engines`
 
 <!-- STATS_END -->
 

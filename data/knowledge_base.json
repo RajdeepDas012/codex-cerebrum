@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5824,
-    "last_updated": "2026-12-12T10:59:38.404500+00:00",
-    "total_topics_learned": 5824
+    "total_runs": 5825,
+    "last_updated": "2026-12-12T11:02:51.616962+00:00",
+    "total_topics_learned": 5825
   },
   "entries": [
     {
@@ -276909,6 +276909,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-12T10:59:38.404481+00:00",
       "run_number": 5824
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-assigning and tree-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic balanced search operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent Treap data structure that combines binary search tree keys with randomized heap priorities using atomic Compare-And-Swap (CAS) primitives and hazard pointers. It guarantees lock-free thread safety, probabilistic balance, and high-throughput execution for modern multi-core in-memory databases and key-value stores.",
+      "key_points": [
+        "Utilizes atomic randomized priority assignment combined with tree rotations via CAS primitives to maintain heap and BST properties concurrently.",
+        "Employs hazard pointer memory reclamation to safely manage deleted or rotated nodes without triggering ABA problems or memory leaks.",
+        "Provides high-throughput probabilistic balancing for ordered maps without the heavy synchronization overhead of global locks.",
+        "Ensures lock-free progress guarantees, allowing multiple threads to execute insertions, deletions, and searches simultaneously."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the pattern of executing a lock-free node rotation via atomic Compare-And-Swap in a concurrent Treap.",
+        "correct": "bool rotate_left(atomic<Node*>& parent_ref, Node* curr, Node* right_child) {\n    Node* right_left = right_child->left.load();\n    right_child->left.store(curr);\n    curr->right.store(right_left);\n    return parent_ref.compare_exchange_strong(curr, right_child);\n}",
+        "wrong": "bool rotate_left_wrong(Node* parent, Node* curr, Node* right_child) {\n    right_child->left = curr;\n    curr->right = right_child->left;\n    parent->right = right_child;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes accessed during multi-step rotations with hazard pointers, leading to use-after-free bugs.",
+        "Attempting tree rotations without validating that the node pointers have not changed mid-operation using atomic CAS loops."
+      ],
+      "best_practices": [
+        "Always pin participating nodes using hazard pointers before reading child pointers or attempting rotation updates.",
+        "Keep random priority generation thread-local to reduce contention on random number generators across multiple CPU cores."
+      ],
+      "when_to_use": "Use when you need a concurrent ordered map or symbol table that requires frequent balanced searches and modifications under high multi-threaded contention without blocking.",
+      "when_not_to_use": "Avoid when deterministic worst-case balance is legally mandated, or when memory overhead from hazard pointers and pointer-heavy tree nodes is prohibitive.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions during a tree rotation in a lock-free Treap?",
+          "answer": "By using atomic compare-and-swap (CAS) operations on parent reference pointers and ensuring that all involved nodes are protected by hazard pointers during the structural modification."
+        },
+        {
+          "question": "Why use a Treap instead of an AVL tree or Red-Black tree in a lock-free concurrent context?",
+          "answer": "Treaps maintain balance probabilistically using randomized priorities assigned at insertion time, which significantly simplifies the structural update logic and makes lock-free concurrent rotations much easier to implement than complex deterministic rebalancing routines."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip Lists",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent AVL Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-12T11:02:51.616933+00:00",
+      "run_number": 5825
     }
   ]
 }
