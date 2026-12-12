@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5826,
-    "last_updated": "2026-12-12T11:06:07.047326+00:00",
-    "total_topics_learned": 5826
+    "total_runs": 5827,
+    "last_updated": "2026-12-12T11:09:19.305014+00:00",
+    "total_topics_learned": 5827
   },
   "entries": [
     {
@@ -277004,6 +277004,54 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-12T11:06:07.047309+00:00",
       "run_number": 5826
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom-Lookup Table using atomic slot-allocation and bit-masking CAS primitives alongside hazard pointer memory reclamation for high-throughput stream classification and multi-core parallel state management execution in real-time edge computing platforms and concurrent network filter engines",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free, thread-safe Bloom-Lookup Table using atomic slot-allocation and bit-masking compare-and-swap (CAS) operations. By integrating hazard pointer memory reclamation, it guarantees safe concurrent memory access and high-throughput execution for real-time edge computing and network packet filtering.",
+      "key_points": [
+        "Utilizes atomic bit-masking and slot-allocation CAS primitives to achieve lock-free concurrent updates to the filter bit array.",
+        "Employs hazard pointers to safely manage dynamic node allocations and prevent premature memory reclamation during concurrent lookups and insertions.",
+        "Eliminates traditional lock contention bottlenecks, drastically increasing throughput in multi-core stream classification pipelines.",
+        "Balances probabilistic false positive rates with deterministic thread safety in high-concurrency network filtering environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic bit-masking via fetch_or for lock-free filter updates",
+        "correct": "#include <atomic>\n\nclass LockFreeBloomFilter {\n    std::atomic<uint64_t>* bits;\n    size_t size;\npublic:\n    void add(size_t hash_val) {\n        size_t index = (hash_val >> 6) % size;\n        uint64_t mask = 1ULL << (hash_val & 63);\n        bits[index].fetch_or(mask, std::memory_order_relaxed);\n    }\n};",
+        "wrong": "#include <atomic>\n\nclass LockFreeBloomFilter {\n    uint64_t* bits;\npublic:\n    void add(size_t hash_val) {\n        // Unsafe non-atomic read-modify-write race condition\n        bits[hash_val % 64] |= (1ULL << (hash_val & 63));\n    }\n};"
+      },
+      "common_mistakes": [
+        "Using non-atomic read-modify-write operations on shared filter words, leading to lost updates under heavy thread contention.",
+        "Failing to use hazard pointers or epoch-based reclamation when resizing or reallocating underlying filter blocks dynamically."
+      ],
+      "best_practices": [
+        "Leverage relaxed memory ordering for non-synchronizing bit mutations where strict sequential consistency is not required.",
+        "Pre-allocate fixed-size bit arrays when possible to minimize memory overhead and avoid costly concurrent resizing primitives.",
+        "Carefully tune hash function combinations to minimize clustering and control false positive probabilities across parallel threads."
+      ],
+      "when_to_use": "When building high-throughput network packet filters, stream processors, or edge caching layers that require lock-free concurrent membership queries.",
+      "when_not_to_use": "When exact membership testing without false positives is strictly required, or when memory usage constraints preclude maintaining a large bit array.",
+      "interview_questions": [
+        {
+          "question": "How do atomic bit-masking CAS operations prevent race conditions when multiple threads insert items into the Bloom-Lookup Table simultaneously?",
+          "answer": "They use atomic instructions like fetch_or or Compare-And-Swap loops to ensure that bit-setting modifications to the shared word are indivisible, preventing lost updates without blocking."
+        },
+        {
+          "question": "Why are hazard pointers required in a concurrent lock-free Bloom-Lookup Table architecture?",
+          "answer": "Hazard pointers protect dynamically allocated metadata nodes or resized filter segments from being freed by collector threads while other worker threads are actively reading or writing to them."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Cuckoo Hashing",
+        "Lock-Free Skip Lists",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.96,
+      "learned_at": "2026-12-12T11:09:19.304997+00:00",
+      "run_number": 5827
     }
   ]
 }
