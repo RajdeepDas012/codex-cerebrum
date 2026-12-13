@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5861,
-    "last_updated": "2026-12-13T17:38:26.241720+00:00",
-    "total_topics_learned": 5861
+    "total_runs": 5862,
+    "last_updated": "2026-12-13T17:41:37.968765+00:00",
+    "total_topics_learned": 5862
   },
   "entries": [
     {
@@ -278664,6 +278664,53 @@
       "confidence_score": 0.96,
       "learned_at": "2026-12-13T17:38:26.241697+00:00",
       "run_number": 5861
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and cell-matrix-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput heavy-hitter stream frequency tracking and multi-core parallel event stream estimation execution in real-time telemetry processing platforms and concurrent network monitoring engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture and construction of a lock-free, thread-safe Count-Min Sketch data structure for probabilistic frequency estimation in data streams. It leverages atomic Compare-And-Swap (CAS) operations on a 2D cell matrix combined with hazard pointers to ensure high-throughput parallel telemetry ingestion without lock contention.",
+      "key_points": [
+        "Utilizes a 2D array of counters combined with multiple independent hash functions to process high-velocity data streams.",
+        "Employs atomic frequency increments via CAS primitives to enable safe multi-core parallel counter updates without blocking.",
+        "Integrates hazard pointer memory reclamation to manage dynamic scaling or reconfiguration of the sketch matrix safely under high concurrency.",
+        "Provides bounded overestimation error guarantees while maintaining constant-time insertion and query performance ($O(1)$)."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic cell increment in the Count-Min Sketch matrix using CAS primitives.",
+        "correct": "void increment(const std::string& key, uint32_t val) {\n    for (size_t i = 0; i < depth; ++i) {\n        size_t col = hash(i, key) % width;\n        uint64_t* cell = &matrix[i][col];\n        uint64_t old_val = atomic_load_explicit(cell, std::memory_order_relaxed);\n        while (!atomic_compare_exchange_weak_explicit(cell, &old_val, old_val + val, std::memory_order_release, std::memory_order_relaxed));\n    }\n}",
+        "wrong": "void increment(const std::string& key, uint32_t val) {\n    for (size_t i = 0; i < depth; ++i) {\n        size_t col = hash(i, key) % width;\n        matrix[i][col] += val; // Race condition: non-atomic read-modify-write\n    }\n}"
+      },
+      "common_mistakes": [
+        "Using standard non-atomic variable increments inside hash matrix cells, leading to lost updates under high thread contention.",
+        "Neglecting hash collisions which can cause frequency overestimation without proper tuning of width and depth dimensions."
+      ],
+      "best_practices": [
+        "Choose matrix dimensions (width and depth) based on desired error bounds and confidence levels before high-throughput ingestion.",
+        "Use relaxed memory ordering for non-dependent reads and acquire-release semantics for critical CAS cell updates."
+      ],
+      "when_to_use": "Ideal for real-time network traffic monitoring, heavy-hitter detection, and large-scale event stream frequency queries where exact counts are memory-prohibitive.",
+      "when_not_to_use": "Avoid when exact, zero-error frequency counts are required for every individual element in the stream.",
+      "interview_questions": [
+        {
+          "question": "How does the Count-Min Sketch balance memory usage with accuracy, and how do lock-free atomic updates preserve performance?",
+          "answer": "It uses a compact 2D array of counters with hash functions to trade exactness for bounded overestimation. Lock-free atomic CAS operations eliminate thread blocking during parallel updates, maximizing throughput."
+        },
+        {
+          "question": "Why can Count-Min Sketch overestimate frequencies, and how does concurrent execution impact this behavior?",
+          "answer": "Overestimation occurs due to hash collisions where different keys map to the same cells. Concurrent execution using CAS ensures no updates are lost, though collisions remain a fundamental property of the sketch size."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Bloom Filters",
+        "HyperLogLog Cardinality Estimation",
+        "Concurrent Top-K Heavy Hitters"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-13T17:41:37.968753+00:00",
+      "run_number": 5862
     }
   ]
 }
