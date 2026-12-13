@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5855,
-    "last_updated": "2026-12-13T17:18:58.792012+00:00",
-    "total_topics_learned": 5855
+    "total_runs": 5856,
+    "last_updated": "2026-12-13T17:22:09.427533+00:00",
+    "total_topics_learned": 5856
   },
   "entries": [
     {
@@ -278378,6 +278378,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-13T17:18:58.792003+00:00",
       "run_number": 5855
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Treap using atomic priority-balancing and node-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized search operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent caching storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Treap that combines Binary Search Tree properties with Heap priority-balancing invariants. Utilizing atomic Compare-And-Swap (CAS) operations and hazard pointers enables safe multi-core memory management and thread-safe node rotations without global locking.",
+      "key_points": [
+        "Merges BST key-ordering with randomized heap priority-balancing to maintain logarithmic height probabilistically.",
+        "Employs atomic CAS primitives to execute node rotations and pointer updates safely across multiple threads.",
+        "Uses hazard pointers to manage memory reclamation, preventing use-after-free bugs during concurrent structural modifications.",
+        "Optimizes throughput for real-time in-memory databases and parallel caching storage engines under heavy contention."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node pointer updates using CAS for concurrent Treap insertions.",
+        "correct": "bool insert(Node*& root, K key, V val) {\n    Node* newNode = new Node(key, val, generatePriority());\n    while (true) {\n        // Atomically link or trigger rotation via CAS\n        if (atomic_compare_exchange_weak(&root, &expected, newNode)) return true;\n    }\n}",
+        "wrong": "bool insert(Node*& root, K key, V val) {\n    mutex.lock();\n    root = insertRecursive(root, key, val);\n    mutex.unlock();\n}\n// Using coarse-grained locking instead of lock-free CAS primitives"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted or rotated nodes with hazard pointers, leading to race conditions and memory corruption.",
+        "Attempting multi-step structural rotations atomically without breaking them down into fine-grained idempotent CAS steps."
+      ],
+      "best_practices": [
+        "Isolate hazard pointer acquisition to threads actively traversing or modifying specific subtrees.",
+        "Keep random priority generation fast and thread-local to reduce contention on entropy sources during high-throughput insertions."
+      ],
+      "when_to_use": "When implementing high-concurrency in-memory sorted maps or caches where lock contention becomes a bottleneck for standard balanced trees.",
+      "when_not_to_use": "In single-threaded applications or systems with low concurrency where simpler blocking balanced trees or standard library maps are sufficient.",
+      "interview_questions": [
+        {
+          "question": "How do you handle safe memory reclamation during concurrent tree rotations in a lock-free Treap?",
+          "answer": "Hazard pointers are utilized to register nodes currently being accessed by a thread, deferring actual memory deallocation until no active threads reference them."
+        },
+        {
+          "question": "Why use a Treap instead of an AVL or Red-Black Tree in a lock-free concurrent environment?",
+          "answer": "Treaps rely on randomized priorities rather than strict global balance factors, which simplifies the structural maintenance required during concurrent insertions and rotations via CAS."
+        }
+      ],
+      "related_topics": [
+        "lock-free skip list",
+        "hazard pointers",
+        "concurrent data structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-13T17:22:09.427523+00:00",
+      "run_number": 5856
     }
   ]
 }
