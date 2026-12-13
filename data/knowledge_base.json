@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5862,
-    "last_updated": "2026-12-13T17:41:37.968765+00:00",
-    "total_topics_learned": 5862
+    "total_runs": 5863,
+    "last_updated": "2026-12-13T17:44:49.179863+00:00",
+    "total_topics_learned": 5863
   },
   "entries": [
     {
@@ -278711,6 +278711,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-13T17:41:37.968753+00:00",
       "run_number": 5862
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic min-pointer-updating and node-degree-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput priority management and multi-core parallel Dijkstra's algorithm execution in real-time network routing platforms and concurrent graph-processing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design and implementation of a lock-free concurrent Fibonacci Heap, utilizing atomic min-pointer updates and node-degree linking CAS operations together with hazard pointers. It enables high-throughput priority queue operations across multiple cores, which is essential for optimizing parallel graph algorithms like Dijkstra's in real-time systems.",
+      "key_points": [
+        "Utilizes atomic compare-and-swap (CAS) primitives for thread-safe min-pointer updates and node linking without global locks.",
+        "Employs hazard pointer memory reclamation to safely manage node deletions and structural reorganizations across concurrent threads.",
+        "Maintains relaxed structural properties of Fibonacci Heaps to achieve amortized $O(1)$ time complexity for insertions and decrease-key operations.",
+        "Accelerates multi-core parallel executions of pathfinding and priority-based scheduling tasks in concurrent graph engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic update of a Fibonacci Heap minimum pointer using CAS operations and hazard pointers.",
+        "correct": "bool update_min(std::atomic<Node*>& current_min, Node* new_node, HazardPointerGuard& guard) {\n    while (true) {\n        Node* old_min = current_min.load();\n        guard.protect(old_min);\n        if (current_min.load() != old_min) continue;\n        if (new_node->key >= old_min->key) return false;\n        if (current_min.compare_exchange_weak(old_min, new_node)) return true;\n    }\n}",
+        "wrong": "Node* update_min(Node* current_min, Node* new_node) {\n    if (new_node->key < current_min->key) {\n        current_min = new_node;\n    }\n    return current_min;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before reading pointers, leading to ABA problems and use-after-free vulnerabilities.",
+        "Assuming standard lock-free guarantees apply to complex multi-step cascading cuts without proper atomic synchronization bounds."
+      ],
+      "best_practices": [
+        "Bundle hazard pointer acquisition and verification tightly into a scoped RAII wrapper to avoid memory leaks during contention.",
+        "Keep critical sections inside lock-free loops as short as possible to minimize cache-line bouncing during intense multi-core execution."
+      ],
+      "when_to_use": "Use when multiple concurrent threads require frequent insertions, priority updates (decrease-key), and minimum extractions, such as in parallel network routing and large-scale graph analytics.",
+      "when_not_to_use": "Avoid when memory overhead and implementation complexity must be minimized, or when single-threaded binary heaps or simple lock-based priority queues suffice.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during concurrent node removal in a lock-free Fibonacci Heap?",
+          "answer": "Hazard pointers allow threads to announce which nodes they are currently accessing, preventing memory reclaimers from freeing or recycling those nodes until all readers have unannounced them."
+        },
+        {
+          "question": "Why are standard pointer updates insufficient when implementing concurrent decrease-key operations in a Fibonacci Heap?",
+          "answer": "Standard non-atomic updates suffer from race conditions where two threads might simultaneously modify child-parent links or minimum pointers, corrupting the heap invariant and leading to lost updates."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Epoch-Based Memory Reclamation",
+        "Lock-Free Concurrent Priority Queues",
+        "Parallel Graph Processing and Concurrent Dijkstra's Algorithm"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-13T17:44:49.179854+00:00",
+      "run_number": 5863
     }
   ]
 }
