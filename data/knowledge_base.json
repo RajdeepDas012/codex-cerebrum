@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5866,
-    "last_updated": "2026-12-13T17:54:21.058769+00:00",
-    "total_topics_learned": 5866
+    "total_runs": 5867,
+    "last_updated": "2026-12-13T17:57:32.662534+00:00",
+    "total_topics_learned": 5867
   },
   "entries": [
     {
@@ -278899,6 +278899,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-13T17:54:21.058759+00:00",
       "run_number": 5866
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Spatial Index Grid using atomic cell-allocation and bounding-box-mapping CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-object collision detection and multi-core parallel spatial partitioning execution in real-time game simulation platforms and concurrent physics engine storage systems",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a concurrent spatial index grid that accelerates multi-object collision detection by partitioning space into uniform cells managed via atomic CAS primitives. It utilizes hazard pointers to ensure safe memory reclamation without locking, allowing high-throughput parallel updates in real-time simulation and physics engines.",
+      "key_points": [
+        "Uses atomic cell-allocation and bounding-box-mapping CAS primitives for lock-free multi-threaded updates.",
+        "Employs hazard pointers to safely manage dynamic memory reclamation for spatial nodes without deadlocks.",
+        "Optimizes multi-object collision detection by discretizing continuous 2D/3D space into uniform grid cells.",
+        "Enables high-throughput parallel execution suited for real-time game simulation platforms and physics engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic cell allocation and bounding box mapping via CAS loops with hazard pointers.",
+        "correct": "bool insert_object(GridCell* cell, Object* obj) {\n    Object* old_head;\n    do {\n        old_head = cell->head.load(std::memory_order_relaxed);\n        obj->next = old_head;\n    } while (!cell->head.compare_exchange_weak(old_head, obj, std::memory_order_release, std::memory_order_relaxed));\n    return true;\n}",
+        "wrong": "bool insert_object(GridCell* cell, Object* obj) {\n    mutex.lock();\n    obj->next = cell->head;\n    cell->head = obj;\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect cell pointer reads with hazard pointers, leading to ABA problems or use-after-free bugs.",
+        "Using heavy mutual exclusion locks for spatial updates, which causes thread contention in real-time physics ticks."
+      ],
+      "best_practices": [
+        "Anchor hazard pointers immediately before traversing or modifying dynamically allocated cell lists.",
+        "Tune grid cell dimensions carefully to balance collision pair candidate counts against memory overhead."
+      ],
+      "when_to_use": "Use when multiple worker threads continuously insert, update, and query rapidly moving objects in a shared 2D/3D environment.",
+      "when_not_to_use": "Avoid when objects are sparsely distributed across immense coordinate spaces where dynamic tree-based spatial structures like BVHs are more memory efficient.",
+      "interview_questions": [
+        {
+          "question": "How do atomic CAS primitives prevent race conditions when multiple threads insert objects into the same grid cell simultaneously?",
+          "answer": "CAS allows a thread to attempt updating the cell's head pointer conditionally; if another thread modified it concurrently, the CAS fails, and the thread retries with the updated head."
+        },
+        {
+          "question": "Why are hazard pointers necessary when freeing spatial node entries in a lock-free spatial index grid?",
+          "answer": "They protect threads from accessing memory that another thread has concurrently unlinked and freed, preventing use-after-free errors without blocking."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bounded-Buffer Queue",
+        "Concurrent Interval Tree",
+        "Hazard Pointer Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-13T17:57:32.662523+00:00",
+      "run_number": 5867
     }
   ]
 }
