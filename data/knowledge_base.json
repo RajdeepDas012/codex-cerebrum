@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5851,
-    "last_updated": "2026-12-13T03:17:20.245003+00:00",
-    "total_topics_learned": 5851
+    "total_runs": 5852,
+    "last_updated": "2026-12-13T03:20:31.101111+00:00",
+    "total_topics_learned": 5852
   },
   "entries": [
     {
@@ -278188,6 +278188,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-13T03:17:20.244981+00:00",
       "run_number": 5851
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Radix Tree using atomic child-array-updating and node-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel prefix match execution in real-time software-defined networking platforms and concurrent packet forwarding engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Radix Tree optimized for high-throughput IP routing lookups and packet forwarding. It leverages atomic Compare-And-Swap (CAS) operations for child-array updates and node merging, combined with hazard pointers to ensure safe memory reclamation without lock contention.",
+      "key_points": [
+        "Utilizes atomic child-array-updating and node-merging CAS primitives to modify tree structures without global locks.",
+        "Employs hazard pointer memory reclamation to prevent ABA problems and safely free unlinked nodes during high concurrency.",
+        "Optimized for high-throughput longest-prefix-match IP routing lookups in software-defined networking (SDN) datapaths.",
+        "Ensures thread-safe multi-core parallel execution for streaming packet forwarding engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic child pointer update using CAS in a concurrent radix tree node.",
+        "correct": "bool update_child(RadixNode* volatile* slot, RadixNode* expected, RadixNode* desired) {\n    return __atomic_compare_exchange_n(slot, &expected, desired, false, __ATOMIC_ACQ_REL, __ATOMIC_ACQUIRE);\n}",
+        "wrong": "RadixNode* update_child_wrong(RadixNode* slot, RadixNode* desired) {\n    // Non-atomic read-modify-write causes race conditions in multi-threaded environments\n    RadixNode* old = slot;\n    slot = desired;\n    return old;\n}"
+      },
+      "common_mistakes": [
+        "Reclaiming memory immediately after unlinking a node from the radix tree without considering active concurrent readers.",
+        "Failing to properly handle the ABA problem during concurrent child array updates and node modifications."
+      ],
+      "best_practices": [
+        "Protect reader threads with hazard pointers before traversing any child pointers in the radix tree.",
+        "Use acquire-release memory ordering semantics on atomic operations to ensure visibility of node changes across cores."
+      ],
+      "when_to_use": "Use when building high-performance IP routing tables, software-defined networking data planes, or prefix-matching lookup engines requiring extreme multi-core parallelism.",
+      "when_not_to_use": "Avoid when data is primarily single-threaded or when simple lock-based maps suffice, as hazard pointers and atomic CAS loops add implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free bugs in a lock-free radix tree?",
+          "answer": "Hazard pointers allow threads to publish a pointer they are currently reading, informing the reclamation subsystem to defer freeing that memory until no thread holds a hazard pointer to it."
+        },
+        {
+          "question": "Why are standard non-atomic updates insufficient when modifying child pointers in a concurrent radix tree?",
+          "answer": "Non-atomic updates introduce data races where interleaving modifications by multiple threads can lead to lost updates, corrupted child arrays, or invalid tree traversals."
+        }
+      ],
+      "related_topics": [
+        "Lock-free concurrent Patricia Tries",
+        "Hazard Pointer Memory Management",
+        "Software-Defined Networking Packet Forwarding"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-13T03:20:31.101091+00:00",
+      "run_number": 5852
     }
   ]
 }
