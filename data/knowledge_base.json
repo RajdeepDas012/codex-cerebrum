@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5869,
-    "last_updated": "2026-12-14T07:33:52.763443+00:00",
-    "total_topics_learned": 5869
+    "total_runs": 5870,
+    "last_updated": "2026-12-14T07:37:04.748440+00:00",
+    "total_topics_learned": 5870
   },
   "entries": [
     {
@@ -279040,6 +279040,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-14T07:33:52.763423+00:00",
       "run_number": 5869
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-rotation and access-splaying CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting search operations and multi-core parallel frequently-accessed node optimization execution in real-time caching systems and concurrent memory-resident database engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free, concurrent Splay Tree that utilizes atomic compare-and-swap (CAS) primitives for thread-safe root rotations and node access splaying. It leverages hazard pointers to safely manage memory reclamation under high-concurrency workloads, ensuring high throughput for frequently accessed keys.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to handle concurrent restructuring of tree nodes during rotations.",
+        "Employs hazard pointers to prevent premature memory deallocation of nodes actively being traversed or restructured by other threads.",
+        "Implements self-adjusting splay operations that dynamically move recently accessed items closer to the root for accelerated subsequent lookups.",
+        "Ensures thread safety and high throughput without coarse-grained locking, preventing thread blocking in multi-core environments."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe concurrent node access using hazard pointers prior to executing an atomic tree rotation.",
+        "correct": "void* hazard_ptr = acquire_hazard_pointer(&node->left);\nif (atomic_compare_exchange_weak(&root, &old_root, new_root)) {\n    release_hazard_pointer(hazard_ptr);\n}",
+        "wrong": "delete node; // Deallocating memory without checking if another thread is currently traversing or rotating the node."
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate tree pointers with hazard pointers during multi-step splay rotations, leading to use-after-free bugs.",
+        "Using traditional locks inside the splay logic which destroys the lock-free property and introduces convoy effects."
+      ],
+      "best_practices": [
+        "Always register accessed nodes with thread-local hazard pointer records before reading child pointers.",
+        "Batch node retirements and defer actual memory reclamation until no active hazard pointers reference the targeted subtrees."
+      ],
+      "when_to_use": "Use when building memory-resident databases or real-time caching layers where access patterns exhibit strong temporal locality and low latency under high concurrency is required.",
+      "when_not_to_use": "Avoid when memory overhead of hazard pointers and atomic state-tracking is prohibitive, or when workloads require strict worst-case logarithmic guarantees rather than amortized performance.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent ABA problems when modifying pointer references during lock-free tree rotations?",
+          "answer": "By using tagged pointers (combining a pointer with a monotonically increasing version count) or utilizing hazard pointers combined with epoch-based reclamation."
+        },
+        {
+          "question": "Why are traditional self-adjusting trees difficult to make lock-free?",
+          "answer": "Because operations like splaying modify multiple pointers across distant levels of the tree simultaneously, making atomic multi-word updates extremely complex without hardware transactional memory or hazard pointer coordination."
+        }
+      ],
+      "related_topics": [
+        "hazard pointers",
+        "lock-free data structures",
+        "atomic CAS primitives",
+        "self-adjusting trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-14T07:37:04.748419+00:00",
+      "run_number": 5870
     }
   ]
 }
