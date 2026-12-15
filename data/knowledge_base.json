@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5890,
-    "last_updated": "2026-12-15T05:06:26.551578+00:00",
-    "total_topics_learned": 5890
+    "total_runs": 5891,
+    "last_updated": "2026-12-15T05:09:41.181198+00:00",
+    "total_topics_learned": 5891
   },
   "entries": [
     {
@@ -280037,6 +280037,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-15T05:06:26.551557+00:00",
       "run_number": 5890
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Ring Buffer using atomic sequence-wrapping and slot-reservation CAS primitives alongside hazard pointer memory reclamation for high-throughput inter-thread communication and multi-core parallel message passing execution in real-time low-latency trading platforms and concurrent event-driven logging engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent ring buffer utilizing atomic sequence numbers, slot reservations via Compare-And-Swap (CAS), and hazard pointers to ensure safe memory reclamation. It is critical for achieving deterministic, low-latency inter-thread data streaming in high-frequency trading and multi-core systems without traditional mutex overhead.",
+      "key_points": [
+        "Utilizes atomic sequence-wrapping to manage circular buffer boundaries without locks",
+        "Employs slot-reservation CAS primitives to safely claim array slots across multiple concurrent producers and consumers",
+        "Integrates hazard pointers to prevent premature memory deallocation and ensure safe concurrent node reclamation",
+        "Maximizes throughput and minimizes latency variance for real-time inter-thread communication"
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic slot reservation and sequence wrapping in a lock-free ring buffer",
+        "correct": "template<typename T, size_t Capacity>\nclass LockFreeRingBuffer {\n    struct Node { std::atomic<size_t> sequence; T data; };\n    std::array<Node, Capacity> buffer_;\n    std::atomic<size_t> head_{0}, tail_{0};\npublic:\n    bool push(const T& item) {\n        size_t head = head_.load(std::memory_order_relaxed);\n        for (;;) {\n            Node& node = buffer_[head % Capacity];\n            size_t seq = node.sequence.load(std::memory_order_acquire);\n            intptr_t dif = (intptr_t)seq - (intptr_t)head;\n            if (dif == 0) {\n                if (head_.compare_exchange_weak(head, head + 1, std::memory_order_relaxed)) {\n                    node.data = item;\n                    node.sequence.store(head + 1, std::memory_order_release);\n                    return true;\n                }\n            } else if (dif < 0) {\n                return false; // Buffer full\n            } else {\n                head = head_.load(std::memory_order_relaxed);\n            }\n        }\n    }\n};",
+        "wrong": "bool push(const T& item) { if (is_full()) { buffer[tail++] = item; } }"
+      },
+      "common_mistakes": [
+        "Failing to handle sequence number wrap-around correctly, leading to infinite loops or data corruption",
+        "Using incorrect memory ordering semantics (e.g., memory_order_relaxed where acquire-release is necessary)",
+        "Neglecting hazard pointer protection during multi-threaded dynamic node reallocation"
+      ],
+      "best_practices": [
+        "Pad atomic sequence variables and head/tail pointers to prevent false sharing across CPU cache lines",
+        "Use power-of-two buffer capacities to optimize modulo operations via efficient bitwise masking",
+        "Integrate hazard pointers or epoch-based reclamation systematically to avoid memory leaks or use-after-free bugs"
+      ],
+      "when_to_use": "When implementing ultra-low-latency inter-thread messaging, high-frequency financial order routing, or real-time logging systems requiring predictable, lock-free execution.",
+      "when_not_to_use": "When the queue size must be dynamically and infinitely extensible without pre-allocation limits, or when simpler blocking queues suffice due to low concurrency requirements.",
+      "interview_questions": [
+        {
+          "question": "How do you handle sequence number wrapping in a lock-free ring buffer without locks?",
+          "answer": "By using atomic sequence counters initialized per slot that track the expected generation/lap, allowing threads to verify if a slot is ready for the current pass using modular or signed difference checks."
+        },
+        {
+          "question": "Why are hazard pointers necessary in a concurrent ring buffer if slots are pre-allocated in a fixed array?",
+          "answer": "While fixed-size arrays avoid dynamic allocation per item, hazard pointers become essential if nodes or metadata blocks inside the buffer can be dynamically resized, reallocated, or reclaimed safely during runtime."
+        }
+      ],
+      "related_topics": [
+        "lock-free priority queue",
+        "hazard pointer memory management",
+        "memory ordering and atomics in C++"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-15T05:09:41.181179+00:00",
+      "run_number": 5891
     }
   ]
 }
