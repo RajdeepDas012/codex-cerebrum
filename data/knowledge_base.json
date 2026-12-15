@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5892,
-    "last_updated": "2026-12-15T05:13:00.951916+00:00",
-    "total_topics_learned": 5892
+    "total_runs": 5893,
+    "last_updated": "2026-12-15T05:16:17.699985+00:00",
+    "total_topics_learned": 5893
   },
   "entries": [
     {
@@ -280135,6 +280135,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-15T05:13:00.951894+00:00",
       "run_number": 5892
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch data structure using atomic frequency-cell-incrementing and hash-bucket-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput heavy-hitter stream frequency estimation and multi-core parallel event tracking execution in real-time network traffic monitoring platforms and concurrent analytics database engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A concurrent Count-Min Sketch uses a probabilistic, multi-row matrix of frequency counters driven by independent hash functions to estimate event frequencies in data streams without storing full keys. By combining atomic compare-and-swap (CAS) operations with hazard pointers, multiple threads can safely increment and query frequency cells simultaneously under high contention.",
+      "key_points": [
+        "Employs a 2D array of counters where each row corresponds to a distinct hash function mapping data items to bucket columns.",
+        "Utilizes atomic frequency-cell increments to eliminate global locks, allowing concurrent stream updates across multiple cores.",
+        "Applies hazard pointers to manage dynamic resizing or memory reclamation safely in multi-threaded concurrent streams.",
+        "Guarantees space-efficient frequency estimations with bounded overestimation errors controlled by sketch dimensions (width and depth)."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic cell incrementing across hash buckets in a Count-Min Sketch",
+        "correct": "void increment(const std::string& key, uint64_t count) {\n    for (size_t i = 0; i < depth; ++i) {\n        size_t col = hash(i, key) % width;\n        uint64_t* cell = &table[i][col];\n        // Atomically increment the cell value\n        __atomic_add_fetch(cell, count, __ATOMIC_RELAXED);\n    }\n}",
+        "wrong": "void increment(const std::string& key, uint64_t count) {\n    for (size_t i = 0; i < depth; ++i) {\n        size_t col = hash(i, key) % width;\n        table[i][col] += count; // Non-atomic read-modify-write causes race conditions and lost updates\n    }\n}"
+      },
+      "common_mistakes": [
+        "Using non-atomic operations for frequency updates, resulting in lost increments under high-concurrency stream ingestion.",
+        "Choosing poor hash functions that lead to excessive collisions and severely inflated frequency estimations across rows."
+      ],
+      "best_practices": [
+        "Use relaxed memory ordering for high-frequency counter increments when absolute immediate global synchronization between rows is not required.",
+        "Size the sketch width and depth carefully based on the acceptable error bounds and memory constraints of your ingestion pipeline."
+      ],
+      "when_to_use": "Ideal for high-throughput streaming architectures requiring real-time heavy-hitter identification where exact frequency counts are memory-prohibitive.",
+      "when_not_to_use": "Avoid when exact, zero-error frequency counts are mandatory for every distinct item in the dataset.",
+      "interview_questions": [
+        {
+          "question": "Why can a Count-Min Sketch never underestimate the frequency of an item?",
+          "answer": "Because hash collisions from other items only ever add to the counter cells of the target item, leading strictly to overestimations."
+        },
+        {
+          "question": "How do atomic primitives prevent race conditions when multiple threads update the same hash bucket simultaneously?",
+          "answer": "Atomic instructions like CAS or fetch-add execute the read-modify-write cycle as an indivisible hardware-level operation, preventing lost updates."
+        }
+      ],
+      "related_topics": [
+        "Bloom Filters",
+        "HyperLogLog",
+        "Hazard Pointers"
+      ],
+      "confidence_score": 0.96,
+      "learned_at": "2026-12-15T05:16:17.699965+00:00",
+      "run_number": 5893
     }
   ]
 }
