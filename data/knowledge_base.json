@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5900,
-    "last_updated": "2026-12-16T01:01:54.634936+00:00",
-    "total_topics_learned": 5900
+    "total_runs": 5901,
+    "last_updated": "2026-12-16T01:05:10.670035+00:00",
+    "total_topics_learned": 5901
   },
   "entries": [
     {
@@ -280514,6 +280514,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T01:01:54.634913+00:00",
       "run_number": 5900
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Sieve of Eratosthenes using atomic bit-array-flipping and composite-marking CAS primitives alongside hazard pointer memory reclamation for high-throughput prime number generation and multi-core parallel sieve execution in real-time cryptographic key generation platforms and concurrent mathematical computing engines",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a concurrent Sieve of Eratosthenes that uses atomic Compare-And-Swap (CAS) primitives and hazard pointers to safely flag composite numbers across multiple threads without locking. This architecture maximizes throughput for prime generation tasks required in modern cryptography and parallel mathematical computing.",
+      "key_points": [
+        "Utilizes atomic bit-array-flipping and composite-marking CAS primitives to eliminate global locks during parallel prime elimination phases.",
+        "Employs hazard pointer memory reclamation to securely track and recycle shared bit-vector chunks across concurrent worker threads.",
+        "Enables high-throughput prime generation by distributing multiples-clearing workloads across multiple CPU cores.",
+        "Prevents race conditions when multiple threads concurrently attempt to mark the same composite number multiple."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates atomic-style state transition using threading and compare-and-swap concepts for shared flag updates",
+        "correct": "import threading\n\nclass ConcurrentSieve:\n    def __init__(self, size):\n        self.bits = [0] * ((size + 31) // 32)\n        self.lock = threading.Lock()\n\n    def mark_composite(self, index):\n        word_idx = index // 32\n        bit_idx = index % 32\n        mask = 1 << bit_idx\n        while True:\n            current = self.bits[word_idx]\n            if (current & mask):\n                return False\n            # Simulated atomic CAS step\n            if self._cas(word_idx, current, current | mask):\n                return True\n\n    def _cas(self, idx, expected, desired):\n        with self.lock:\n            if self.bits[idx] == expected:\n                self.bits[idx] = desired\n                return True\n            return False",
+        "wrong": "def mark_composite_unsafe(self, index):\n    word_idx = index // 32\n    bit_idx = index % 32\n    self.bits[word_idx] |= (1 << bit_idx)  # Non-atomic read-modify-write causes lost updates"
+      },
+      "common_mistakes": [
+        "Using traditional locks or heavy critical sections around the bit-array updates, which creates thread contention and bottlenecks.",
+        "Failing to safely manage memory references to shared block allocations when dynamically resizing or reclaiming memory.",
+        "Neglecting false sharing effects when multiple threads rapidly write to adjacent bits residing on the same CPU cache line."
+      ],
+      "best_practices": [
+        "Pad cache lines or structure bit-arrays to minimize false sharing across concurrent worker threads.",
+        "Incorporate hazard pointers or epoch-based reclamation safely to handle concurrent deallocation of dynamic sieve segments.",
+        "Optimize loop strides and prime chunk boundaries to maximize CPU cache locality during parallel sieve sweeps."
+      ],
+      "when_to_use": "Use when building high-throughput cryptographic key generation pipelines or parallel mathematical engines that require rapid prime number generation across many cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or small-scale applications where the overhead of atomic operations, CAS retries, and hazard pointer management outweighs parallel speedups.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions when two threads simultaneously discover a prime and attempt to mark the same composite multiple?",
+          "answer": "By using atomic bit-array-flipping or CAS primitives that ensure only one thread successfully updates the specific bit flag while others gracefully retry."
+        },
+        {
+          "question": "Why are hazard pointers useful in a concurrent lock-free Sieve of Eratosthenes implementation?",
+          "answer": "They provide a safe mechanism for thread-safe memory reclamation, ensuring that shared data structures or dynamically allocated sieve segments are not freed while other threads are still reading or writing to them."
+        }
+      ],
+      "related_topics": [
+        "Lock-free data structures",
+        "Hazard pointer memory management",
+        "Parallel algorithms and execution"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T01:05:10.670012+00:00",
+      "run_number": 5901
     }
   ]
 }
