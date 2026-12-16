@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5927,
-    "last_updated": "2026-12-16T21:49:32.435165+00:00",
-    "total_topics_learned": 5927
+    "total_runs": 5928,
+    "last_updated": "2026-12-16T21:52:45.545249+00:00",
+    "total_topics_learned": 5928
   },
   "entries": [
     {
@@ -281801,6 +281801,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-16T21:49:32.435146+00:00",
       "run_number": 5927
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-Octree using atomic octant-branching and point-insertion CAS primitives alongside hazard pointer memory reclamation for high-throughput 3D spatial indexing and multi-core parallel point cloud query execution in real-time autonomous vehicle LiDAR perception platforms and concurrent 3D spatial database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Skip-Octree that leverages atomic Compare-And-Swap (CAS) primitives and hazard pointers to safely manage 3D spatial index updates across multiple threads. It is essential for high-throughput applications like autonomous vehicle LiDAR perception where spatial points must be inserted and queried concurrently without locks.",
+      "key_points": [
+        "Utilizes atomic octant-branching and point-insertion CAS primitives to guarantee lock-free progress during node additions.",
+        "Employs hazard pointer memory reclamation to prevent premature freeing of nodes being traversed by concurrent threads.",
+        "Combines skip-list probabilistic balancing with hierarchical octree 3D spatial decomposition for logarithmic scaling.",
+        "Enables high-throughput parallel point cloud query execution critical for real-time robotic navigation and spatial databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic point insertion into a Skip-Octree node using CAS primitives and hazard pointers.",
+        "correct": "bool insert_point(SkipOctreeNode* root, const Point3D& pt) {\n    HazardPointerGuard hg;\n    while (true) {\n        SkipOctreeNode* curr = hg.protect(root);\n        int octant = curr->get_octant(pt);\n        if (!curr->children[octant]) {\n            SkipOctreeNode* new_node = new SkipOctreeNode(pt);\n            if (atomic_compare_exchange_strong(&(curr->children[octant]), &curr->children[octant], new_node)) {\n                return true;\n            }\n            delete new_node;\n        } else {\n            root = curr->children[octant];\n        }\n    }\n}",
+        "wrong": "bool insert_point(SkipOctreeNode* root, const Point3D& pt) {\n    int octant = root->get_octant(pt);\n    if (root->children[octant] == nullptr) {\n        root->children[octant] = new SkipOctreeNode(pt);\n    }\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect traversed nodes with hazard pointers, leading to memory corruption from concurrent deletions.",
+        "Using non-atomic checks before allocation, which creates race conditions and lost updates under high thread contention."
+      ],
+      "best_practices": [
+        "Always wrap node traversal references within hazard pointer protection domains before dereferencing child pointers.",
+        "Keep memory retirement decoupled via deferred reclamation queues to reduce CPU cache contention during heavy mutations."
+      ],
+      "when_to_use": "Use when building high-performance 3D spatial indexing systems that undergo continuous concurrent reads and writes from multiple CPU cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the overhead of lock-free atomics and hazard pointers outweighs throughput gains.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free bugs in a lock-free Skip-Octree?",
+          "answer": "Hazard pointers allow threads to publish references they are actively accessing, ensuring that memory reclaimers defer freeing those nodes until no thread holds a matching hazard pointer."
+        },
+        {
+          "question": "Why combine a skip-list probabilistic structure with an octree for concurrent 3D indexing?",
+          "answer": "The skip-list component offers flat, randomized multi-level routing to mitigate deep tree traversal bottlenecks, while the octree structure handles precise 3D spatial bounding and partitioning."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Priority Search Trees",
+        "Concurrent Spatial Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T21:52:45.545231+00:00",
+      "run_number": 5928
     }
   ]
 }
