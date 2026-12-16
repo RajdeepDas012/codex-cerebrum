@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5907** |
-| Last Updated | `2026-12-16T01:24:43.948489+00:00` |
-| Dataset Size | `5907 entries` |
+| Total Topics Learned | **5908** |
+| Last Updated | `2026-12-16T01:27:55.876759+00:00` |
+| Dataset Size | `5908 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4400 |
+| data-structures | 4401 |
 | algorithms | 381 |
 | crypto-blockchain | 234 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-pointers and node-expansion CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index traversal and multi-core parallel database page searching execution in real-time transactional database systems and concurrent storage engines`
 - `Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-kicking and fingerprint-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership testing and multi-core parallel duplicate deletion execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Skip List using atomic tower-height-building and forward-pointer-cas primitives alongside hazard pointer memory reclamation for high-throughput probabilistic ordered set lookups and multi-core parallel range scan execution in real-time in-memory database platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-shifting and run-marker-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput memory-efficient approximate membership querying and multi-core parallel duplicate detection execution in real-time distributed storage platforms and concurrent caching database engines`
 - `Implementation of a lock-free thread-safe concurrent Spatial Index Grid using atomic cell-bucketing and coordinate-mapping CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-object collision detection and multi-core parallel bounding box querying execution in real-time gaming server platforms and concurrent simulation physics engines`
-- `Implementation of a lock-free thread-safe concurrent HyperLogLog data structure using atomic register-updating and max-value-cas primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct count execution in real-time big data analytics platforms and concurrent stream processing engines`
 
 <!-- STATS_END -->
 

@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5907,
-    "last_updated": "2026-12-16T01:24:43.948489+00:00",
-    "total_topics_learned": 5907
+    "total_runs": 5908,
+    "last_updated": "2026-12-16T01:27:55.876759+00:00",
+    "total_topics_learned": 5908
   },
   "entries": [
     {
@@ -280849,6 +280849,55 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-16T01:24:43.948467+00:00",
       "run_number": 5907
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-pointers and node-expansion CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index traversal and multi-core parallel database page searching execution in real-time transactional database systems and concurrent storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B-link Tree is an advanced tree index structure that uses atomic operations and right-link pointers to allow non-blocking concurrent traversals, splits, and searches. It ensures high throughput in multi-core transactional database engines without relying on global mutexes.",
+      "key_points": [
+        "Utilizes atomic right-link pointers to guide concurrent readers and updaters safely across nodes that are currently splitting.",
+        "Employs compare-and-swap (CAS) primitives for safe, lock-free node expansion and key insertion.",
+        "Integrates hazard pointers to safely manage memory reclamation and prevent premature freeing of nodes accessed by concurrent threads.",
+        "Optimized for high-throughput multi-core database page searching and real-time transactional storage engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a safe node search across a concurrent B-link tree level using hazard pointers.",
+        "correct": "Node* current = root;\nwhile (!current->is_leaf) {\n    hazard_pointer.protect(current);\n    current = current->find_child(key);\n    if (current->is_marked_deleted()) {\n        current = current->right_link;\n    }\n}",
+        "wrong": "Node* current = root;\nwhile (!current->is_leaf) {\n    current = current->find_child(key);\n    // Missing hazard pointer protection and right-link traversal during splits\n}"
+      },
+      "common_mistakes": [
+        "Failing to traverse the right-link pointer when a concurrent split shifts keys away from the currently visited node.",
+        "Omitting hazard pointer protection, leading to use-after-free bugs when concurrent threads delete or split nodes.",
+        "Using traditional locking primitives inside low-level traversal loops, defeating the lock-free design."
+      ],
+      "best_practices": [
+        "Always register accessed nodes with hazard pointers before reading their child or right-link pointers.",
+        "Ensure node split protocols update the right-link pointer atomically before updating parent pointers.",
+        "Test under high thread contention workloads to catch memory visibility and ABA problems early."
+      ],
+      "when_to_use": "Use when building high-performance in-memory database systems or concurrent key-value storage engines requiring high read-write concurrency on tree indexes.",
+      "when_not_to_use": "Avoid in simple, single-threaded applications or systems with low concurrency where standard locking B-trees are easier to maintain.",
+      "interview_questions": [
+        {
+          "question": "How do right-link pointers in a B-link tree prevent race conditions during concurrent node splits?",
+          "answer": "Right-link pointers allow a searching thread that arrives at a node during its split to safely navigate to the newly created sibling node without restarting the search from the root."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free B-link tree?",
+          "answer": "Hazard pointers protect nodes from being reclaimed by the memory allocator while other concurrent threads are actively reading or traversing them, preventing use-after-free errors."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "Hazard Pointer Memory Management",
+        "Concurrent B+ Tree Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T01:27:55.876736+00:00",
+      "run_number": 5908
     }
   ]
 }
