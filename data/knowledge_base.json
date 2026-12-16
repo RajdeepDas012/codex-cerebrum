@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5917,
-    "last_updated": "2026-12-16T12:24:23.849611+00:00",
-    "total_topics_learned": 5917
+    "total_runs": 5918,
+    "last_updated": "2026-12-16T12:27:42.791715+00:00",
+    "total_topics_learned": 5918
   },
   "entries": [
     {
@@ -281324,6 +281324,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T12:24:23.849585+00:00",
       "run_number": 5917
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-list-merging and binomial-tree-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel event scheduling execution in real-time task management platforms and concurrent job-dispatching engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent Binomial Heap leveraging atomic primitives for root list manipulation and hazard pointers for memory safety. It enables high-throughput mergeable priority queue operations across multiple cores without conventional locking overheads.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to safely manipulate the root list and merge binomial trees of identical rank without thread blockages.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of nodes concurrently accessed by multiple threads during heap union or extraction operations.",
+        "Supports efficient mergeable priority queue semantics, allowing two heaps to be combined in logarithmic time complexity in a lock-free manner.",
+        "Optimized for real-time task management platforms and concurrent job dispatchers requiring high-frequency event scheduling and priority transformations."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic linking of binomial trees during a lock-free heap merge operation.",
+        "correct": "bool link_trees(Node* parent, Node* child, std::atomic<Node*>& root_list) {\n    child->sibling.store(parent->child.load());\n    while (!parent->child.compare_exchange_weak(child->sibling, child)) {\n        child->sibling.store(parent->child.load());\n    }\n    parent->degree.fetch_add(1);\n    return true;\n}",
+        "wrong": "bool link_trees_unsafe(Node* parent, Node* child, Node*& root_list) {\n    child->sibling = parent->child;\n    parent->child = child;\n    parent->degree++;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during traversal, leading to use-after-free vulnerabilities when another thread performs a concurrent delete-min.",
+        "Using non-atomic updates on node degrees or sibling pointers inside structural modifications, causing race conditions and corrupted tree ranks."
+      ],
+      "best_practices": [
+        "Retire deleted or replaced nodes via an epoch-based or hazard-pointer-backed deferred reclamation queue to ensure safe multi-threaded memory management.",
+        "Keep atomic transaction loops tight and use backoff strategies under high contention to minimize CPU cache thrashing during concurrent root list merges."
+      ],
+      "when_to_use": "Use when multiple threads frequently perform high-throughput priority queue insertions, extractions, and particularly heap-merging operations under heavy contention without blocking.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications where simple array-based binary heaps or standard mutex-locked structures provide sufficient performance with significantly lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory corruption during concurrent binomial heap node extraction?",
+          "answer": "Hazard pointers allow threads to register ownership of nodes they are currently accessing, preventing the memory reclamation subsystem from freeing those nodes until all referencing threads have released their hazard pointers."
+        },
+        {
+          "question": "What is the primary synchronization challenge when merging two lock-free binomial heap root lists concurrently?",
+          "answer": "The primary challenge is atomically reconciling overlapping trees of the same degree from different root lists without dropping nodes or violating heap structural invariants during concurrent CAS updates."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Priority Queues",
+        "Hazard Pointer Memory Management",
+        "Concurrent Fibonacci Heaps"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T12:27:42.791695+00:00",
+      "run_number": 5918
     }
   ]
 }

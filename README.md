@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5917** |
-| Last Updated | `2026-12-16T12:24:23.849611+00:00` |
-| Dataset Size | `5917 entries` |
+| Total Topics Learned | **5918** |
+| Last Updated | `2026-12-16T12:27:42.791715+00:00` |
+| Dataset Size | `5918 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4408 |
+| data-structures | 4409 |
 | algorithms | 382 |
 | crypto-blockchain | 235 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-list-merging and binomial-tree-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel event scheduling execution in real-time task management platforms and concurrent job-dispatching engines`
 - `Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-cas and parent-child-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput task prioritization and multi-core parallel job scheduling execution in real-time asynchronous processing platforms and concurrent task-dispatching engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Tree using atomic node-splitting and suffix-link-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput exact pattern matching and multi-core parallel biological sequence analysis execution in real-time genomic search platforms and concurrent bioinformatics database engines`
 - `Implementation of a lock-free thread-safe concurrent Bounding Volume Hierarchy (BVH) using atomic node-refitting and bounding-box-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput ray-tracing acceleration and multi-core parallel geometric intersection execution in real-time computer graphics rendering platforms and concurrent physics simulation engines`
 - `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic bit-wise-branching and node-compression CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel prefix searching execution in real-time networking gateway platforms and concurrent packet forwarding engines`
-- `Implementation of a lock-free thread-safe concurrent K-d Tree using atomic bounding-plane-splitting and node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional point searching and multi-core parallel nearest-neighbor query execution in real-time robotics perception platforms and concurrent computer graphics acceleration engines`
 
 <!-- STATS_END -->
 
