@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5920,
-    "last_updated": "2026-12-16T12:34:13.973922+00:00",
-    "total_topics_learned": 5920
+    "total_runs": 5921,
+    "last_updated": "2026-12-16T12:37:39.554604+00:00",
+    "total_topics_learned": 5921
   },
   "entries": [
     {
@@ -281465,6 +281465,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-16T12:34:13.973902+00:00",
       "run_number": 5920
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Disjoint-Set (Union-Find) data structure using atomic path-halving and union-by-rank CAS primitives alongside hazard pointer memory reclamation for high-throughput equivalence relation management and multi-core parallel connected component finding execution in real-time social network analysis platforms and concurrent image segmentation engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Disjoint-Set data structure using atomic path-halving and union-by-rank operations paired with hazard pointers. It enables high-throughput equivalence class management and parallel connected component analysis across multi-core systems without blocking. Safe memory reclamation ensures freedom from data races and ABA problems during concurrent node modifications.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives to safely update parent pointers and rank metadata without global locks.",
+        "Implements lock-free path-halving during the Find operation to flatten tree structures and maintain near-constant amortized time complexity.",
+        "Combines union-by-rank with CAS to deterministically attach smaller trees under larger ones while handling concurrent root updates safely.",
+        "Employs hazard pointer memory management to safely reclaim nodes during concurrent updates without risking use-after-free errors."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic find with path halving using a CAS loop.",
+        "correct": "Node* find(Node* node) {\n    while (true) {\n        Node* parent = node->parent.load(std::memory_order_acquire);\n        if (parent == node) return node;\n        Node* grandparent = parent->parent.load(std::memory_order_acquire);\n        if (grandparent == parent) return parent;\n        node->parent.compare_exchange_weak(parent, grandparent, std::memory_order_release);\n        node = parent;\n    }\n}",
+        "wrong": "Node* find(Node* node) {\n    if (node->parent == node) return node;\n    return node->parent = find(node->parent); // Non-atomic, prone to data races in multi-threaded environments\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle the ABA problem when updating parent pointers via CAS, leading to corrupted set hierarchies.",
+        "Using standard non-atomic recursion for path compression or halving, causing race conditions and memory corruption."
+      ],
+      "best_practices": [
+        "Integrate hazard pointers or epoch-based reclamation to safely manage deleted or restructured set nodes.",
+        "Use acquire-release memory ordering semantics carefully around parent pointer reads and CAS updates to maintain visibility."
+      ],
+      "when_to_use": "Use when multiple threads concurrently query and merge equivalence sets, such as in parallel graph algorithms, image segmentation, or dynamic connectivity problems.",
+      "when_not_to_use": "Avoid in single-threaded contexts or where a simple fine-grained lock on the root nodes provides sufficient throughput with less implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions during the Union operation in a lock-free Disjoint-Set structure?",
+          "answer": "By using atomic CAS operations to update the parent pointer of a root node to point to the other root, validating that neither root has changed in the interim."
+        },
+        {
+          "question": "Why is path-halving preferred over full path-compression in lock-free implementations?",
+          "answer": "Path-halving only requires modifying every other node along the path with local CAS operations, significantly reducing contention and structural interference compared to full path compression."
+        }
+      ],
+      "related_topics": [
+        "lock-free data structures",
+        "hazard pointers",
+        "atomic compare-and-swap primitives"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T12:37:39.554569+00:00",
+      "run_number": 5921
     }
   ]
 }
