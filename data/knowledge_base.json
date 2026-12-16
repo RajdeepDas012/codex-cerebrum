@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5923,
-    "last_updated": "2026-12-16T21:36:07.615709+00:00",
-    "total_topics_learned": 5923
+    "total_runs": 5924,
+    "last_updated": "2026-12-16T21:39:27.731784+00:00",
+    "total_topics_learned": 5924
   },
   "entries": [
     {
@@ -281608,6 +281608,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T21:36:07.615690+00:00",
       "run_number": 5923
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Circular Buffer (Ring Buffer) using atomic write-cursor-advancing and read-sequence-checking CAS primitives alongside hazard pointer memory reclamation for high-throughput single-producer single-consumer data streaming and multi-core parallel inter-thread communication execution in real-time financial trading platforms and concurrent logging engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free circular buffer utilizes atomic operations and sequence numbers to safely share a fixed-size buffer between producer and consumer threads without blocking locks. It is essential for low-latency streaming applications, minimizing synchronization overhead and context switching.",
+      "key_points": [
+        "Employs atomic write-cursor-advancing and read-sequence-checking CAS primitives for contention-free head and tail manipulation.",
+        "Utilizes fixed-size pre-allocated memory arrays to completely eliminate dynamic memory allocation overhead during runtime execution.",
+        "Integrates hazard pointers or sequence numbers to safely manage concurrent node access and prevent premature memory reclamation.",
+        "Provides maximum throughput and minimum latency for inter-thread message passing in high-frequency financial and logging pipelines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic ring buffer index advancement using compare-and-swap operations.",
+        "correct": "template <size_t Capacity> class LockFreeRingBuffer { std::atomic<size_t> head{0}; std::atomic<size_t> tail{0}; int buffer[Capacity]; public: bool push(int item) { size_t current_tail = tail.load(std::memory_order_relaxed); size_t current_head = head.load(std::memory_order_acquire); if ((current_tail - current_head) == Capacity) return false; if (tail.compare_exchange_weak(current_tail, current_tail + 1, std::memory_order_release, std::memory_order_relaxed)) { buffer[current_tail % Capacity] = item; return true; } return false; } };",
+        "wrong": "class UnsafeRingBuffer { int head = 0, tail = 0; int buffer[1024]; public: bool push(int item) { buffer[tail++] = item; return true; } };"
+      },
+      "common_mistakes": [
+        "Failing to use proper memory ordering constraints (acquire-release semantics), leading to stale reads and out-of-order execution bugs.",
+        "Mistakenly handling buffer full and buffer empty states identically, which causes data corruption or deadlocks."
+      ],
+      "best_practices": [
+        "Use relaxed memory order for atomic increments where synchronization is not immediately required, and acquire-release for publishing/consuming data.",
+        "Align ring buffer cursor variables to CPU cache line boundaries to eliminate false sharing between concurrent producer and consumer cores."
+      ],
+      "when_to_use": "Ideal for fixed-capacity, high-frequency single-producer single-consumer or multi-producer multi-consumer inter-thread communication where predictable, ultra-low latency is required.",
+      "when_not_to_use": "Avoid when data volumes are unpredictable, dynamic resizing is mandatory, or memory footprints must remain extremely small for millions of sporadic entries.",
+      "interview_questions": [
+        {
+          "question": "How do you distinguish between a full ring buffer and an empty ring buffer when head and tail pointers wrap around?",
+          "answer": "You can either maintain a separate atomic element counter, reserve one slot as an empty sentinel, or use monotonically increasing sequence numbers that exceed the buffer capacity."
+        },
+        {
+          "question": "Why are memory barriers and specific memory ordering semantics critical in a lock-free ring buffer?",
+          "answer": "They ensure that data written to the buffer slot by the producer is fully visible to the consumer before the write pointer or sequence number update becomes visible."
+        }
+      ],
+      "related_topics": [
+        "lock-free queues",
+        "memory ordering semantics",
+        "false sharing optimization",
+        "hazard pointers"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-16T21:39:27.731766+00:00",
+      "run_number": 5924
     }
   ]
 }
