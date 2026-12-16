@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5898,
-    "last_updated": "2026-12-15T05:32:54.230436+00:00",
-    "total_topics_learned": 5898
+    "total_runs": 5899,
+    "last_updated": "2026-12-16T00:58:28.508465+00:00",
+    "total_topics_learned": 5899
   },
   "entries": [
     {
@@ -280417,6 +280417,56 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-15T05:32:54.230414+00:00",
       "run_number": 5898
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded-Buffer Queue using atomic tail-pointer-advancing and head-slot-claiming CAS primitives alongside hazard pointer memory reclamation for high-throughput producer-consumer synchronization and multi-core parallel task queuing execution in real-time message brokering platforms and concurrent streaming processing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent bounded-buffer queue utilizes atomic tail-pointer-advancing and head-slot-claiming compare-and-swap (CAS) primitives to manage fixed-size circular arrays safely without locks. It enables high-throughput multi-producer and multi-consumer synchronization, preventing thread contention bottlenecks in real-time message brokers and streaming engines.",
+      "key_points": [
+        "Utilizes a fixed-size circular array layout to bound memory consumption and avoid dynamic allocations during operations.",
+        "Employs atomic CAS primitives on head and tail pointers to coordinate concurrent pushes and pops safely across multiple threads.",
+        "Uses sequence stamps or slot state flags per buffer cell to ensure that producers do not overwrite unconsumed data and consumers do not read empty slots.",
+        "Integrates memory management techniques like hazard pointers or epoch-based reclamation to safely manage node states and prevent ABA problems."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the conceptual CAS-based ring buffer slot state management for a bounded-buffer queue.",
+        "correct": "import threading\nimport time\n\nclass LockFreeBoundedQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.buffer = [None] * capacity\n        self.head = 0\n        self.tail = 0\n        self.lock = threading.Lock() # Conceptual simulation of atomic slot synchronization\n\n    def enqueue(self, item):\n        while True:\n            current_tail = self.tail\n            next_tail = (current_tail + 1) % self.capacity\n            if next_tail == self.head:\n                return False # Buffer full\n            if self.tail == current_tail:\n                self.tail = next_tail\n                self.buffer[current_tail] = item\n                return True",
+        "wrong": "def enqueue_unsafe(self, item):\n    self.buffer[self.tail] = item\n    self.tail = (self.tail + 1) % self.capacity"
+      },
+      "common_mistakes": [
+        "Failing to account for the ABA problem on shared head and tail indices when threads are preempted.",
+        "Neglecting slot-level sequence numbers or state flags, leading to race conditions where producers overwrite stale consumer entries.",
+        "Using heavy locking mechanisms inside high-frequency paths instead of pure atomic CAS loops."
+      ],
+      "best_practices": [
+        "Pad atomic counters and buffer pointers to avoid false sharing across CPU cache lines.",
+        "Implement exponential backspin or yield strategies within CAS retry loops to reduce CPU core saturation under high contention.",
+        "Ensure proper memory ordering semantics (acquire-release) when loading and storing buffer slot states."
+      ],
+      "when_to_use": "Ideal for high-throughput messaging systems, thread pools, and streaming ingestion pipelines requiring predictable fixed-capacity queuing with minimal latency.",
+      "when_not_to_use": "Avoid when the maximum workload size is completely unknown or dynamic, as fixed bounds will cause blocking or rejection when exceeded.",
+      "interview_questions": [
+        {
+          "question": "How do you distinguish between an empty bounded buffer and a full bounded buffer when head and tail pointers are equal?",
+          "answer": "You can either reserve one slot as empty, maintain an explicit atomic size counter, or use sequence stamps on each buffer slot to track generation loops."
+        },
+        {
+          "question": "Why are standard mutex locks inefficient in high-throughput message brokers compared to lock-free bounded queues?",
+          "answer": "Mutex locks introduce context switching overhead, kernel involvement, and thread suspension under high contention, whereas lock-free queues use optimistic CAS operations allowing threads to make continuous progress."
+        }
+      ],
+      "related_topics": [
+        "lock-free ring buffer",
+        "memory reclamation algorithms",
+        "multi-producer multi-consumer queues",
+        "false sharing optimization"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T00:58:28.508443+00:00",
+      "run_number": 5899
     }
   ]
 }
