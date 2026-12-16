@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5905,
-    "last_updated": "2026-12-16T01:18:11.741383+00:00",
-    "total_topics_learned": 5905
+    "total_runs": 5906,
+    "last_updated": "2026-12-16T01:21:30.812197+00:00",
+    "total_topics_learned": 5906
   },
   "entries": [
     {
@@ -280753,6 +280753,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T01:18:11.741360+00:00",
       "run_number": 5905
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip List using atomic tower-height-building and forward-pointer-cas primitives alongside hazard pointer memory reclamation for high-throughput probabilistic ordered set lookups and multi-core parallel range scan execution in real-time in-memory database platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip list utilizes atomic compare-and-swap (CAS) operations on forward pointers across multiple probabilistic height levels to enable high-throughput thread-safe insertions, deletions, and range scans. By integrating hazard pointers, it ensures safe memory reclamation without relying on garbage collection or coarse-grained locking, making it ideal for high-performance in-memory databases.",
+      "key_points": [
+        "Probabilistic balancing replaces the rigid rebalancing trees use, allowing simpler concurrent modifications via CAS primitives.",
+        "Atomic forward-pointer updates ensure that multiple threads can concurrently link and unlink nodes across multiple tower levels.",
+        "Hazard pointers protect nodes from being prematurely freed while other threads are traversing through them during parallel operations.",
+        "Lock-free design guarantees system-wide progress and eliminates lock contention bottlenecks in multi-core key-value stores."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic pointer updates for inserting a node into a lock-free skip list level.",
+        "correct": "bool CAS_Insert(Node* predNode, Node* newNode, Node* expectedNext, int level) {\n    newNode->next[level].store(expectedNext, std::memory_order_relaxed);\n    return predNode->next[level].compare_exchange_strong(expectedNext, newNode, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool Bad_Insert(Node* predNode, Node* newNode, int level) {\n    newNode->next[level] = predNode->next[level];\n    predNode->next[level] = newNode;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to mark nodes as logically deleted before attempting physical unlinking via CAS, leading to race conditions.",
+        "Releasing memory immediately upon logical deletion without hazard pointer protection, causing use-after-free faults for concurrent readers."
+      ],
+      "best_practices": [
+        "Employ a multi-phase deletion process: first mark the target node's tower levels, then execute physical pointer removal.",
+        "Carefully manage memory acquisition and retirement cycles using hazard pointers to guarantee safe deferred reclamation."
+      ],
+      "when_to_use": "When you need high-throughput ordered set operations and parallel range scans under heavy multi-threaded contention without blocking locks.",
+      "when_not_to_use": "When memory overhead is severely constrained, or when single-threaded performance and simplicity outweigh multi-core scaling needs.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent a thread from freeing a node that another thread is currently traversing in a lock-free skip list?",
+          "answer": "By registering the target node in a hazard pointer record prior to traversal, which defers physical memory reclamation until all traversing threads unprotect it."
+        },
+        {
+          "question": "Why is logical deletion required before physical unlinking in a concurrent lock-free skip list?",
+          "answer": "Logical deletion marks a node as inactive via a bit flag or atomic state change, preventing concurrent inserters from anchoring new nodes to a node that is being removed."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Concurrent Linked Lists",
+        "Atomic Compare-And-Swap (CAS) Primitives"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T01:21:30.812156+00:00",
+      "run_number": 5906
     }
   ]
 }
