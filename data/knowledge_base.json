@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5928,
-    "last_updated": "2026-12-16T21:52:45.545249+00:00",
-    "total_topics_learned": 5928
+    "total_runs": 5929,
+    "last_updated": "2026-12-16T21:56:01.706268+00:00",
+    "total_topics_learned": 5929
   },
   "entries": [
     {
@@ -281848,6 +281848,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T21:52:45.545231+00:00",
       "run_number": 5928
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and prefix-doubling CAS primitives alongside hazard pointer memory reclamation for high-throughput substring searching and multi-core parallel full-text indexing execution in real-time search engine platforms and concurrent genomic analysis engines",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent suffix array structure enables high-throughput substring queries and full-text indexing across multiple CPU cores without lock contention. By leveraging atomic index-sorting, prefix-doubling CAS primitives, and hazard pointers, it safely manages dynamic memory reclamation during multi-threaded updates.",
+      "key_points": [
+        "Utilizes atomic primitives and prefix-doubling techniques to sort suffixes concurrently across multiple threads.",
+        "Employs hazard pointers to guarantee safe memory reclamation and prevent premature deallocation of dynamic index arrays.",
+        "Delivers lock-free progress guarantees, avoiding thread blocking and priority inversion in high-concurrency environments.",
+        "Optimizes multi-core utilization for real-time search engine query processing and parallel genomic sequence alignment."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the pattern of reading and validating suffix array states using hazard pointers under concurrency",
+        "correct": "template <typename T>\nvoid* acquire_hazard_pointer(std::atomic<void*>& node_ptr, HazardPointerRecord* hp_rec) {\n    void* ptr;\n    do {\n        ptr = node_ptr.load(std::memory_order_acquire);\n        hp_rec->hp.store(ptr, std::memory_order_release);\n    } while (ptr != node_ptr.load(std::memory_order_acquire));\n    return ptr;\n}",
+        "wrong": "void* unsafe_read(std::atomic<void*>& node_ptr) {\n    return node_ptr.load(); // Fails to protect against concurrent memory reclamation\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to update the hazard pointer before reading the target node reference, resulting in use-after-free bugs.",
+        "Using weaker memory ordering constraints than acquire-release, leading to stale suffix sorting states visible to worker threads."
+      ],
+      "best_practices": [
+        "Always register active threads with the hazard pointer manager before initiating parallel prefix-doubling phases.",
+        "Batch retired memory nodes into local thread retirement lists to minimize synchronization overhead on global reclamation pools."
+      ],
+      "when_to_use": "Use when building ultra-low-latency real-time search engines or bioinformatics platforms requiring parallel substring matching under heavy concurrent query loads.",
+      "when_not_to_use": "Avoid in single-threaded environments or systems with low query throughput, where the overhead of hazard pointers and atomic CAS operations outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent memory reclamation in a lock-free suffix array?",
+          "answer": "Hazard pointers allow threads to publish a pointer to the node they are currently accessing, signaling to concurrent reclamation threads that the memory cannot be safely freed until the hazard pointer is cleared."
+        },
+        {
+          "question": "Why is prefix-doubling combined with atomic CAS primitives beneficial for parallel suffix array construction?",
+          "answer": "Prefix-doubling allows sorting suffixes in logarithmic phases, and atomic CAS primitives enable threads to safely collaborate on updating rank and index arrays without locking entire data structures."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent Skip-Octree",
+        "Lock-free Concurrent Levenstein Automaton",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T21:56:01.706249+00:00",
+      "run_number": 5929
     }
   ]
 }
