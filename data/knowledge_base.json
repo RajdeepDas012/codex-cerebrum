@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5924,
-    "last_updated": "2026-12-16T21:39:27.731784+00:00",
-    "total_topics_learned": 5924
+    "total_runs": 5925,
+    "last_updated": "2026-12-16T21:42:43.521264+00:00",
+    "total_topics_learned": 5925
   },
   "entries": [
     {
@@ -281656,6 +281656,55 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-16T21:39:27.731766+00:00",
       "run_number": 5924
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and multi-hash-bucketing CAS primitives alongside hazard pointer memory reclamation for high-throughput stream frequency estimation and multi-core parallel heavy-hitter detection execution in real-time network monitoring platforms and concurrent telemetry analytics engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Count-Min Sketch uses atomic primitives to update frequency tables across multiple hash functions without blocking threads. This architecture is essential for high-throughput streaming environments where multiple worker threads simultaneously process and query event frequencies.",
+      "key_points": [
+        "Utilizes atomic compare-and-swap (CAS) operations for lock-free frequency bucket updates.",
+        "Employs multiple independent hash functions to map incoming stream elements to matrix rows.",
+        "Integrates hazard pointers for safe memory management and reclamation during dynamic resizing or node transitions.",
+        "Enables parallel heavy-hitter detection and data stream frequency estimation without lock contention bottlenecks."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates thread-safe concurrent frequency updates using atomic operations on a sketch matrix structure.",
+        "correct": "class ConcurrentCountMinSketch:\n    def __init__(self, width, depth):\n        self.width = width\n        self.depth = depth\n        self.table = [[atomic.Value('i', 0) for _ in range(width)] for _ in range(depth)]\n    def add(self, item):\n        for i in range(self.depth):\n            col = hash_func(item, i) % self.width\n            while True:\n                current = self.table[i][col].value\n                if self.table[i][col].compare_and_swap(current, current + 1):\n                    break",
+        "wrong": "class UnsafeSketch:\n    def __init__(self, width, depth):\n        self.table = [[0] * width for _ in range(depth)]\n    def add(self, item):\n        # Race condition without locks or atomic operations\n        col = hash(item) % self.width\n        self.table[0][col] += 1"
+      },
+      "common_mistakes": [
+        "Failing to account for hash collisions leading to overestimation of item frequencies.",
+        "Using traditional mutex locks on high-frequency paths, causing severe multi-core contention.",
+        "Neglecting memory reclamation strategies, leading to unbounded resource consumption during long-running streams."
+      ],
+      "best_practices": [
+        "Choose matrix dimensions (width and depth) based on desired error bounds and confidence levels.",
+        "Implement robust hash functions that distribute keys uniformly to minimize collision rates.",
+        "Use hazard pointers or epoch-based reclamation to safely manage memory in lock-free concurrent updates."
+      ],
+      "when_to_use": "Use when dealing with massive data streams requiring real-time frequency estimates and heavy-hitter detection across multiple concurrent threads.",
+      "when_not_to_use": "Avoid when exact frequency counts are strictly required, as the Count-Min Sketch inherently introduces a frequency overestimation error due to hash collisions.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent updates to the same frequency bucket without using locks?",
+          "answer": "By using atomic compare-and-swap (CAS) instructions in a retry loop to safely increment the bucket value."
+        },
+        {
+          "question": "What is the trade-off between the width and depth parameters in a Count-Min Sketch?",
+          "answer": "Increasing the width reduces the approximation error for each frequency query, while increasing the depth decreases the probability of exceeding that error bound."
+        }
+      ],
+      "related_topics": [
+        "Bloom Filters",
+        "HyperLogLog",
+        "Lock-free Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T21:42:43.521246+00:00",
+      "run_number": 5925
     }
   ]
 }
