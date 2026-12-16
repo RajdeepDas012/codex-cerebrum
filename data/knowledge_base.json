@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5914,
-    "last_updated": "2026-12-16T12:14:28.431462+00:00",
-    "total_topics_learned": 5914
+    "total_runs": 5915,
+    "last_updated": "2026-12-16T12:17:47.773124+00:00",
+    "total_topics_learned": 5915
   },
   "entries": [
     {
@@ -281183,6 +281183,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T12:14:28.431441+00:00",
       "run_number": 5914
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounding Volume Hierarchy (BVH) using atomic node-refitting and bounding-box-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput ray-tracing acceleration and multi-core parallel geometric intersection execution in real-time computer graphics rendering platforms and concurrent physics simulation engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Bounding Volume Hierarchy utilizing atomic primitives and hazard pointers. It enables high-throughput ray tracing and collision detection across multiple CPU cores without thread contention or deadlocks.",
+      "key_points": [
+        "Employs atomic node-refitting and bounding-box-merging CAS operations for safe parallel updates.",
+        "Utilizes hazard pointers to safely manage dynamic memory reclamation without blocking concurrent readers.",
+        "Accelerates ray-tracing and geometric queries by recursively pruning non-intersecting bounding volumes.",
+        "Eliminates traditional mutex bottlenecks, maximizing throughput in multi-core rendering and physics engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic Compare-And-Swap node refitting for safe concurrent BVH bounding box updates.",
+        "correct": "bool update_bounds_cas(std::atomic<BBox*>& node_ptr, BBox* expected, BBox* desired) {\n    return node_ptr.compare_exchange_weak(expected, desired, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "BBox* current = node_ptr.load();\ncurrent->min = new_min;\nnode_ptr.store(current); // Non-atomic update prone to race conditions"
+      },
+      "common_mistakes": [
+        "Failing to protect freed tree nodes with hazard pointers, causing use-after-free bugs during concurrent traversals.",
+        "Using heavy locking mechanisms instead of fine-grained CAS primitives, drastically reducing parallel efficiency."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointers prior to traversing down volatile child pointers in a concurrent BVH.",
+        "Keep atomic sections compact and use appropriate memory ordering constraints (acquire-release) to minimize synchronization overhead."
+      ],
+      "when_to_use": "Use this pattern when building real-time ray tracers, game physics collision pipelines, or dynamic spatial databases requiring heavy concurrent reads and frequent structural updates.",
+      "when_not_to_use": "Avoid this approach for static scenes where a standard pre-built, read-only BVH offers simpler implementation and lower overhead.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent node deletion in a lock-free BVH?",
+          "answer": "Threads register nodes they are currently visiting in a thread-local hazard pointer array, signaling memory reclaimers not to free those specific nodes until traversal completes."
+        },
+        {
+          "question": "Why is structural modification of a BVH significantly more complex than simple point insertions in a lock-free tree?",
+          "answer": "Because BVH updates often require simultaneous rebalancing, refitting bounding boxes up the hierarchy, and atomic replacement of multiple sub-trees without leaving dangling references for concurrent ray tracers."
+        }
+      ],
+      "related_topics": [
+        "Lock-free K-d Tree",
+        "Hazard Pointer Memory Management",
+        "Concurrent Ray-Tracing Acceleration Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T12:17:47.773106+00:00",
+      "run_number": 5915
     }
   ]
 }
