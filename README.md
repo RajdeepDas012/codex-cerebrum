@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5912** |
-| Last Updated | `2026-12-16T01:41:19.360373+00:00` |
-| Dataset Size | `5912 entries` |
+| Total Topics Learned | **5913** |
+| Last Updated | `2026-12-16T01:44:42.452498+00:00` |
+| Dataset Size | `5913 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4403 |
+| data-structures | 4404 |
 | algorithms | 382 |
 | crypto-blockchain | 235 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent K-d Tree using atomic bounding-plane-splitting and node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional point searching and multi-core parallel nearest-neighbor query execution in real-time robotics perception platforms and concurrent computer graphics acceleration engines`
 - `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation-marking and node-range-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput interval updates and multi-core parallel range query execution in real-time financial analytics platforms and concurrent computational geometry database engines`
 - `Implementation of a lock-free thread-safe concurrent Aho-Corasick automaton using atomic failure-link-linking and state-transition-cas primitives alongside hazard pointer memory reclamation for high-throughput multi-pattern string matching and multi-core parallel text searching execution in real-time intrusion detection platforms and concurrent log analysis engines`
 - `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic cryptographic-hash-combining and node-validation CAS primitives alongside hazard pointer memory reclamation for high-throughput verifiable state-proof generation and multi-core parallel blockchain validation execution in real-time distributed ledger platforms and concurrent cryptographic verification engines`
 - `Implementation of a lock-free thread-safe concurrent Fenwick Tree (Binary Indexed Tree) using atomic prefix-sum-updating and range-frequency-querying CAS primitives alongside hazard pointer memory reclamation for high-throughput cumulative frequency updates and multi-core parallel prefix sum execution in real-time stream analytics platforms and concurrent statistical computing engines`
-- `Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-pointers and node-expansion CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent index traversal and multi-core parallel database page searching execution in real-time transactional database systems and concurrent storage engines`
 
 <!-- STATS_END -->
 

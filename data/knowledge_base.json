@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5912,
-    "last_updated": "2026-12-16T01:41:19.360373+00:00",
-    "total_topics_learned": 5912
+    "total_runs": 5913,
+    "last_updated": "2026-12-16T01:44:42.452498+00:00",
+    "total_topics_learned": 5913
   },
   "entries": [
     {
@@ -281089,6 +281089,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T01:41:19.360348+00:00",
       "run_number": 5912
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent K-d Tree using atomic bounding-plane-splitting and node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional point searching and multi-core parallel nearest-neighbor query execution in real-time robotics perception platforms and concurrent computer graphics acceleration engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent, lock-free K-d Tree that safely handles multi-dimensional point queries and nearest-neighbor searches across multiple CPU cores without thread blocking. It leverages atomic primitives and hazard pointers to guarantee safe memory reclamation and high throughput in intensive spatial indexing environments.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives for thread-safe node-allocation and bounding-plane-splitting during tree growth.",
+        "Employs hazard pointer memory reclamation to securely manage deleted or updated spatial nodes without triggering race conditions or ABA problems.",
+        "Enables high-throughput, parallel multi-dimensional point searching and multi-core nearest-neighbor queries.",
+        "Optimized for low-latency spatial indexing workloads typical in robotics perception pipelines and computer graphics ray-tracing engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe node insertion in a lock-free K-d Tree using atomic CAS and hazard pointers",
+        "correct": "bool insert(Node*& root, Point pt, int depth) {\n    Node* newNode = new Node(pt);\n    while (true) {\n        Node* curr = hazard_protect(root);\n        if (!curr) {\n            if (atomic_compare_exchange_strong(&root, &curr, newNode)) return true;\n            else continue;\n        }\n        int axis = depth % K;\n        if (pt[axis] < curr->pt[axis]) {\n            if (curr->left.compare_exchange_weak(curr->left, newNode)) return true;\n        } else {\n            if (curr->right.compare_exchange_weak(curr->right, newNode)) return true;\n        }\n    }\n}",
+        "wrong": "bool insert(Node* root, Point pt, int depth) {\n    // Missing synchronization and hazard pointers leading to race conditions\n    if (pt[0] < root->pt[0]) root->left = new Node(pt);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect pointer dereferences with hazard pointers, leading to use-after-free bugs during concurrent node modifications.",
+        "Ignoring the cyclic axis alternation during deep tree traversals, resulting in unbalanced partitions and degraded query performance."
+      ],
+      "best_practices": [
+        "Always register threads and acquire hazard pointers before traversing shared node links in concurrent searches.",
+        "Keep node granularity fine enough to minimize CAS contention on heavily accessed root and mid-level splitting planes."
+      ],
+      "when_to_use": "Use when building high-performance spatial indexing engines, real-time robotics collision detection systems, or multi-threaded ray tracers requiring frequent concurrent nearest-neighbor searches.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications with simple, low-dimensional datasets where standard locking K-d trees or basic spatial arrays provide sufficient performance with lower complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during concurrent node updates in a lock-free K-d Tree?",
+          "answer": "Hazard pointers protect nodes currently being accessed by a thread by publishing their addresses in a globally visible list, preventing memory reclaimers from freeing or recycling those nodes until all referencing threads release their hazard pointers."
+        },
+        {
+          "question": "Why is axis alternation important when splitting planes in a K-d Tree, and how does concurrency affect it?",
+          "answer": "Axis alternation ensures the spatial search space is partitioned evenly across dimensions. In a concurrent setting, threads must calculate the correct depth-based axis atomically or consistently based on the path taken to avoid structural corruption."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Concurrent Segment Tree",
+        "Hazard Pointer Memory Management",
+        "Multi-Dimensional Spatial Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-16T01:44:42.452480+00:00",
+      "run_number": 5913
     }
   ]
 }
