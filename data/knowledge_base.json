@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5936,
-    "last_updated": "2026-12-16T22:18:54.848416+00:00",
-    "total_topics_learned": 5936
+    "total_runs": 5937,
+    "last_updated": "2026-12-16T22:22:12.209824+00:00",
+    "total_topics_learned": 5937
   },
   "entries": [
     {
@@ -282229,6 +282229,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-16T22:18:54.848399+00:00",
       "run_number": 5936
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-cas and node-level-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic ordered set operations and multi-core parallel range query execution in real-time in-memory database platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip-list utilizes probabilistic multi-level linked structures combined with atomic Compare-And-Swap (CAS) operations to achieve high-throughput ordered set manipulation. By leveraging hazard pointers for safe memory reclamation, it prevents memory leaks and use-after-free bugs without incurring the heavy blocking overhead of traditional mutual exclusion locks.",
+      "key_points": [
+        "Uses atomic forward-pointer-cas and node-level-splicing primitives to insert, delete, and search nodes across multiple probabilistic height levels without locks.",
+        "Employs hazard pointers to track active thread references to nodes, ensuring safe deferred reclamation and preventing premature memory deallocation.",
+        "Maintains probabilistic balance through a randomized level generation function, ensuring logarithmic time complexity for core operations with high probability.",
+        "Optimizes multi-core parallel range query execution by allowing concurrent readers and writers to navigate forward pointers safely across partially updated layers."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual node insertion using an atomic compare-and-swap loop on forward pointers.",
+        "correct": "bool CAS_Insert(Node* pred, Node* curr, Node* newNode, int level) {\n    newNode->next[level].store(curr, std::memory_order_relaxed);\n    return pred->next[level].compare_exchange_strong(curr, newNode, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool Bad_Insert(Node* pred, Node* curr, Node* newNode, int level) {\n    pred->next[level] = newNode;\n    newNode->next[level] = curr;\n}\n// Missing atomic CAS leads to severe data races and structural corruption in concurrent environments."
+      },
+      "common_mistakes": [
+        "Failing to mark deleted nodes logically via a marked bit before physically unlinking them via CAS, which leads to lost updates.",
+        "Neglecting proper hazard pointer registration during pointer traversal, resulting in race conditions where nodes are freed while another thread reads them.",
+        "Using incorrect memory ordering constraints (e.g., sequentially consistent everywhere when acquire-release semantics suffice), degrading multi-core performance."
+      ],
+      "best_practices": [
+        "Always separate logical deletion (setting a mark bit on the pointer) from physical deletion (splicing the node out via CAS).",
+        "Integrate hazard pointers or epoch-based memory reclamation consistently across all traversal and modification paths to avoid memory leaks.",
+        "Use thread-local random number generators for level generation to minimize contention on global state."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory databases, concurrent key-value stores, or sorted data structures that experience heavy read and write contention across multiple cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory systems where the overhead of hazard pointers, multiple forward pointers, and retry loops outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you handle safe memory reclamation in a lock-free skip-list to prevent use-after-free bugs?",
+          "answer": "By using hazard pointers or an epoch-based reclamation scheme, threads announce which nodes they are currently referencing before traversal, ensuring nodes are only freed after all threads have released their references."
+        },
+        {
+          "question": "Why is logical deletion required prior to physical deletion in a lock-free skip-list?",
+          "answer": "Logical deletion marks a node as deleted by flipping a bit in the pointer, preventing concurrent insertion operations from linking new nodes after a deleted node while the physical unlink CAS is still pending."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Epoch-Based Memory Reclamation",
+        "Lock-Free Linked Lists",
+        "Concurrent Ordered Maps"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-16T22:22:12.209806+00:00",
+      "run_number": 5937
     }
   ]
 }
