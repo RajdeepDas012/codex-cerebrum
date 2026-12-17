@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5965** |
-| Last Updated | `2026-12-17T10:00:16.914757+00:00` |
-| Dataset Size | `5965 entries` |
+| Total Topics Learned | **5966** |
+| Last Updated | `2026-12-17T16:22:32.367324+00:00` |
+| Dataset Size | `5966 entries` |
 
 ## 📂 Categories Learned
 
@@ -19,7 +19,7 @@
 |---|---|
 | data-structures | 4451 |
 | algorithms | 386 |
-| crypto-blockchain | 236 |
+| crypto-blockchain | 237 |
 | trading-strategies | 228 |
 | technical-analysis | 147 |
 | system-design | 121 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic cryptographic-hash-propagation and node-replacement CAS primitives alongside hazard pointer memory reclamation for high-throughput verifiable data integrity proofs and multi-core parallel blockchain state verification execution in real-time distributed ledger platforms and concurrent decentralized database engines`
 - `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-value-cas primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct counting execution in real-time streaming analytics platforms and concurrent big data database engines`
 - `Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-array-setting and hash-collision-resolution CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient set membership testing and multi-core parallel filter query execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Interval Tree using atomic endpoint-updating and overlap-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput temporal range overlapping queries and multi-core parallel event scheduling execution in real-time calendar management platforms and concurrent time-series database engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and rank-array-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput genomic sequence alignment and multi-core parallel substring search execution in real-time bioinformatics analysis platforms and concurrent text indexing engines`
-- `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-balancing and tree-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic balanced search operations and multi-core parallel sorted map execution in real-time memory-resident caching platforms and concurrent key-value storage engines`
 
 <!-- STATS_END -->
 
