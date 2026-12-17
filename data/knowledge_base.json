@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5949,
-    "last_updated": "2026-12-17T02:42:45.646279+00:00",
-    "total_topics_learned": 5949
+    "total_runs": 5950,
+    "last_updated": "2026-12-17T02:46:17.343453+00:00",
+    "total_topics_learned": 5950
   },
   "entries": [
     {
@@ -282843,6 +282843,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T02:42:45.646262+00:00",
       "run_number": 5949
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-degree-linking and tree-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput merge-efficient priority queue operations and multi-core parallel task scheduling execution in real-time operating system kernels and concurrent workload balancing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a non-blocking, concurrent binomial heap that guarantees logarithmic merge and find-min operations across multiple threads. By leveraging hazard pointers for safe memory reclamation and compare-and-swap (CAS) primitives for atomic root linking, it prevents thread contention in real-time task schedulers.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives to manage root list pointers and tree degree-linking without locks.",
+        "Employs hazard pointers to safely track and reclaim memory of binomial trees deleted or merged during concurrent updates.",
+        "Maintains structural invariants of binomial trees concurrently via multi-phase cleanups and optimistic root list insertions.",
+        "Achieves $O(\\log n)$ time complexity for merge, insert, and extract-min operations in a multi-core environment."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic root pointer updating using CAS for concurrent binomial heap insertions",
+        "correct": "bool link_binomial_roots(std::atomic<Node*>& root_list, Node* new_tree) {\n    Node* old_head = root_list.load();\n    new_tree->sibling = old_head;\n    return root_list.compare_exchange_weak(old_head, new_tree);\n}",
+        "wrong": "Node* old_head = root_list.load();\nnew_tree->sibling = old_head;\nroot_list = new_tree; // Non-atomic update prone to race conditions"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during concurrent tree-merging operations, leading to use-after-free bugs.",
+        "Assuming linearizability of the entire heap operation by locking individual nodes rather than using atomic multi-word updates or retry loops."
+      ],
+      "best_practices": [
+        "Isolate memory retirement queues per thread to minimize cache line bouncing when using hazard pointers.",
+        "Implement exponential backoff inside CAS retry loops during high contention periods on the binomial root list."
+      ],
+      "when_to_use": "Use when multiple concurrent threads frequently perform merge and priority-based task dispatching operations under heavy contention.",
+      "when_not_to_use": "Avoid in single-threaded contexts or environments where simple array-based binary heaps offer better cache locality.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory corruption in a lock-free binomial heap?",
+          "answer": "Hazard pointers allow threads to publish references they are currently accessing so that concurrent reclamation threads know not to free those memory addresses until they are unlinked."
+        },
+        {
+          "question": "Why is a binomial heap preferred over a binary heap for concurrent merge-heavy workloads?",
+          "answer": "Binomial heaps allow efficient $O(\\log n)$ merging of two heaps by linking trees of equal degrees, whereas binary heaps require $O(n)$ time to merge."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Leftist Heap",
+        "Hazard Pointer Memory Management",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-17T02:46:17.343432+00:00",
+      "run_number": 5950
     }
   ]
 }
