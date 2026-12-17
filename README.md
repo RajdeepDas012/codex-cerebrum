@@ -9,9 +9,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5971** |
-| Last Updated | `2026-12-17T17:14:42.780117+00:00` |
-| Dataset Size | `5971 entries` |
+| Total Topics Learned | **5972** |
+| Last Updated | `2026-12-17T21:01:08.526697+00:00` |
+| Dataset Size | `5972 entries` |
 
 ## 📂 Categories Learned
 
@@ -25,7 +25,7 @@
 | system-design | 121 |
 | market-analysis | 114 |
 | stocks-markets | 71 |
-| databases | 60 |
+| databases | 61 |
 | security | 44 |
 | probability-math | 27 |
 | networking | 27 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and leaf-split-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput range-scan query operations and multi-core parallel index-driven transaction execution in real-time relational database management systems and concurrent storage engine architectures`
 - `Implementation of a lock-free thread-safe concurrent B-Link Tree using atomic right-link-pointers and node-split-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent search operations and multi-core parallel key-value store execution in real-time enterprise database platforms and concurrent in-memory caching engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and tower-height-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered map operations and multi-core parallel sorted transaction execution in real-time in-memory key-value stores and concurrent database indexing engines`
 - `Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic fingerprint-swapping and bucket-relocation CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership testing and multi-core parallel dynamic deletion execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-bit-shifting and run-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership testing and multi-core parallel dynamic resizing execution in real-time distributed caching platforms and concurrent key-value storage engines`
-- `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation and range-update-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput cumulative range queries and multi-core parallel interval update execution in real-time financial trading platforms and concurrent analytics database engines`
 
 <!-- STATS_END -->
 
