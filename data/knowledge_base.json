@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5958,
-    "last_updated": "2026-12-17T09:21:15.933727+00:00",
-    "total_topics_learned": 5958
+    "total_runs": 5959,
+    "last_updated": "2026-12-17T09:29:20.311049+00:00",
+    "total_topics_learned": 5959
   },
   "entries": [
     {
@@ -283270,6 +283270,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T09:21:15.933706+00:00",
       "run_number": 5958
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min-Log Sketch using atomic logarithmic-bucket-incrementing and scale-factor-cas primitives alongside hazard pointer memory reclamation for high-throughput memory-efficient frequency estimation and multi-core parallel high-frequency stream counting execution in real-time telemetry streaming platforms and concurrent big data analytics engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Count-Min-Log Sketch combines approximate frequency tracking with logarithmic quantization to drastically reduce memory usage under high-throughput data streams. By employing atomic operations like logarithmic bucket incrementing and hazard pointers, it ensures safe multi-core memory management and high parallel write performance without blocking.",
+      "key_points": [
+        "Uses logarithmic representation for sketch counters to compress massive frequency ranges into smaller memory footprints.",
+        "Employs atomic CAS primitives for bucket incrementing and scaling factors to maintain thread safety without locks.",
+        "Utilizes hazard pointers for safe memory reclamation during dynamic sketch resizing or concurrent pointer modifications.",
+        "Provides high-throughput parallel execution suited for high-frequency telemetry streaming and big data analytics."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic logarithmic counter incrementing in a sketch bucket using C++ atomics.",
+        "correct": "#include <atomic>\n#include <cmath>\n\nclass LogCounter {\n    std::atomic<uint8_t> value{0};\npublic:\n    void increment() {\n        uint8_t current, next;\n        do {\n            current = value.load(std::memory_order_relaxed);\n            double approx = (current == 0) ? 0.0 : std::pow(1.05, current);\n            next = static_cast<uint8_t>(std::log(approx + 1.0) / std::log(1.05));\n        } while (!value.compare_exchange_weak(current, next, std::memory_order_release, std::memory_order_relaxed));\n    }\n};",
+        "wrong": "void increment() {\n    // Non-atomic read-modify-write prone to race conditions under multi-threading\n    uint8_t val = value;\n    value = val + 1;\n}"
+      },
+      "common_mistakes": [
+        "Failing to use correct memory ordering (such as relaxed vs. acquire-release) with atomic logarithmic increments leading to synchronization bugs.",
+        "Neglecting hazard pointer protection when reallocating or shifting hash table arrays, causing use-after-free race conditions."
+      ],
+      "best_practices": [
+        "Design hash functions carefully to minimize collisions while preserving fast execution paths for parallel streams.",
+        "Tune the logarithmic base parameter based on the acceptable precision loss versus memory saving trade-off."
+      ],
+      "when_to_use": "When dealing with massive high-frequency data streams where exact frequency tracking requires too much memory and multi-core lock-free scaling is mandatory.",
+      "when_not_to_use": "When exact frequency counts are strictly required or when single-threaded simplicity outperforms concurrent overhead.",
+      "interview_questions": [
+        {
+          "question": "Why use a Count-Min-Log Sketch instead of a standard Count-Min Sketch in high-throughput telemetry systems?",
+          "answer": "Count-Min-Log compresses counter values logarithmically, significantly reducing memory consumption while maintaining acceptable error bounds for high-frequency streams."
+        },
+        {
+          "question": "How do hazard pointers prevent memory leaks and race conditions in a lock-free sketch structure?",
+          "answer": "Hazard pointers allow threads to announce which memory nodes they are currently accessing, ensuring that concurrent reclamation mechanisms only free nodes when no thread references them."
+        }
+      ],
+      "related_topics": [
+        "Count-Min Sketch",
+        "Hazard Pointers",
+        "Lock-free Data Structures",
+        "HyperLogLog"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-17T09:29:20.311029+00:00",
+      "run_number": 5959
     }
   ]
 }
