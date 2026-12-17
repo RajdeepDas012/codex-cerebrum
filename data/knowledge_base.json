@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5976,
-    "last_updated": "2026-12-17T21:42:42.154435+00:00",
-    "total_topics_learned": 5976
+    "total_runs": 5977,
+    "last_updated": "2026-12-17T21:52:59.955431+00:00",
+    "total_topics_learned": 5977
   },
   "entries": [
     {
@@ -284123,6 +284123,53 @@
       "confidence_score": 0.96,
       "learned_at": "2026-12-17T21:42:42.154416+00:00",
       "run_number": 5976
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and heap-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput merge-intensive priority queue operations and multi-core parallel event scheduling execution in real-time simulation platforms and concurrent task execution engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design and implementation of a concurrent, lock-free Leftist Heap using atomic compare-and-swap (CAS) primitives and hazard pointers for safe memory management. It enables high-throughput, merge-intensive priority queue operations essential for real-time simulation platforms and parallel task schedulers without traditional blocking locks.",
+      "key_points": [
+        "Utilizes atomic primitives to manage null path lengths (NPL) and merge heap structures safely across multiple cores.",
+        "Employs hazard pointers to guarantee safe memory reclamation and prevent use-after-free bugs in dynamic node mergers.",
+        "Maintains leftist tree invariants under high contention without acquiring global or node-level mutual exclusion locks.",
+        "Optimizes merge-intensive workflows by executing recursive melds atomically via descriptor-based CAS operations."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the conceptual node structure and atomic heap merging logic for a lock-free leftist heap.",
+        "correct": "class LeftistNode:\n    def __init__(self, val, npl=1, left=None, right=None):\n        self.val = val\n        self.npl = npl\n        self.left = left\n        self.right = right\n\ndef atomic_merge(h1, h2):\n    if not h1: return h2\n    if not h2: return h1\n    if h1.val > h2.val:\n        h1, h2 = h2, h1\n    # Simplified pure-functional merge representation\n    new_right = atomic_merge(h1.right, h2)\n    left, right = h1.left, new_right\n    npl = 1 + (min(left.npl, right.npl) if left and right else 0)\n    if (left.npl if left else 0) < (right.npl if right else 0):\n        left, right = right, left\n    return LeftistNode(h1.val, npl, left, right)",
+        "wrong": "def unsafe_merge(h1, h2):\n    # Modifying shared mutable nodes in place without atomic CAS leads to race conditions\n    h1.right = unsafe_merge(h1.right, h2)\n    return h1"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes accessed during multi-path traversal with hazard pointers, leading to memory corruption.",
+        "Updating null path lengths (NPL) and child pointers separately without atomic descriptors, creating inconsistent heap states."
+      ],
+      "best_practices": [
+        "Design merge operations to be side-effect-free or use descriptor objects to stage complex multi-pointer updates atomically.",
+        "Batch hazard pointer retirements to reduce synchronization overhead in high-frequency concurrent workloads."
+      ],
+      "when_to_use": "Use when building real-time simulation engines or multi-core task schedulers that require frequent, high-throughput merging of priority queues.",
+      "when_not_to_use": "Avoid when standard single-threaded priority queues suffice or when the overhead of hazard pointers and CAS retry loops outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you maintain the leftist property (NPL of left child >= NPL of right child) in a lock-free environment?",
+          "answer": "By computing the new leftist configuration locally and using a CAS operation to swap the pointer atomically, retrying upon conflict."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard garbage collection in lock-free leftist heaps?",
+          "answer": "Hazard pointers provide deterministic, low-latency memory reclamation without stop-the-world pauses, which is critical for real-time concurrent systems."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-Tree",
+        "Hazard Pointers",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-17T21:52:59.955409+00:00",
+      "run_number": 5977
     }
   ]
 }
