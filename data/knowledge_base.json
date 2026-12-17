@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5956,
-    "last_updated": "2026-12-17T04:11:24.880124+00:00",
-    "total_topics_learned": 5956
+    "total_runs": 5957,
+    "last_updated": "2026-12-17T04:21:36.963208+00:00",
+    "total_topics_learned": 5957
   },
   "entries": [
     {
@@ -283174,6 +283174,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T04:11:24.880108+00:00",
       "run_number": 5956
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-cell-incrementing and hash-bucket-cas primitives alongside hazard pointer memory reclamation for high-throughput approximate frequency queries and multi-core parallel event stream counting execution in real-time network telemetry monitoring platforms and concurrent big data analytics engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Count-Min Sketch uses atomic operations to update frequency estimation cells across multiple hash functions without locking overhead. This design allows high-throughput multi-core event stream tracking and approximate frequency counting with bounded memory footprints.",
+      "key_points": [
+        "Employs multiple independent hash functions to map incoming keys to rows of frequency counters.",
+        "Utilizes atomic fetch-add instructions to safely increment frequency cells concurrently across multiple threads.",
+        "Avoids global mutex locks to eliminate thread contention and latency spikes during peak ingestion rates.",
+        "Integrates memory reclamation strategies (such as hazard pointers) if dynamic resizing or pointer-based rows are implemented."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe concurrent frequency increments using atomic variables in a Count-Min Sketch.",
+        "correct": "#include <vector>\n#include <atomic>\n#include <functional>\n\nclass ConcurrentCountMinSketch {\n    int depth;\n    int width;\n    std::vector<std::vector<std::atomic<uint64_t>>> table;\npublic:\n    ConcurrentCountMinSketch(int d, int w) : depth(d), width(w), table(d, std::vector<std::atomic<uint64_t>>(w)) {}\n    void increment(const std::string& key) {\n        for (int i = 0; i < depth; ++i) {\n            size_t h = std::hash<std::string>{}(key + std::to_string(i)) % width;\n            table[i][h].fetch_add(1, std::memory_order_relaxed);\n        }\n    }\n};",
+        "wrong": "#include <vector>\n#include <string>\n\nclass UnsafeCountMinSketch {\n    std::vector<std::vector<uint64_t>> table;\npublic:\n    void increment(const std::string& key) {\n        // Race condition: concurrent increments without atomics lead to lost updates\n        table[0][0]++;\n    }\n};"
+      },
+      "common_mistakes": [
+        "Using non-atomic increments which leads to lost updates and inaccurate frequency estimates under concurrency.",
+        "Relying on sequential memory orderings for critical synchronization checks without appropriate barriers.",
+        "Choosing hash functions that are computationally expensive, defeating the high-throughput goal of the sketch."
+      ],
+      "best_practices": [
+        "Use memory_order_relaxed for atomic counter increments where strict ordering across different hash rows is unnecessary.",
+        "Pre-allocate the sketch grid contiguously to maximize CPU cache locality during multi-hash lookups.",
+        "Select fast, non-cryptographic hash functions (like MurmurHash or xxHash) to minimize overhead on stream ingestion."
+      ],
+      "when_to_use": "Use when you need to track item frequencies or heavy hitters across high-velocity concurrent streams where exact counts require too much memory.",
+      "when_not_to_use": "Do not use when exact frequency counts are required or when the domain size is small enough to fit a standard exact frequency map without memory pressure.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions when multiple threads increment the same counter in a Count-Min Sketch?",
+          "answer": "By utilizing atomic fetch-and-add hardware primitives on the individual counter cells instead of employing coarse-grained locks."
+        },
+        {
+          "question": "Why is memory_order_relaxed generally sufficient for atomic increments inside a Count-Min Sketch?",
+          "answer": "Because individual frequency cells are independent counters, and no other memory loads or stores depend on the exact ordering of these increments."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Bloom Filters",
+        "HyperLogLog",
+        "Lock-free Hash Tables"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-17T04:21:36.963193+00:00",
+      "run_number": 5957
     }
   ]
 }
