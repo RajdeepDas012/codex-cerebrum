@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5939,
-    "last_updated": "2026-12-17T02:10:37.856464+00:00",
-    "total_topics_learned": 5939
+    "total_runs": 5940,
+    "last_updated": "2026-12-17T02:13:49.820828+00:00",
+    "total_topics_learned": 5940
   },
   "entries": [
     {
@@ -282372,6 +282372,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T02:10:37.856447+00:00",
       "run_number": 5939
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and structural-modification-operation (SMO) descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput indexed range scans and multi-core parallel transaction processing execution in real-time relational database management systems and concurrent in-memory storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B-Tree enables high-throughput multi-core database operations by leveraging atomic structural modification operation (SMO) descriptors and node-splitting primitives instead of global locks. Hazard pointers are integrated to safely manage memory reclamation without blocking concurrent reader threads during tree mutations.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to orchestrate safe node splits and merges without blocking threads.",
+        "Employs Structural Modification Operation (SMO) descriptors to make multi-step tree alterations atomic and visible to helpers.",
+        "Integrates hazard pointer memory reclamation to prevent premature deallocation of nodes actively accessed by concurrent traversers.",
+        "Maximizes multi-core parallelism for heavy read/write transactional workloads in high-performance relational database systems."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the CAS-based installation of an SMO descriptor to coordinate a concurrent node split in a lock-free B-Tree.",
+        "correct": "bool try_split_node(BTreeNode* parent, BTreeNode* child, SMO_Descriptor* smo) {\n    if (child->is_full() && child->cas_smo_descriptor(nullptr, smo)) {\n        parent->apply_structural_modification(smo);\n        return true;\n    }\n    return false;\n}",
+        "wrong": "bool try_split_node(BTreeNode* parent, BTreeNode* child) {\n    parent->lock();\n    child->lock();\n    child->split(); // Uses blocking mutex locks instead of lock-free SMO descriptors and CAS primitives\n    child->unlock();\n    parent->unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to help complete incomplete SMO descriptors encountered during traversal, leading to stalled tree updates.",
+        "Reclaiming node memory immediately upon removal without protecting active reader threads via hazard pointers or epoch-based reclamation."
+      ],
+      "best_practices": [
+        "Ensure that any concurrent thread encountering a pending SMO descriptor assists in finishing the operation before proceeding.",
+        "Carefully design hazard pointer domains to protect parent and child nodes during traversal and structural updates."
+      ],
+      "when_to_use": "Use when building high-performance in-memory databases or multi-threaded transactional storage engines requiring extreme concurrent throughput and low latency range scans.",
+      "when_not_to_use": "Avoid in simple applications or single-threaded environments where standard locking B-Trees provide sufficient performance with significantly lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do Structural Modification Operation (SMO) descriptors solve the multi-step update problem in lock-free B-Trees?",
+          "answer": "SMO descriptors bundle the entire state of a structural change (like a split or merge) into a single object installed via CAS, allowing any thread encountering it to help complete the operation atomically."
+        },
+        {
+          "question": "Why are hazard pointers essential when implementing lock-free dynamic data structures like a concurrent B-Tree?",
+          "answer": "They protect reader threads from accessing memory that has been concurrently freed by writer threads, preventing use-after-free bugs without the overhead of heavy garbage collection."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip-Lists",
+        "Hazard Pointer Memory Reclamation",
+        "Epoch-Based Reclamation (EBR)"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-17T02:13:49.820810+00:00",
+      "run_number": 5940
     }
   ]
 }
