@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5938** |
-| Last Updated | `2026-12-17T02:07:26.379892+00:00` |
-| Dataset Size | `5938 entries` |
+| Total Topics Learned | **5939** |
+| Last Updated | `2026-12-17T02:10:37.856464+00:00` |
+| Dataset Size | `5939 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4425 |
+| data-structures | 4426 |
 | algorithms | 385 |
 | crypto-blockchain | 236 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Linking-List using atomic pointer-swapping and node-insertion CAS primitives alongside hazard pointer memory reclamation for high-throughput dynamic list mutation and multi-core parallel sequential traversal execution in real-time embedded systems platforms and concurrent memory management engines`
 - `Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-fingerprint-swapping and kick-out-path CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient item deletion testing and multi-core parallel dynamic filter resizing execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-cas and node-level-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic ordered set operations and multi-core parallel range query execution in real-time in-memory database platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-bit-shifting and run-descriptor-cas primitives alongside hazard pointer memory reclamation for high-throughput space-efficient approximate membership testing and multi-core parallel quotient-bucket resizing execution in real-time distributed caching platforms and concurrent key-value storage engines`
 - `Implementation of a lock-free thread-safe concurrent Merkle Patricia Trie using atomic branch-node-updating and cryptographic-hash-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput state verification and multi-core parallel blockchain world-state storage execution in real-time decentralized ledger platforms and concurrent smart contract database engines`
-- `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-value-cas primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct count execution in real-time big data analytics platforms and concurrent telemetry streaming engines`
 
 <!-- STATS_END -->
 
