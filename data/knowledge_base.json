@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5969,
-    "last_updated": "2026-12-17T16:54:04.204175+00:00",
-    "total_topics_learned": 5969
+    "total_runs": 5970,
+    "last_updated": "2026-12-17T17:04:25.700225+00:00",
+    "total_topics_learned": 5970
   },
   "entries": [
     {
@@ -283791,6 +283791,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T16:54:04.204155+00:00",
       "run_number": 5969
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and tower-height-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered map operations and multi-core parallel sorted transaction execution in real-time in-memory key-value stores and concurrent database indexing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip-list utilizes atomic compare-and-swap (CAS) operations on forward pointers and tower height descriptors combined with hazard pointers to guarantee safe memory reclamation. It enables high-throughput ordered map operations and multi-core parallel sorted data access without global lock contention.",
+      "key_points": [
+        "Uses atomic forward-pointer-linking CAS primitives to safely insert and delete tower nodes across multiple linked levels.",
+        "Employs tower-height-descriptor mechanisms to consistently determine and anchor probabilistic node heights across threads.",
+        "Integrates hazard pointer memory reclamation to prevent ABA problems and safely free nodes unlinked under concurrent execution.",
+        "Achieves O(log n) expected time complexity for search, insertion, and deletion operations in a lock-free multi-threaded environment."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node linking via CAS and hazard pointer protection for concurrent skip-list insertion",
+        "correct": "bool insert(Node* new_node) { HazardPointer hp; while(true) { Node* pred = find_predecessor(new_node->key, hp); Node* succ = pred->next[0].load(); new_node->next[0].store(succ); if(pred->next[0].compare_exchange_strong(succ, new_node)) return true; } }",
+        "wrong": "bool insert(Node* new_node) { Node* succ = head->next[0]; head->next[0] = new_node; return true; }"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing pointers, leading to use-after-free race conditions.",
+        "Updating skip-list levels top-down rather than bottom-up, which breaks invariant conditions during concurrent modifications."
+      ],
+      "best_practices": [
+        "Always validate that lower levels are successfully linked via CAS before attempting to link upper tower levels.",
+        "Reuse hazard pointer slots efficiently per thread to minimize synchronization overhead during intensive node traversal."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory ordered key-value stores or database indexes requiring heavy concurrent reads, insertions, and range queries.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory systems where simple lock-based trees or standard containers are sufficient.",
+      "interview_questions": [
+        {
+          "question": "Why is bottom-up linking mandatory when inserting a node into a lock-free concurrent skip-list?",
+          "answer": "Bottom-up linking ensures that a node is officially part of the data structure (at level 0) before upper towers become visible to other threads traversing the base layer."
+        },
+        {
+          "question": "How do hazard pointers prevent race conditions when deleting a node in a lock-free skip-list?",
+          "answer": "Hazard pointers allow a thread to announce which node it is currently inspecting, ensuring that other threads cannot reclaim or free that memory block via garbage collection until the traversal completes."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Lock-Free Data Structures",
+        "Concurrent B-Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-17T17:04:25.700203+00:00",
+      "run_number": 5970
     }
   ]
 }
