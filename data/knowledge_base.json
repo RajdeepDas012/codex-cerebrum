@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5943,
-    "last_updated": "2026-12-17T02:23:24.615167+00:00",
-    "total_topics_learned": 5943
+    "total_runs": 5944,
+    "last_updated": "2026-12-17T02:26:36.337524+00:00",
+    "total_topics_learned": 5944
   },
   "entries": [
     {
@@ -282560,6 +282560,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T02:23:24.615150+00:00",
       "run_number": 5943
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent KD-Tree using atomic bounding-hyperplane-splitting and node-insertion CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-dimensional spatial indexing and multi-core parallel nearest-neighbor search execution in real-time robotics perception platforms and concurrent spatial database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design and implementation of a concurrent KD-Tree utilizing atomic compare-and-swap (CAS) operations for bounding hyperplane updates and hazard pointers for safe memory management. It enables high-throughput multi-dimensional point queries and parallel nearest-neighbor searches without coarse-grained locking bottlenecks.",
+      "key_points": [
+        "Utilizes atomic pointer-swapping and CAS primitives to modify tree topology without global mutexes.",
+        "Employs hazard pointers to defer reclamation of deleted nodes until concurrent traversals safely complete.",
+        "Manages multi-dimensional bounding hyperplanes atomically to maintain spatial partitioning consistency during concurrent insertions.",
+        "Facilitates high-throughput parallel nearest-neighbor searches and spatial range queries in real-time robotics and spatial databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic insertion and hazard pointer protection for a lock-free KD-Tree node.",
+        "correct": "bool insert_node(std::atomic<Node*>& root, Point p) {\n    Node* new_node = new Node(p);\n    HazardPointer hp;\n    while (true) {\n        Node* curr = hp.protect(root);\n        if (!curr) {\n            if (root.compare_exchange_weak(curr, new_node)) return true;\n        } else {\n            // Traverse and insert using atomic CAS on child pointers\n        }\n    }\n}",
+        "wrong": "Node* insert(Node* root, Point p) {\n    // Non-atomic read-modify-write vulnerable to race conditions in multithreaded environments\n    if (!root) return new Node(p);\n    root->insert(p);\n    return root;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect traversed nodes with hazard pointers, leading to use-after-free bugs when another thread deletes a node.",
+        "Updating splitting planes non-atomically, causing reader threads to experience inconsistent dimensional bounding states."
+      ],
+      "best_practices": [
+        "Always wrap node reads in hazard pointer protection domains before dereferencing child pointers in concurrent searches.",
+        "Keep atomic operation scopes tight to reduce contention on heavily accessed root and upper-level sub-tree nodes."
+      ],
+      "when_to_use": "Use when high-frequency multi-dimensional spatial queries and concurrent updates must execute simultaneously across many CPU cores without lock contention.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications with simple spatial workloads where standard blocking KD-Trees or simpler indices provide sufficient performance with lower code complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation races in a lock-free KD-Tree?",
+          "answer": "Hazard pointers allow threads to publish references they are actively accessing, preventing the memory allocator from reclaiming or reusing those nodes until no thread holds a hazard pointer to them."
+        },
+        {
+          "question": "What is the primary challenge when updating splitting hyperplanes concurrently in a lock-free spatial index?",
+          "answer": "Ensuring that reader threads performing nearest-neighbor searches do not observe partially updated bounding boxes that could cause them to prune valid spatial sub-trees."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B+ Tree",
+        "Hazard Pointer Memory Management",
+        "Concurrent Spatial Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-17T02:26:36.337505+00:00",
+      "run_number": 5944
     }
   ]
 }
