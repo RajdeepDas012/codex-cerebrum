@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5973,
-    "last_updated": "2026-12-17T21:11:26.374223+00:00",
-    "total_topics_learned": 5973
+    "total_runs": 5974,
+    "last_updated": "2026-12-17T21:21:50.582166+00:00",
+    "total_topics_learned": 5974
   },
   "entries": [
     {
@@ -283980,6 +283980,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-17T21:11:26.374202+00:00",
       "run_number": 5973
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-Tree using atomic child-pointer-updating and node-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-core ordered key search operations and parallel in-memory database indexing execution in real-time transaction processing platforms and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B-Tree enables high-throughput multi-core ordered key searches and dynamic updates without traditional mutual exclusion locks. By leveraging atomic compare-and-swap (CAS) primitives for child pointer updates and node merging, combined with hazard pointers for safe memory reclamation, it prevents race conditions and memory leaks under heavy concurrent access.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to manage child pointer updates and node merging safely without blocking.",
+        "Employs hazard pointers to track active thread references to nodes, ensuring safe memory reclamation and preventing the ABA problem during structural modifications.",
+        "Supports high-throughput multi-core ordered key searches, minimizing contention in real-time transaction processing platforms.",
+        "Maintains balanced multi-way search tree invariants concurrently across multiple threads without resorting to global reader-writer locks."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic child-pointer updating via CAS in a concurrent B-Tree node",
+        "correct": "bool updateChildPointer(std::atomic<Node*>& child_ptr, Node* expected, Node* desired) {\n    return child_ptr.compare_exchange_strong(expected, desired, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "Node* current = child_ptr.load();\nif (current == expected) {\n    child_ptr.store(desired);\n    return true;\n}\nreturn false;"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing pointers, leading to use-after-free vulnerabilities when other threads perform node merging or splits.",
+        "Using weak CAS loops without checking for structural state changes, causing threads to overwrite concurrent updates made by other cores.",
+        "Ignoring memory ordering constraints, which can lead to stale reads of node keys and child pointers on weakly-ordered architectures like ARM."
+      ],
+      "best_practices": [
+        "Always wrap dynamic node deletions in a hazard pointer retirement scheme to defer memory deallocation until all accessing threads have finished.",
+        "Use appropriate memory barriers (e.g., acquire-release semantics) around atomic pointer swaps to ensure visibility of key arrays and child pointers.",
+        "Design node merging and splitting descriptors to allow cooperative completion by helping threads if they encounter an incomplete structural modification."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory databases, real-time transaction engines, or concurrent key-value stores that require scalable ordered range queries and frequent multi-threaded updates.",
+      "when_not_to_use": "Avoid in single-threaded applications or environments with low concurrency where the implementation complexity and memory overhead of lock-free primitives and hazard pointers outweigh performance gains.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free bugs in a lock-free B-Tree during node merging?",
+          "answer": "Hazard pointers allow a thread to announce which nodes it is currently accessing. Before a thread frees or unlinks a node during a merge operation, it checks that no other thread holds a hazard pointer to it, deferring actual memory reclamation until safe."
+        },
+        {
+          "question": "Why is a simple load-then-store pattern insufficient for updating child pointers in a concurrent B-Tree?",
+          "answer": "A load-then-store pattern is non-atomic, meaning another thread could modify the child pointer between the load and the store, resulting in a lost update and structural corruption."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Concurrent B+ Tree",
+        "Hazard Pointers Memory Management",
+        "Lock-Free Skip-List"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-17T21:21:50.582142+00:00",
+      "run_number": 5974
     }
   ]
 }
