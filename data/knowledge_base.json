@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5980,
-    "last_updated": "2026-12-18T01:39:36.574494+00:00",
-    "total_topics_learned": 5980
+    "total_runs": 5981,
+    "last_updated": "2026-12-18T01:49:48.424060+00:00",
+    "total_topics_learned": 5981
   },
   "entries": [
     {
@@ -284311,6 +284311,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-18T01:39:36.574474+00:00",
       "run_number": 5980
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded Stack using atomic top-pointer-cas and node-recycling-descriptor primitives alongside hazard pointer memory reclamation for high-throughput LIFO data access and multi-core parallel resource pooling execution in real-time memory management platforms and concurrent task execution engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a high-performance, bounded lock-free stack using atomic compare-and-swap (CAS) operations and node recycling descriptors. It ensures safe memory reclamation under heavy multi-core contention via hazard pointers, making it ideal for low-latency resource pooling and LIFO access.",
+      "key_points": [
+        "Utilizes atomic top-pointer CAS updates to achieve lock-free push and pop transitions safely across multiple competing threads.",
+        "Employs node-recycling descriptors to bound capacity and reuse memory blocks efficiently without triggering heavy OS allocations.",
+        "Integrates hazard pointers to track active reader threads and prevent premature memory reclamation or ABA-induced use-after-free bugs.",
+        "Designed specifically for high-throughput multi-core parallel resource pooling and real-time execution engines requiring strict LIFO ordering."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a conceptual lock-free node push operation using atomic compare-and-swap.",
+        "correct": "bool push(Node* new_node) {\n    Node* old_top;\n    do {\n        old_top = top.load(std::memory_order_relaxed);\n        new_node->next = old_top;\n    } while (!top.compare_exchange_weak(old_top, new_node, std::memory_order_release, std::memory_order_relaxed));\n    return true;\n}",
+        "wrong": "bool push(Node* new_node) {\n    Node* old_top = top;\n    new_node->next = old_top;\n    top = new_node; // Non-atomic update causes severe race conditions and data corruption\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to account for the ABA problem during top-pointer CAS operations, which can be mitigated via version counters or hazard pointers.",
+        "Using blocking synchronization primitives or locks inside a structure meant to be entirely lock-free and scalable."
+      ],
+      "best_practices": [
+        "Pair every lock-free structure access with a robust hazard pointer protection scheme to safely reclaim popped nodes.",
+        "Leverage memory ordering constraints (acquire-release semantics) carefully to balance synchronization overhead and execution speed."
+      ],
+      "when_to_use": "Use this when building low-latency real-time memory allocators, object pools, or task execution frameworks that require extreme multi-threaded throughput under LIFO constraints.",
+      "when_not_to_use": "Avoid using this when FIFO ordering is strictly required or when garbage collection and simpler mutex-backed structures provide sufficient performance.",
+      "interview_questions": [
+        {
+          "question": "How does a lock-free stack prevent the ABA problem during concurrent push and pop operations?",
+          "answer": "By incorporating hazard pointers or tagged pointers (combining a node address with a monotonically increasing version counter) so that CAS operations detect if the top pointer was modified and recycled."
+        },
+        {
+          "question": "Why are hazard pointers used instead of standard reference counting in lock-free memory reclamation?",
+          "answer": "Hazard pointers avoid the atomic RMW overhead and cache contention associated with updating global reference counts on every shared node access, especially under high core counts."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointer Memory Management",
+        "Lock-Free Bounded Queue",
+        "ABA Problem Mitigation Strategies"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-18T01:49:48.424041+00:00",
+      "run_number": 5981
     }
   ]
 }
