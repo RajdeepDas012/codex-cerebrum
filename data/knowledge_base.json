@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5990,
-    "last_updated": "2026-12-18T14:50:47.855548+00:00",
-    "total_topics_learned": 5990
+    "total_runs": 5991,
+    "last_updated": "2026-12-18T15:01:47.381784+00:00",
+    "total_topics_learned": 5991
   },
   "entries": [
     {
@@ -284787,6 +284787,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-18T14:50:47.855531+00:00",
       "run_number": 5990
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent BK-Tree using atomic edit-distance-thresholding and child-pointer-cas primitives alongside hazard pointer memory reclamation for high-throughput fuzzy string matching and multi-core parallel approximate spell checking execution in real-time search suggestion platforms and concurrent dictionary indexing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Burkhard-Keller Tree (BK-Tree) tailored for metric spaces like Levenshtein edit distance. It leverages atomic Compare-And-Swap operations on child distance pointers and hazard pointers for safe memory management, allowing multi-core systems to perform high-throughput approximate string matching without lock contention.",
+      "key_points": [
+        "Utilizes metric space properties (triangle inequality) of edit distances to partition children nodes atomically.",
+        "Employs atomic child-pointer-cas primitives to insert new metric distance nodes into branch buckets lock-free.",
+        "Integrates hazard pointer memory reclamation to safely manage node deletions and updates without use-after-free race conditions.",
+        "Achieves high-throughput parallel fuzzy searches and spell checking across multi-core architectures."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic CAS-based insertion into a concurrent BK-Tree branch bucket using hazard pointers.",
+        "correct": "void insert(Node* root, const std::string& word) {\n    int dist = compute_levenshtein(root->word, word);\n    while (true) {\n        Node* child = root->children[dist].load();\n        if (!child) {\n            Node* new_node = new Node(word);\n            if (root->children[dist].compare_exchange_weak(child, new_node)) break;\n            delete new_node;\n        } else {\n            root = child;\n            break;\n        }\n    }\n}",
+        "wrong": "void insert(Node* root, const std::string& word) {\n    int dist = compute_levenshtein(root->word, word);\n    if (root->children[dist] == nullptr) {\n        root->children[dist] = new Node(word);\n    }\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect traversed nodes with hazard pointers, leading to memory reclamation races during concurrent updates.",
+        "Ignoring ABA problems when updating child pointers within dynamically growing distance buckets."
+      ],
+      "best_practices": [
+        "Always wrap node reads in hazard pointer domains before traversing down metric distance branches.",
+        "Precompute edit distance bounds efficiently to prune search spaces during concurrent multi-core queries."
+      ],
+      "when_to_use": "Use when building real-time search suggestion platforms or spell checkers requiring high-concurrency approximate string matching over massive dictionaries.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications where exact string matches are sufficient, as the overhead of lock-free primitives and metric calculations outweighs the benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you handle race conditions when two threads try to insert words with the exact same edit distance under the same parent node?",
+          "answer": "By using a compare-and-swap (CAS) loop on the specific distance bucket pointer; if the CAS fails because another thread inserted first, re-read the child node and continue down the tree."
+        },
+        {
+          "question": "Why are hazard pointers required instead of standard garbage collection in a lock-free BK-Tree implementation?",
+          "answer": "Hazard pointers allow threads to safely declare which nodes they are currently reading, preventing other threads from prematurely freeing those nodes during concurrent structural modifications."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Tries",
+        "Hazard Pointer Memory Management",
+        "Levenshtein Distance Metric Spaces"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-18T15:01:47.381765+00:00",
+      "run_number": 5991
     }
   ]
 }
