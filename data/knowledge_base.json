@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5985,
-    "last_updated": "2026-12-18T08:06:24.052277+00:00",
-    "total_topics_learned": 5985
+    "total_runs": 5986,
+    "last_updated": "2026-12-18T08:16:35.741485+00:00",
+    "total_topics_learned": 5986
   },
   "entries": [
     {
@@ -284546,6 +284546,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-18T08:06:24.052258+00:00",
       "run_number": 5985
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic root-list-linking and rank-pointer-cas primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel task scheduling execution in real-time operating systems and concurrent graph algorithm engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design and implementation of a lock-free concurrent Binomial Heap utilizing atomic root-list-linking and hazard pointers for memory safety. It enables high-throughput priority queue merging and multi-core task scheduling without standard mutex overhead.",
+      "key_points": [
+        "Uses atomic compare-and-swap (CAS) primitives for root-list manipulation and rank updates.",
+        "Employs hazard pointers to prevent premature memory reclamation of concurrently accessed nodes.",
+        "Supports efficient meld (merge) operations required for advanced scheduling algorithms.",
+        "Ensures thread safety and progress guarantees under high contention multi-threaded workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node linking using CAS for lock-free root-list updates",
+        "correct": "bool link_roots(std::atomic<Node*>& root_list, Node* new_root) {\n    Node* old_head = root_list.load(std::memory_order_relaxed);\n    do {\n        new_root->next = old_head;\n    } while (!root_list.compare_exchange_weak(old_head, new_root, std::memory_order_release, std::memory_order_relaxed));\n    return true;\n}",
+        "wrong": "bool link_roots(Node*& root_list, Node* new_root) {\n    new_root->next = root_list;\n    root_list = new_root;\n}"
+      },
+      "common_mistakes": [
+        "Failing to use hazard pointers, leading to ABA problems or use-after-free bugs during concurrent merges.",
+        "Using sequential consistency everywhere, introducing unnecessary memory barrier overhead."
+      ],
+      "best_practices": [
+        "Protect all transient node references with thread-local hazard pointers before traversing child or sibling pointers.",
+        "Apply memory acquisition and release orderings precisely to balance performance and synchronization correctness."
+      ],
+      "when_to_use": "Use when multiple threads frequently merge priority queues and schedule tasks concurrently with strict lock-free requirements.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple scenarios where standard blocking mutexes provide sufficient throughput and simpler debugging.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem during concurrent root-list updates in a lock-free binomial heap?",
+          "answer": "Hazard pointers register a thread's intent to read a specific node pointer, blocking other threads from prematurely freeing or recycling that node until the reader unprotects it."
+        },
+        {
+          "question": "Why is atomic root-list linking more complex in a binomial heap than in a simple stack?",
+          "answer": "Because binomial heaps require structural consolidation (linking trees of equal rank) in addition to basic insertions, requiring multiple coordinated CAS operations on independent rank and child pointers."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bounded Stack",
+        "Hazard Pointer Memory Reclamation",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-18T08:16:35.741464+00:00",
+      "run_number": 5986
     }
   ]
 }
