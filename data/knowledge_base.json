@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5982,
-    "last_updated": "2026-12-18T02:00:06.379785+00:00",
-    "total_topics_learned": 5982
+    "total_runs": 5983,
+    "last_updated": "2026-12-18T02:10:27.027388+00:00",
+    "total_topics_learned": 5983
   },
   "entries": [
     {
@@ -284405,6 +284405,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-18T02:00:06.379767+00:00",
       "run_number": 5982
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Disjoint Set (Union-Find) using atomic parent-pointer-compression and rank-bounding CAS primitives alongside hazard pointer memory reclamation for high-throughput connected components computation and multi-core parallel equivalence relation querying execution in real-time network connectivity analysis platforms and concurrent graph processing engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Disjoint Set data structure utilizing atomic compare-and-swap (CAS) primitives for parent-pointer updates and rank management. It uses hazard pointers to ensure safe memory reclamation without traditional locks, enabling high-performance parallel connected components identification on multi-core systems.",
+      "key_points": [
+        "Utilizes atomic parent-pointer compression via CAS to achieve lock-free equivalence finding and path shortening.",
+        "Employs rank-bounding combined with atomic primitives to maintain tree flatness under concurrent union operations.",
+        "Integrates hazard pointers to safely manage node lifecycles and prevent use-after-free bugs during parallel memory reclamation.",
+        "Optimizes throughput for real-time network connectivity analysis and parallel graph processing engines without thread blocking."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic find operation with path compression using CAS loops",
+        "correct": "Node* find(Node* x, HazardPointerManager& hpm) {\n    Node* current = x;\n    while (true) {\n        HazardPointer hp = hpm.protect(current);\n        if (current->parent == current) {\n            hpm.clear();\n            return current;\n        }\n        Node* p = current->parent;\n        HazardPointer hp_parent = hpm.protect(p);\n        // Try compressing path atomically\n        if (current->parent.compare_exchange_weak(p, p->parent)) {\n            current = p;\n        } else {\n            current = current->parent;\n        }\n    }\n}",
+        "wrong": "Node* find(Node* x) {\n    if (x->parent == x) return x;\n    return x->parent = find(x->parent); // Non-atomic recursive update causes race conditions and memory corruption\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before reading pointers, leading to use-after-free conditions during concurrent unions.",
+        "Using non-atomic assignments for parent updates, which breaks thread safety and leads to infinite loops in path traversal."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection on both the child and parent nodes before executing any CAS operation.",
+        "Use bounded backoff strategies inside the CAS retry loops to reduce memory bus contention under high thread concurrency."
+      ],
+      "when_to_use": "Use when multiple threads concurrently query and update equivalence relations or compute connected components in massive graphs.",
+      "when_not_to_use": "Avoid when operations are strictly single-threaded, where standard sequential Union-Find with path compression is simpler and faster.",
+      "interview_questions": [
+        {
+          "question": "How do you handle path compression safely in a lock-free Disjoint Set without race conditions?",
+          "answer": "By using compare-and-swap (CAS) to update the parent pointer only if it hasn't changed since it was read, along with hazard pointers to protect nodes from being reclaimed mid-operation."
+        },
+        {
+          "question": "Why are standard locks inefficient for concurrent Disjoint Set implementations?",
+          "answer": "Locks cause thread contention and serialization bottlenecks during heavy parallel graph traversals and frequent union operations, whereas lock-free designs allow continuous progress across threads."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Lock-Free Memory Management",
+        "Concurrent Graph Algorithms and Parallel Connected Components",
+        "Lock-Free Skip-Lists and Atomic CAS Primitives"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-18T02:10:27.027367+00:00",
+      "run_number": 5983
     }
   ]
 }
