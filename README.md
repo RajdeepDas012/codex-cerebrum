@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5998** |
-| Last Updated | `2026-12-18T23:28:08.315881+00:00` |
-| Dataset Size | `5998 entries` |
+| Total Topics Learned | **5999** |
+| Last Updated | `2026-12-18T23:38:20.821346+00:00` |
+| Dataset Size | `5999 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4480 |
+| data-structures | 4481 |
 | algorithms | 387 |
 | crypto-blockchain | 238 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Fenwick Tree (Binary Indexed Tree) using atomic range-update-propagation and differential-array-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput range-update and point-query operations and multi-core parallel prefix sum execution in real-time streaming analytics platforms and concurrent statistical computing engines`
 - `Implementation of a lock-free thread-safe concurrent Suffix Tree using atomic edge-splitting and node-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput substring searching and multi-core parallel pattern matching execution in real-time genomic sequence analysis platforms and concurrent bioinformatics storage engines`
 - `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic cryptographic-hash-propagation and node-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput verifiable data integrity checks and multi-core parallel blockchain state validation execution in real-time distributed ledger platforms and concurrent cryptographic storage engines`
 - `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-value-cas primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel distinct counting execution in real-time big data analytics platforms and concurrent database streaming engines`
 - `Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-vector-updating and bit-setting CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate membership queries and multi-core parallel high-frequency filtering execution in real-time distributed caching platforms and concurrent database storage engines`
-- `Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-linking and node-rotation CAS primitives alongside hazard pointer memory reclamation for high-throughput balanced binary search tree operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent key-value storage engines`
 
 <!-- STATS_END -->
 
