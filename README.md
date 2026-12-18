@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **5981** |
-| Last Updated | `2026-12-18T01:49:48.424060+00:00` |
-| Dataset Size | `5981 entries` |
+| Total Topics Learned | **5982** |
+| Last Updated | `2026-12-18T02:00:06.379785+00:00` |
+| Dataset Size | `5982 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4465 |
+| data-structures | 4466 |
 | algorithms | 386 |
 | crypto-blockchain | 237 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Hash Map using atomic bucket-resizing and state-transition CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent key-value lookups and multi-core parallel dynamic record insertion execution in real-time distributed caching platforms and concurrent database storage engines`
 - `Implementation of a lock-free thread-safe concurrent Bounded Stack using atomic top-pointer-cas and node-recycling-descriptor primitives alongside hazard pointer memory reclamation for high-throughput LIFO data access and multi-core parallel resource pooling execution in real-time memory management platforms and concurrent task execution engines`
 - `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and tower-height-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered map operations and multi-core parallel sorted transaction execution in real-time in-memory key-value stores and concurrent database indexing engines`
 - `Implementation of a lock-free thread-safe concurrent Quadtree using atomic bounding-box-partitioning and node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel collision detection execution in real-time gaming engines and concurrent simulation platforms`
 - `Implementation of a lock-free thread-safe concurrent Radix Tree using atomic edge-splitting and node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel longest-prefix-match execution in real-time software-defined networking platforms and concurrent packet forwarding engines`
-- `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and heap-merging CAS primitives alongside hazard pointer memory reclamation for high-throughput merge-intensive priority queue operations and multi-core parallel event scheduling execution in real-time simulation platforms and concurrent task execution engines`
 
 <!-- STATS_END -->
 
