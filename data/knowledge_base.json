@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 5979,
-    "last_updated": "2026-12-18T01:29:22.311921+00:00",
-    "total_topics_learned": 5979
+    "total_runs": 5980,
+    "last_updated": "2026-12-18T01:39:36.574494+00:00",
+    "total_topics_learned": 5980
   },
   "entries": [
     {
@@ -284264,6 +284264,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-18T01:29:22.311901+00:00",
       "run_number": 5979
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-linking and tower-height-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered map operations and multi-core parallel sorted transaction execution in real-time in-memory key-value stores and concurrent database indexing engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip-list uses atomic primitives like Compare-And-Swap (CAS) and hazard pointers to manage multi-level probabilistic linked lists without traditional locks. It allows multiple threads to concurrently insert, delete, and search ordered key-value pairs, making it essential for high-throughput in-memory databases and sorted transaction engines.",
+      "key_points": [
+        "Utilizes atomic forward-pointer-linking and tower-height-descriptor CAS primitives to manipulate multi-level node pointers safely under concurrent access.",
+        "Employs hazard pointer memory reclamation to prevent the ABA problem and safe reclamation of deleted nodes without locking.",
+        "Provides probabilistic logarithmic search, insertion, and deletion times comparable to balanced trees while scaling across multiple cores.",
+        "Maintains consistency by logically marking nodes as deleted before physically unlinking them from all tower levels."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic CAS insertion of a new node level in a lock-free skip-list.",
+        "correct": "while (!node->forward[level].compare_exchange_weak(succ, new_node, std::memory_order_release, std::memory_order_relaxed)) { succ = node->forward[level].load(std::memory_order_relaxed); }",
+        "wrong": "node->forward[level] = new_node;"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during traversal, leading to use-after-free race conditions when another thread unlinks the node.",
+        "Forgetting to logically delete nodes before attempting physical pointer updates, which can cause inconsistent states visible to concurrent readers."
+      ],
+      "best_practices": [
+        "Always validate that the predecessor and successor nodes have not changed or been marked deleted before executing a CAS insertion or deletion.",
+        "Integrate hazard pointers or epoch-based reclamation systematically to safely defer deallocation until all concurrent traversals complete."
+      ],
+      "when_to_use": "Use when building high-performance in-memory key-value stores, concurrent sorted maps, or real-time indexing engines requiring high read and write concurrency.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory systems where the overhead of hazard pointers, atomic operations, and multi-level node towers outweighs throughput benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem when performing a CAS operation on a skip-list forward pointer?",
+          "answer": "By using hazard pointers or tagged pointers (version counters) combined with atomic operations to ensure a node's state hasn't changed midway through an operation."
+        },
+        {
+          "question": "Why is logical deletion required prior to physical deletion in a lock-free skip-list?",
+          "answer": "Logical deletion marks a node as dead using a special bit or flag so concurrent inserters and searchers know to bypass or help clean it up before physical pointer unlinking occurs."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bounded Queue",
+        "Hazard Pointer Memory Reclamation",
+        "Concurrent Hash Map"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-18T01:39:36.574474+00:00",
+      "run_number": 5980
     }
   ]
 }
