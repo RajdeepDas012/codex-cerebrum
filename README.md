@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **6014** |
-| Last Updated | `2026-12-19T11:13:28.184625+00:00` |
-| Dataset Size | `6014 entries` |
+| Total Topics Learned | **6015** |
+| Last Updated | `2026-12-19T11:23:39.942052+00:00` |
+| Dataset Size | `6015 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4495 |
+| data-structures | 4496 |
 | algorithms | 388 |
 | crypto-blockchain | 238 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Skip Graph using atomic peer-pointer-linking and routing-table-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed peer-to-peer lookups and multi-core parallel decentralized searching execution in real-time cloud storage platforms and concurrent distributed hash table engines`
 - `Implementation of a lock-free thread-safe concurrent Disjoint Set (Union-Find) using atomic parent-pointer-compression and rank-combining CAS primitives alongside hazard pointer memory reclamation for high-throughput connected components operations and multi-core parallel equivalence relation execution in real-time social network analysis platforms and concurrent graph clustering engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and priority-root-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel task scheduling execution in real-time operating systems and concurrent graph algorithm engines`
 - `Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and child-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput balanced search operations and multi-core parallel sorted index execution in real-time in-memory databases and concurrent storage engine architectures`
 - `Implementation of a lock-free thread-safe concurrent Skip List using atomic tower-height-adjustment and forward-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookups and multi-core parallel sorted range scan execution in real-time in-memory databases and concurrent key-value storage engines`
-- `Implementation of a lock-free thread-safe concurrent Segment Tree using atomic lazy-propagation-marking and node-range-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput range updates and multi-core parallel query execution in real-time financial trading platforms and concurrent analytics database engines`
 
 <!-- STATS_END -->
 
