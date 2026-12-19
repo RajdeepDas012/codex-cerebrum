@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6008,
-    "last_updated": "2026-12-19T05:21:33.122831+00:00",
-    "total_topics_learned": 6008
+    "total_runs": 6009,
+    "last_updated": "2026-12-19T05:31:44.492503+00:00",
+    "total_topics_learned": 6009
   },
   "entries": [
     {
@@ -285644,6 +285644,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T05:21:33.122810+00:00",
       "run_number": 6008
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Radix Tree using atomic prefix-bit-matching and child-node-allocation CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel longest prefix matching execution in real-time software-defined networking platforms and concurrent packet forwarding engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a non-blocking concurrent Radix Tree optimized for high-throughput IP routing. By utilizing atomic prefix-bit-matching, child-node allocation CAS operations, and hazard pointers, multiple threads can safely perform concurrent longest prefix matching and updates without global locking.",
+      "key_points": [
+        "Utilizes atomic prefix-bit-matching to navigate nodes based on variable-length bit sequences without holding locks.",
+        "Employs child-node-allocation CAS primitives to dynamically expand the trie structure under high concurrency.",
+        "Integrates hazard pointer memory reclamation to securely manage retired trie nodes in lock-free read-heavy environments.",
+        "Optimizes multi-core parallel execution for real-time software-defined networking (SDN) packet forwarding engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of a lock-free atomic node traversal for a radix tree.",
+        "correct": "struct RadixNode { std::atomic<RadixNode*> children[2]; uint32_t prefix; };\n\nbool insert_child(std::atomic<RadixNode*>& slot, RadixNode* expected, RadixNode* desired) {\n    return slot.compare_exchange_strong(expected, desired, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "RadixNode* insert_child(RadixNode* slot, RadixNode* desired) {\n    slot->children[0] = desired; // Not thread-safe, missing atomic CAS and memory ordering\n    return slot;\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle epoch-based or hazard-pointer memory reclamation, leading to use-after-free race conditions during structural tree modifications.",
+        "Ignoring memory order constraints (e.g., using sequentially consistent operations everywhere), which can severely degrade multi-core throughput."
+      ],
+      "best_practices": [
+        "Use acquire-release semantics around child-pointer CAS operations to ensure prefix bits are fully visible before node attachment.",
+        "Batch hazard pointer registrations when scanning deep routing paths to minimize synchronization overhead."
+      ],
+      "when_to_use": "Ideal for high-speed packet classification, IP routing tables, and real-time networking lookup workloads requiring lock-free concurrency.",
+      "when_not_to_use": "Avoid when keys are densely packed dense numeric integers without prefix-matching requirements, where flat arrays or hash maps are simpler.",
+      "interview_questions": [
+        {
+          "question": "How do you safely reclaim a node in a lock-free Radix Tree without causing use-after-free bugs during concurrent traversals?",
+          "answer": "By protecting traversed nodes with hazard pointers before reading their child pointers, ensuring the memory allocator only reclaims the node after all reading threads have unpinned it."
+        },
+        {
+          "question": "Why is CAS-based child node allocation preferred over fine-grained reader-writer locks in high-throughput SDN routing engines?",
+          "answer": "Fine-grained locks can suffer from convoy effects, thread contention, and priority inversion under heavy packet-burst scenarios, whereas lock-free CAS primitives allow progressive execution without blocking."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B+ Tree",
+        "Hazard Pointer Memory Management",
+        "Software-Defined Networking Packet Forwarding"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T05:31:44.492482+00:00",
+      "run_number": 6009
     }
   ]
 }
