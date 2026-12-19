@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6021,
-    "last_updated": "2026-12-19T16:36:08.343395+00:00",
-    "total_topics_learned": 6021
+    "total_runs": 6022,
+    "last_updated": "2026-12-19T19:38:57.303572+00:00",
+    "total_topics_learned": 6022
   },
   "entries": [
     {
@@ -286258,6 +286258,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T16:36:08.343377+00:00",
       "run_number": 6021
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Scapegoat Tree using atomic subtree-weight-balancing and partial-rebuilding CAS primitives alongside hazard pointer memory reclamation for high-throughput self-balancing binary search tree operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Scapegoat Tree, which achieves self-balancing without explicit node color or balance factor fields by periodically rebuilding unbalanced subtrees. It uses atomic CAS operations and hazard pointers to ensure thread safety and safe memory reclamation under heavy multi-core contention in real-time systems.",
+      "key_points": [
+        "Utilizes atomic subtree-weight-balancing and partial-rebuilding CAS primitives to guarantee structural modifications without global locks.",
+        "Employs hazard pointer memory reclamation to safely manage deleted nodes and reconstructed subtrees in a lock-free environment.",
+        "Maintains logarithmic height bounds through relaxed balance criteria, reducing the frequency of costly structural reorganizations.",
+        "Enables high-throughput parallel sorted map operations suitable for multi-core in-memory databases and concurrent storage engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node replacement via CAS for partial subtree rebuilding during a balancing check.",
+        "correct": "bool updateSubtree(std::atomic<Node*>& parentPtr, Node* expectedOld, Node* newSubtreeRoot) {\n    return parentPtr.compare_exchange_strong(expectedOld, newSubtreeRoot);\n}",
+        "wrong": "Node* current = parentPtr.load();\nif (isUnbalanced(current)) {\n    Node* rebuilt = rebuild(current);\n    parentPtr.store(rebuilt); // Not thread-safe, vulnerable to race conditions\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during partial rebuilding, leading to use-after-free errors when other threads traverse concurrent pointers.",
+        "Using non-atomic checks for weight-balancing criteria, which can result in inconsistent subtree depth metrics across competing threads."
+      ],
+      "best_practices": [
+        "Isolate subtree rebuilding operations into distinct phases using version counters or epoch-based mechanisms to minimize CAS retry contention.",
+        "Carefully tune the weight-balance alpha parameter to trade off search performance against the frequency of expensive partial rebuilding operations."
+      ],
+      "when_to_use": "Use when you require a self-balancing ordered map in a high-concurrency environment where traditional lock-based or rigidly balanced trees suffer from severe contention bottlenecks.",
+      "when_not_to_use": "Avoid in simple, single-threaded applications or memory-constrained embedded systems where the overhead of hazard pointers and partial rebuilding outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How does a Scapegoat Tree maintain its balance without storing explicit balance factors or colors in each node?",
+          "answer": "It tracks subtree sizes and heights during insertions and deletions, triggering a complete or partial rebuild of an unbalanced subtree (the scapegoat) when a depth-weight invariant is violated."
+        },
+        {
+          "question": "Why are hazard pointers essential when implementing a lock-free Scapegoat Tree?",
+          "answer": "Hazard pointers prevent other threads from freeing or modifying nodes that a thread is currently accessing or traversing during a concurrent search or subtree rebuild operation."
+        }
+      ],
+      "related_topics": [
+        "Lock-free AVL Trees",
+        "Hazard Pointer Memory Management",
+        "Lock-free Skip Lists"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T19:38:57.303552+00:00",
+      "run_number": 6022
     }
   ]
 }
