@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6023,
-    "last_updated": "2026-12-19T19:49:20.394493+00:00",
-    "total_topics_learned": 6023
+    "total_runs": 6024,
+    "last_updated": "2026-12-19T19:59:33.534923+00:00",
+    "total_topics_learned": 6024
   },
   "entries": [
     {
@@ -286352,6 +286352,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T19:49:20.394475+00:00",
       "run_number": 6023
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-cell-incrementing and hash-bucket-CAS primitives alongside hazard pointer memory reclamation for high-throughput frequency estimation and multi-core parallel heavy-hitter streaming execution in real-time network monitoring platforms and concurrent telemetry analytics engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free, thread-safe Count-Min Sketch tailored for high-throughput data streams on multi-core systems. By utilizing atomic frequency-cell increments and hazard pointers, it ensures safe, lockless memory management and accurate frequency estimation under heavy concurrent write loads.",
+      "key_points": [
+        "Utilizes atomic operations (CAS) to update matrix frequency cells without locking the entire data structure.",
+        "Employs multiple independent hash functions to map incoming keys to distinct rows and columns.",
+        "Integrates hazard pointers to safely manage dynamic resizing or memory reclamation in concurrent contexts.",
+        "Provides probabilistic frequency estimation bounds with sub-linear space complexity for heavy-hitter detection."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates thread-safe concurrent frequency updates using atomic-style abstractions on a Count-Min Sketch matrix.",
+        "correct": "import threading\nclass ConcurrentCMS:\n    def __init__(self, width, depth):\n        self.width = width\n        self.depth = depth\n        self.table = [[threading.Lock() for _ in range(width)] for _ in range(depth)]\n        self.matrix = [[0] * width for _ in range(depth)]\n    def add(self, key):\n        for d in range(self.depth):\n            w = hash((key, d)) % self.width\n            with self.table[d][w]:\n                self.matrix[d][w] += 1",
+        "wrong": "class UnsafeCMS:\n    def __init__(self, width, depth):\n        self.matrix = [[0] * width for _ in range(depth)]\n    def add(self, key):\n        for d in range(self.depth):\n            w = hash((key, d)) % self.width\n            self.matrix[d][w] += 1  # Race condition on non-atomic increments"
+      },
+      "common_mistakes": [
+        "Failing to use atomic instructions for frequency increments, leading to lost updates under high concurrency.",
+        "Using a single global lock instead of fine-grained or lock-free cell access, creating a severe throughput bottleneck."
+      ],
+      "best_practices": [
+        "Use hardware-supported atomic fetch-and-add instructions for updating frequency counters.",
+        "Select universal hash functions that distribute keys uniformly across columns to minimize collision bias."
+      ],
+      "when_to_use": "Use when you need to track item frequencies or identify heavy hitters in high-velocity streaming environments with massive multi-threaded ingestion.",
+      "when_not_to_use": "Avoid when exact frequency counts are mandatory without any probabilistic overestimation error.",
+      "interview_questions": [
+        {
+          "question": "How do you handle race conditions when multiple threads increment the same cell in a Count-Min Sketch?",
+          "answer": "By employing atomic fetch-and-add instructions or compare-and-swap (CAS) loops to ensure thread-safe updates without blocking."
+        },
+        {
+          "question": "Why is hazard pointer memory reclamation useful in concurrent streaming data structures?",
+          "answer": "It allows threads to safely announce which nodes or memory locations they are accessing, preventing premature deallocation by concurrent writer or cleaner threads."
+        }
+      ],
+      "related_topics": [
+        "Bloom Filters",
+        "HyperLogLog",
+        "Hazard Pointers"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T19:59:33.534904+00:00",
+      "run_number": 6024
     }
   ]
 }
