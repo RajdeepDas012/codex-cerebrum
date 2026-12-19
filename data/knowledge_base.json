@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6025,
-    "last_updated": "2026-12-19T20:09:45.750290+00:00",
-    "total_topics_learned": 6025
+    "total_runs": 6026,
+    "last_updated": "2026-12-19T20:19:57.563847+00:00",
+    "total_topics_learned": 6026
   },
   "entries": [
     {
@@ -286448,6 +286448,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T20:09:45.750270+00:00",
       "run_number": 6025
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-vector-setting and hash-collision-resolution CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate membership queries and multi-core parallel duplicate detection execution in real-time web crawling platforms and concurrent database filtering engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Bloom filter enables high-throughput, thread-safe approximate membership testing using atomic operations on a shared bit vector. By leveraging Compare-And-Swap (CAS) primitives and hazard pointers, multiple threads can safely insert elements and query existence without acquiring global locks, maximizing performance on multi-core systems.",
+      "key_points": [
+        "Utilizes atomic bit-vector updates to safely modify shared filter indices across multiple threads simultaneously.",
+        "Employs multiple hash functions to map incoming elements to specific bit positions with minimal collision rates.",
+        "Uses hazard pointers or epoch-based memory reclamation to safely manage underlying storage if dynamic resizing is supported.",
+        "Guarantees no false negatives while managing a bounded probability of false positives."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic bit-setting using fetch_or operations for thread-safe filter insertions.",
+        "correct": "#include <atomic>\n#include <vector>\n\nclass ConcurrentBloomFilter {\n    std::vector<std::atomic<uint64_t>> bits;\npublic:\n    explicit ConcurrentBloomFilter(size_t size) : bits((size + 63) / 64) {}\n    void insert(size_t hash_val) {\n        size_t idx = hash_val / 64;\n        size_t bit = hash_val % 64;\n        uint64_t mask = 1ULL << bit;\n        bits[idx].fetch_or(mask, std::memory_order_relaxed);\n    }\n};",
+        "wrong": "#include <vector>\n\nclass UnsafeBloomFilter {\n    std::vector<uint64_t> bits;\npublic:\n    void insert(size_t hash_val) {\n        size_t idx = hash_val / 64;\n        size_t bit = hash_val % 64;\n        bits[idx] |= (1ULL << bit); // Non-atomic read-modify-write causes data races\n    }\n};"
+      },
+      "common_mistakes": [
+        "Using non-atomic read-modify-write sequences (like read-then-write) on the shared bit array, leading to lost updates.",
+        "Failing to choose independent, uniformly distributed hash functions, which artificially inflates the false positive rate."
+      ],
+      "best_practices": [
+        "Use relaxed memory ordering for bit insertions when strict synchronization between bit-flips is unnecessary.",
+        "Size the bit vector appropriately relative to the expected number of insertions to keep the false positive rate within acceptable bounds."
+      ],
+      "when_to_use": "Use when high-concurrency approximate membership testing is required, such as in distributed caches, web crawlers, and database query optimization.",
+      "when_not_to_use": "Do not use when exact membership checking is strictly required or when false positives cannot be tolerated.",
+      "interview_questions": [
+        {
+          "question": "How do you safely set a bit in a shared concurrent Bloom filter without using mutual exclusion locks?",
+          "answer": "By utilizing atomic bitwise operations such as atomic fetch_or with relaxed memory ordering on the underlying word array."
+        },
+        {
+          "question": "What is the primary trade-off when increasing the number of hash functions in a Bloom filter?",
+          "answer": "More hash functions reduce the probability of false positives for a given size, but increase the rate at which bits are set, saturating the filter faster and increasing CPU overhead."
+        }
+      ],
+      "related_topics": [
+        "Count-Min Sketch",
+        "Lock-Free Hash Maps",
+        "Hazard Pointers"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T20:19:57.563829+00:00",
+      "run_number": 6026
     }
   ]
 }
