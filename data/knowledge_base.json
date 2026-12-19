@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6005,
-    "last_updated": "2026-12-19T04:50:49.095840+00:00",
-    "total_topics_learned": 6005
+    "total_runs": 6006,
+    "last_updated": "2026-12-19T05:01:07.484687+00:00",
+    "total_topics_learned": 6006
   },
   "entries": [
     {
@@ -285501,6 +285501,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T04:50:49.095819+00:00",
       "run_number": 6005
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and split-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput range queries and multi-core parallel sorted index execution in real-time in-memory databases and concurrent storage engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architectural design of a lock-free concurrent B+ Tree leveraging atomic compare-and-swap (CAS) primitives and split-descriptors to handle node modifications without global locking. By incorporating hazard pointers for memory reclamation, it safely manages concurrent deletions and insertions, ensuring high-throughput range scans for multi-core in-memory database systems.",
+      "key_points": [
+        "Utilizes atomic leaf-sibling-linking to ensure readers can traverse sibling pointers smoothly during node splits without blocking.",
+        "Employs split-descriptors to break down multi-step structural modifications into atomic, cooperative steps across threads.",
+        "Integrates hazard pointer memory reclamation to prevent premature deallocation of nodes actively accessed by concurrent threads.",
+        "Maximizes multi-core throughput for parallel sorted index lookups and range queries in modern high-performance storage engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic split-descriptor and hazard pointer protected node traversal in a concurrent B+ Tree.",
+        "correct": "struct SplitDescriptor { Node* old_node; Node* new_node; int split_key; std::atomic<bool> completed; };\n\nbool try_insert(Node* node, int key, HazardPointerManager& hpm) {\n    HazardPointer hp = hpm.protect(node);\n    if (node->is_stale()) { hpm.clear(hp); return false; }\n    // Perform atomic state verification and CAS execution\n    hpm.clear(hp);\n    return true;\n}",
+        "wrong": "bool try_insert(Node* node, int key) {\n    // Deleting or modifying a node without protecting it via hazard pointers leads to use-after-free bugs\n    delete node;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing sibling links, leading to severe use-after-free race conditions.",
+        "Using coarse-grained locks internally during node splitting operations, which destroys lock-free scalability guarantees."
+      ],
+      "best_practices": [
+        "Ensure cooperative helper threads can complete unfinished split operations if they encounter an active split-descriptor.",
+        "Batch hazard pointer retirements to minimize atomic overhead and reduce cache-line bouncing across multiple cores."
+      ],
+      "when_to_use": "When designing high-throughput, low-latency in-memory databases or storage engines that demand heavy concurrent range queries and sorted index modifications across numerous CPU cores.",
+      "when_not_to_use": "When workloads are strictly single-threaded, or when memory overhead constraints prohibit the tracking structures required by hazard pointers and split-descriptors.",
+      "interview_questions": [
+        {
+          "question": "How do split-descriptors help achieve lock-free progress in a concurrent B+ Tree?",
+          "answer": "Split-descriptors allow a thread to publish its intended structural modification atomically. If another thread encounters this descriptor mid-operation, it can cooperatively help complete the split before proceeding, avoiding blocking."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard reference counting in lock-free B+ Trees?",
+          "answer": "Hazard pointers avoid the heavy cache contention and atomic read-modify-write overhead associated with frequent reference count updates on shared tree nodes during traversal."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-link Tree",
+        "Hazard Pointer Memory Management",
+        "Concurrent Skip Lists"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T05:01:07.484663+00:00",
+      "run_number": 6006
     }
   ]
 }
