@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **6016** |
-| Last Updated | `2026-12-19T15:44:45.091901+00:00` |
-| Dataset Size | `6016 entries` |
+| Total Topics Learned | **6017** |
+| Last Updated | `2026-12-19T15:54:57.397734+00:00` |
+| Dataset Size | `6017 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4497 |
+| data-structures | 4498 |
 | algorithms | 388 |
 | crypto-blockchain | 238 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Binomial Heap using atomic binomial-tree-merging and root-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel shortest path execution in real-time network routing platforms and concurrent optimization engines`
 - `Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-rectangle-merging and node-split-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing operations and multi-core parallel geographical query execution in real-time mapping platforms and concurrent spatial database engines`
 - `Implementation of a lock-free thread-safe concurrent Skip Graph using atomic peer-pointer-linking and routing-table-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed peer-to-peer lookups and multi-core parallel decentralized searching execution in real-time cloud storage platforms and concurrent distributed hash table engines`
 - `Implementation of a lock-free thread-safe concurrent Disjoint Set (Union-Find) using atomic parent-pointer-compression and rank-combining CAS primitives alongside hazard pointer memory reclamation for high-throughput connected components operations and multi-core parallel equivalence relation execution in real-time social network analysis platforms and concurrent graph clustering engines`
 - `Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic null-path-length-updating and priority-root-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable priority queue operations and multi-core parallel task scheduling execution in real-time operating systems and concurrent graph algorithm engines`
-- `Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and child-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput balanced search operations and multi-core parallel sorted index execution in real-time in-memory databases and concurrent storage engine architectures`
 
 <!-- STATS_END -->
 
