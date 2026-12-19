@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6010,
-    "last_updated": "2026-12-19T10:32:39.671570+00:00",
-    "total_topics_learned": 6010
+    "total_runs": 6011,
+    "last_updated": "2026-12-19T10:42:52.151769+00:00",
+    "total_topics_learned": 6011
   },
   "entries": [
     {
@@ -285738,6 +285738,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-19T10:32:39.671549+00:00",
       "run_number": 6010
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip List using atomic tower-height-adjustment and forward-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookups and multi-core parallel sorted range scan execution in real-time in-memory databases and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the construction of a lock-free concurrent Skip List using atomic forward-pointer compare-and-swap (CAS) operations and hazard pointer memory management. It enables high-throughput ordered key-value lookups and parallel sorted range scans without lock contention.",
+      "key_points": [
+        "Utilizes atomic pointer updates for inserting and deleting nodes across multiple probabilistic forward-pointer levels.",
+        "Employs hazard pointers to safely reclaim memory of deleted nodes without triggering use-after-free race conditions.",
+        "Maintains probabilistic balance via tower-height adjustment algorithms under multi-threaded concurrency.",
+        "Provides lock-free progress guarantees (at least lock-free or obstruction-free) for multi-core read and write workflows."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic CAS loop for inserting a new node level in a lock-free skip list",
+        "correct": "bool insert_level(Node* curr, Node* next, Node* new_node, int level) {\n    new_node->forward[level].store(next, std::memory_order_relaxed);\n    return curr->forward[level].compare_exchange_strong(next, new_node, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool insert_level_wrong(Node* curr, Node* next, Node* new_node, int level) {\n    curr->forward[level] = new_node;\n    new_node->forward[level] = next;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed nodes with hazard pointers, leading to premature memory deallocation and segmentation faults.",
+        "Updating skip list levels from top to bottom instead of bottom to top, breaking the structural invariants required for lock-free traversal."
+      ],
+      "best_practices": [
+        "Always link lower levels of a node before upper levels to ensure traversals safely fall back to lower lanes if concurrent insertions occur.",
+        "Reuse hazard pointer slots efficiently within thread-local storage to minimize overhead during high-frequency index scans."
+      ],
+      "when_to_use": "Use when you need high-throughput ordered key-value access with heavy multi-threaded contention where traditional lock-based skip lists or trees become bottlenecks.",
+      "when_not_to_use": "Avoid when memory footprint is extremely constrained, as skip lists require extra pointer overhead per node compared to packed arrays or flat structures.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent memory reclamation races when a thread deletes a node from a lock-free skip list while another thread is traversing through it?",
+          "answer": "By using hazard pointers to register the node currently being accessed in thread-local protected records, ensuring memory is only freed after all traversing threads release their hazard references."
+        },
+        {
+          "question": "Why must insertions in a concurrent lock-free skip list update forward pointers from the bottom level up?",
+          "answer": "Because bottom-up linking ensures that any node reachable at a higher level is already fully integrated and validly reachable at all lower levels during concurrent traversals."
+        }
+      ],
+      "related_topics": [
+        "Concurrent B+ Tree",
+        "Hazard Pointer Memory Reclamation",
+        "Lock-Free Concurrent Hash Map"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T10:42:52.151747+00:00",
+      "run_number": 6011
     }
   ]
 }
