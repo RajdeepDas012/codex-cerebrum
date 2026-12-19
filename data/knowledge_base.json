@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6024,
-    "last_updated": "2026-12-19T19:59:33.534923+00:00",
-    "total_topics_learned": 6024
+    "total_runs": 6025,
+    "last_updated": "2026-12-19T20:09:45.750290+00:00",
+    "total_topics_learned": 6025
   },
   "entries": [
     {
@@ -286399,6 +286399,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T19:59:33.534904+00:00",
       "run_number": 6024
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Treap using atomic randomized-priority-balancing and rotation-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized binary search tree operations and multi-core parallel sorted map execution in real-time in-memory databases and concurrent key-value storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Treap combines a binary search tree ordered by keys with a heap ordered by randomized priorities, maintaining balance probabilistically. Implementing it lock-free requires utilizing atomic compare-and-swap (CAS) primitives, rotation descriptors, and hazard pointers to ensure safe memory reclamation and high-throughput execution across multi-core systems.",
+      "key_points": [
+        "Uses randomized priorities to maintain expected logarithmic height without explicit complex rebalancing algorithms like AVL or Red-Black trees.",
+        "Employs atomic CAS primitives to modify tree pointers and handle node insertions and deletions without acquiring global or fine-grained locks.",
+        "Utilizes rotation descriptors to break down complex multi-step tree rotations into single atomic steps visible to competing threads.",
+        "Integrates hazard pointers for safe memory management, preventing premature reclamation of nodes actively traversed by concurrent threads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic CAS loop structure used for updating treap node pointers safely in a concurrent environment.",
+        "correct": "bool update_child(std::atomic<Node*>& parent_ptr, Node* expected, Node* desired) {\n    return parent_ptr.compare_exchange_weak(expected, desired, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "Node* current = parent_ptr.load();\nparent_ptr.store(new_node); // Not thread-safe, vulnerable to race conditions and lost updates."
+      },
+      "common_mistakes": [
+        "Failing to handle intermediate states introduced by concurrent updates, leading to broken tree invariants.",
+        "Neglecting proper memory reclamation strategies, which results in severe memory leaks or use-after-free bugs.",
+        "Using sequential random number generators across multiple threads without proper thread-local isolation or atomic state management."
+      ],
+      "best_practices": [
+        "Leverage thread-local random number generators to assign randomized priorities to newly inserted nodes efficiently.",
+        "Employ hazard pointers or epoch-based memory reclamation to safely free detached nodes during concurrent deletions and rotations.",
+        "Design rotation descriptors to expose intermediate tree states so helper threads can complete interrupted operations."
+      ],
+      "when_to_use": "Use when building high-throughput, multi-core in-memory sorted maps or databases that experience heavy concurrent read and write workloads requiring probabilistic balance.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the immense complexity of lock-free atomics and hazard pointers introduces unnecessary overhead.",
+      "interview_questions": [
+        {
+          "question": "How do randomized priorities in a Treap help maintain balance compared to deterministic self-balancing trees?",
+          "answer": "Randomized priorities ensure that the expected height of the tree remains logarithmic based on the subset of inserted keys, avoiding the need for complex, heavy deterministic restructuring rules during updates."
+        },
+        {
+          "question": "Why are rotation descriptors necessary when implementing a lock-free Treap?",
+          "answer": "Rotation descriptors store the state of an ongoing rotation operation, allowing competing threads to detect intermediate states and assist in completing the operation before proceeding with their own modifications."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip Lists",
+        "Hazard Pointers",
+        "Lock-free Binary Search Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-19T20:09:45.750270+00:00",
+      "run_number": 6025
     }
   ]
 }
