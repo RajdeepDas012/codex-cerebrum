@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6059,
-    "last_updated": "2026-12-20T23:25:01.130166+00:00",
-    "total_topics_learned": 6059
+    "total_runs": 6060,
+    "last_updated": "2026-12-20T23:35:13.454257+00:00",
+    "total_topics_learned": 6060
   },
   "entries": [
     {
@@ -288072,6 +288072,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-20T23:25:01.130146+00:00",
       "run_number": 6059
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent HNSW (Hierarchical Navigable Small World) graph using atomic layer-routing and neighbor-list-pruning CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate nearest neighbor searches and multi-core parallel high-dimensional vector index execution in real-time similarity search platforms and concurrent vector database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the engineering of a lock-free, concurrent Hierarchical Navigable Small World (HNSW) graph optimized for multi-core vector indexing. It utilizes atomic operations like compare-and-swap (CAS) for layer routing and neighbor pruning, combined with hazard pointers to guarantee safe memory reclamation without global locking.",
+      "key_points": [
+        "Uses multi-layered skip-list-like hierarchy to achieve logarithmic search scaling for high-dimensional vectors.",
+        "Employs atomic CAS primitives to safely insert new nodes and update multi-layered neighbor lists concurrently.",
+        "Integrates hazard pointers to protect nodes during traversal and prevent premature deallocation by concurrent threads.",
+        "Implements pruning strategies concurrently to maintain small-world graph properties under heavy write workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic connection updates in an HNSW graph layer using hazard pointers",
+        "correct": "void update_neighbors_lockfree(HNSWNode* node, int level, const std::vector<HNSWNode*>& new_neighbors, HazardPointerRegistry& hp) {\n    HazardPointerGuard guard = hp.protect(node);\n    while (true) {\n        auto current_list = node->get_neighbors_atomic(level);\n        auto pruned_list = prune_heuristically(current_list, new_neighbors);\n        if (node->cas_neighbors(level, current_list, pruned_list)) break;\n    }\n}",
+        "wrong": "void update_neighbors_unsafe(HNSWNode* node, int level, const std::vector<HNSWNode*>& new_neighbors) {\n    node->neighbors[level] = new_neighbors; // Missing synchronization, leads to race conditions and dangling pointers\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during traversals, leading to use-after-free bugs when concurrent threads delete nodes.",
+        "Unbounded growth of neighbor lists without proper heuristic pruning, degrading the logarithmic search complexity."
+      ],
+      "best_practices": [
+        "Batch hazard pointer acquisitions where possible to reduce synchronization overhead during deep multi-layer graph routing.",
+        "Employ exponential backoff strategies inside retry loops for CAS-heavy neighbor list updates to mitigate cache contention on multi-core sockets."
+      ],
+      "when_to_use": "Ideal for high-throughput vector database engines requiring real-time approximate nearest neighbor (ANN) searches under intense concurrent read and write operations.",
+      "when_not_to_use": "Avoid in memory-constrained environments or applications requiring 100% exact nearest neighbor recall where simpler exact index structures suffice.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent node deletion in a lock-free HNSW graph?",
+          "answer": "Hazard pointers allow a reading thread to publish a reference to a node it is currently traversing, signaling concurrent delete threads to defer actual memory reclamation until the hazard pointer is cleared."
+        },
+        {
+          "question": "Why is neighbor pruning critical when inserting a new vector into an HNSW graph concurrently?",
+          "answer": "Pruning ensures that the degree of each node remains bounded, preserving the small-world properties required for logarithmic search complexity and preventing memory bloat."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Skip Lists",
+        "Hazard Pointers and Memory Management",
+        "Approximate Nearest Neighbor Search Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-20T23:35:13.454239+00:00",
+      "run_number": 6060
     }
   ]
 }
