@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6036,
-    "last_updated": "2026-12-20T02:05:20.664480+00:00",
-    "total_topics_learned": 6036
+    "total_runs": 6037,
+    "last_updated": "2026-12-20T02:15:33.742513+00:00",
+    "total_topics_learned": 6037
   },
   "entries": [
     {
@@ -286974,6 +286974,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-20T02:05:20.664461+00:00",
       "run_number": 6036
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and split-coordination CAS primitives alongside hazard pointer memory reclamation for high-throughput range scans and multi-core parallel ordered index execution in real-time transactional database systems and concurrent storage engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent B+ Tree utilizing atomic operations for node splitting and leaf linking, combined with hazard pointers for safe memory management. This architecture enables high-throughput multi-core range scans and indexed lookups without mutual exclusion bottlenecks.",
+      "key_points": [
+        "Utilizes atomic leaf-sibling-linking to maintain traversal paths during concurrent structural modifications.",
+        "Employs split-coordination CAS primitives to safely handle node overflow and propagation without blocking readers.",
+        "Integrates hazard pointer memory reclamation to prevent the ABA problem and safe reclamation of deleted nodes.",
+        "Optimizes performance for high-throughput range scans and parallel ordered index execution in transactional databases."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic hazard pointer protection during concurrent B+ Tree node traversal",
+        "correct": "Node* find_leaf(Key key, HazardPointer& hp) {\n    Node* current;\n    do {\n        current = root.load();\n        hp.protect(current);\n    } while (root.load() != current);\n    return current;\n}",
+        "wrong": "Node* find_leaf(Key key) {\n    return root.load(); // Lacks hazard pointer protection, risking use-after-free\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate nodes with hazard pointers during concurrent tree restructuring.",
+        "Improper ordering of atomic updates during leaf-sibling-linking leading to lost range scan paths."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection before dereferencing any shared tree node pointer.",
+        "Ensure node split coordination uses explicit state descriptors to handle interrupted or delayed CAS operations safely."
+      ],
+      "when_to_use": "Use when building high-performance transactional database storage engines that require intense concurrent range queries and low-latency multi-core index updates.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the immense complexity of lock-free memory management outweighs performance gains.",
+      "interview_questions": [
+        {
+          "question": "How do atomic leaf-sibling links help maintain lock-free range scans during concurrent node splits?",
+          "answer": "They provide alternative traversal paths for scanner threads when a node is split concurrently, preventing readers from missing keys without acquiring locks."
+        },
+        {
+          "question": "Why are hazard pointers essential when implementing a concurrent lock-free B+ Tree?",
+          "answer": "They safely manage dynamic memory reclamation by ensuring threads do not free nodes currently being traversed by other concurrent reader or writer threads."
+        }
+      ],
+      "related_topics": [
+        "Lock-free skip lists",
+        "Hazard pointer memory management",
+        "Concurrent B-trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-20T02:15:33.742495+00:00",
+      "run_number": 6037
     }
   ]
 }
