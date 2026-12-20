@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6048,
-    "last_updated": "2026-12-20T14:33:55.774379+00:00",
-    "total_topics_learned": 6048
+    "total_runs": 6049,
+    "last_updated": "2026-12-20T14:44:11.553695+00:00",
+    "total_topics_learned": 6049
   },
   "entries": [
     {
@@ -287549,6 +287549,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-20T14:33:55.774362+00:00",
       "run_number": 6048
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip Graph using atomic peer-pointer-routing and neighbor-list-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed searching and multi-core parallel decentralized routing execution in real-time peer-to-peer networks and concurrent distributed hash table architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Skip Graph, utilizing atomic CAS primitives for peer pointer routing and neighbor list splicing, combined with hazard pointers for safe memory management. This architecture enables high-throughput decentralized searching and multi-core parallel routing without lock contention, ideal for real-time P2P systems and distributed hash tables.",
+      "key_points": [
+        "Utilizes atomic peer-pointer-routing and neighbor-list-splicing compare-and-swap (CAS) operations to avoid explicit locks during concurrent modifications.",
+        "Employs hazard pointers for safe, lock-free memory reclamation, preventing use-after-free bugs when nodes are spliced out of multi-level skip lists.",
+        "Maintains structural invariants across multiple logarithmic search levels simultaneously accessed by multiple threads.",
+        "Delivers high-throughput decentralized lookup performance critical for concurrent distributed hash tables and peer-to-peer overlays."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node insertion using CAS primitives for neighbor list splicing in a concurrent Skip Graph",
+        "correct": "bool insert_node_cas(SkipNode* head, SkipNode* new_node, int level) {\n    while (true) {\n        SkipNode* pred = find_predecessor(head, new_node->key, level);\n        SkipNode* succ = pred->next[level].load(std::memory_order_relaxed);\n        new_node->next[level].store(succ, std::memory_order_relaxed);\n        if (pred->next[level].compare_exchange_weak(succ, new_node, std::memory_order_release, std::memory_order_relaxed)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool insert_node_unsafe(SkipNode* head, SkipNode* new_node, int level) {\n    SkipNode* pred = find_predecessor(head, new_node->key, level);\n    new_node->next[level] = pred->next[level];\n    pred->next[level] = new_node;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted nodes with hazard pointers, leading to race conditions and memory corruption.",
+        "Incorrectly ordering atomic memory fences during multi-level pointer updates, resulting in inconsistent search paths."
+      ],
+      "best_practices": [
+        "Always register active traversal pointers with the hazard pointer subsystem prior to reading neighbor references.",
+        "Use relaxed memory ordering for non-dependent reads, but ensure acquire-release semantics on all CAS pointer updates."
+      ],
+      "when_to_use": "Use when building high-concurrency distributed hash tables or peer-to-peer network layers requiring lock-free, multi-level decentralized lookups.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple memory-constrained applications where standard locks or simpler skip-list structures suffice.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers ensure safe memory reclamation during lock-free node deletion in a Skip Graph?",
+          "answer": "Hazard pointers allow threads to publish references to nodes they are currently accessing, blocking physical memory deallocation until no active thread holds a reference to that node."
+        },
+        {
+          "question": "Why are atomic CAS primitives necessary for peer-pointer-routing instead of standard mutex locks?",
+          "answer": "Mutex locks introduce thread contention, convoying, and priority inversion, whereas atomic CAS primitives allow multiple threads to make progress concurrently without blocking."
+        }
+      ],
+      "related_topics": [
+        "lock-free skip lists",
+        "hazard pointer memory reclamation",
+        "distributed hash table routing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-20T14:44:11.553678+00:00",
+      "run_number": 6049
     }
   ]
 }
