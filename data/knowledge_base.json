@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6033,
-    "last_updated": "2026-12-19T23:43:46.252634+00:00",
-    "total_topics_learned": 6033
+    "total_runs": 6034,
+    "last_updated": "2026-12-20T01:44:55.184171+00:00",
+    "total_topics_learned": 6034
   },
   "entries": [
     {
@@ -286829,6 +286829,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-19T23:43:46.252613+00:00",
       "run_number": 6033
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-fingerprint-swapping and kick-out-path CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate membership queries and multi-core parallel high-density storage execution in real-time distributed caching platforms and concurrent database storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Cuckoo Filter that supports high-throughput approximate membership tests and item deletion. It utilizes atomic compare-and-swap (CAS) operations for bucket fingerprint swapping and kick-out paths, combined with hazard pointers to guarantee safe memory reclamation across multi-core systems.",
+      "key_points": [
+        "Utilizes atomic CAS primitives to swap bucket fingerprints and manage concurrent kick-out paths without locking.",
+        "Employs hazard pointers to track thread access and safely reclaim memory during fingerprint displacement and table resizing.",
+        "Provides efficient approximate membership queries with support for item deletion, unlike traditional Bloom filters.",
+        "Optimizes multi-core parallel execution in distributed caching and database storage engines with high-density data storage."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic fingerprint insertion with bucket swapping using CAS operations.",
+        "correct": "bool insert(uint64_t key) {\n    fingerprint_t fp = get_fingerprint(key);\n    size_t i1 = get_index(key);\n    size_t i2 = i1 ^ get_hash(fp);\n    if (try_add_to_bucket(i1, fp) || try_add_to_bucket(i2, fp)) return true;\n    return kick_out_and_insert(i1, fp);\n}",
+        "wrong": "bool insert(uint64_t key) {\n    std::lock_guard<std::mutex> lock(mtx);\n    // Unsynchronized bucket modifications without hazard pointers\n    buckets[i1].add(fp);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect displaced fingerprints during kick-out chains with hazard pointers, causing use-after-free bugs.",
+        "Using global locks for bucket re-indexing and displacement paths, reducing multi-core throughput."
+      ],
+      "best_practices": [
+        "Limit maximum kick-out loop iterations to prevent infinite loops when the filter approaches capacity.",
+        "Pre-allocate and align bucket memory to cache lines to maximize concurrency and reduce cache contention."
+      ],
+      "when_to_use": "Use when high-throughput approximate set membership queries with dynamic deletions are required in multi-core distributed caches.",
+      "when_not_to_use": "Avoid when absolute zero false positives are mandatory or when insertion failure handling for full filters cannot be tolerated.",
+      "interview_questions": [
+        {
+          "question": "How does a Cuckoo Filter differ from a Bloom filter regarding deletions?",
+          "answer": "Cuckoo filters store fingerprints that can be explicitly located and removed from buckets, whereas standard Bloom filters cannot support deletions without introducing false negatives."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free Cuckoo Filter?",
+          "answer": "Hazard pointers allow threads to safely announce which buckets and fingerprints they are currently inspecting, preventing other threads from reclaiming or displacing memory out from under them during atomic operations."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bloom Filters",
+        "Concurrent Hash Tables",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-20T01:44:55.184152+00:00",
+      "run_number": 6034
     }
   ]
 }
