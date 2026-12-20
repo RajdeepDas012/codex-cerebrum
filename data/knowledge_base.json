@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6046,
-    "last_updated": "2026-12-20T14:13:16.948665+00:00",
-    "total_topics_learned": 6046
+    "total_runs": 6047,
+    "last_updated": "2026-12-20T14:23:37.117821+00:00",
+    "total_topics_learned": 6047
   },
   "entries": [
     {
@@ -287453,6 +287453,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-20T14:13:16.948648+00:00",
       "run_number": 6046
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LSM-Tree (Log-Structured Merge-Tree) using atomic memtable-swapping and compaction-descriptor CAS primitives alongside hazard pointer memory reclamation for high-throughput write-heavy key-value storage and multi-core parallel SSTable flushing execution in real-time transactional database systems and concurrent storage engine architectures",
+      "category": "databases",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "An architectural blueprint for a lock-free Log-Structured Merge-Tree leveraging atomic compare-and-swap operations for memtable rotation and compaction management without blocking worker threads. It guarantees high write throughput and safe memory reclamation via hazard pointers during concurrent SSTable flushing and background consolidation.",
+      "key_points": [
+        "Utilizes atomic pointer swapping to instantly transition an active mutable memtable into an immutable memtable pending disk flush.",
+        "Employs compare-and-swap (CAS) primitives on compaction descriptors to orchestrate safe multi-threaded background level merging without global locking.",
+        "Integrates hazard pointers to track threads actively reading from memtables or SSTable index nodes, preventing premature memory deallocation.",
+        "Maximizes write-heavy throughput by converting random disk I/O workloads into sequential append-only operations paired with concurrent flush pipelines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic memtable swapping using atomic reference exchange in a lock-free concurrent LSM-Tree.",
+        "correct": "class ConcurrentLSMTree {\n    std::atomic<MemTable*> active_memtable;\n    std::atomic<MemTable*> immutable_memtable;\npublic:\n    void put(const std::string& key, const std::string& value) {\n        MemTable* current = active_memtable.load(std::memory_order_acquire);\n        while (!current->try_insert(key, value)) {\n            // Memtable is full; attempt to swap out for a new one\n            MemTable* new_mem = new MemTable();\n            MemTable* expected = current;\n            if (active_memtable.compare_exchange_strong(expected, new_mem, std::memory_order_release, std::memory_order_relaxed)) {\n                immutable_memtable.store(expected, std::memory_order_release);\n                current = new_mem;\n            } else {\n                delete new_mem;\n                current = active_memtable.load(std::memory_order_acquire);\n            }\n        }\n    }\n};",
+        "wrong": "class ConcurrentLSMTree {\n    std::mutex mtx;\n    MemTable* active_memtable;\npublic:\n    void put(const std::string& key, const std::string& value) {\n        std::lock_guard<std::mutex> lock(mtx); // Using locks instead of lock-free CAS primitives\n        active_memtable->insert(key, value);\n    }\n};"
+      },
+      "common_mistakes": [
+        "Failing to account for the ABA problem when updating compaction descriptors or level pointers via naive CAS instructions.",
+        "Releasing immutable memtable memory immediately after flushing without waiting for hazard pointer grace periods, leading to use-after-free bugs.",
+        "Neglecting memory ordering semantics (using sequentially consistent barriers everywhere), which severely degrades multi-core scalability."
+      ],
+      "best_practices": [
+        "Pair atomic pointer exchanges with robust epoch-based or hazard pointer reclamation schemes to safely tear down flushed memtables.",
+        "Design compaction descriptors as immutable versioned structures replaced atomically via CAS rather than mutating existing state in place.",
+        "Partition thread workloads across multiple immutable memtable flush queues to reduce CAS contention on hot write paths."
+      ],
+      "when_to_use": "Ideal for write-heavy key-value stores, real-time analytics engines, and transactional databases requiring predictable low-latency inserts and high throughput.",
+      "when_not_to_use": "Inappropriate for read-heavy workloads with strict point-lookup latency requirements where tiered merging causes significant read amplification.",
+      "interview_questions": [
+        {
+          "question": "How do you safely swap an active memtable with an immutable one in a lock-free LSM-Tree without losing concurrent writes?",
+          "answer": "By using a compare-and-swap (CAS) loop on the active memtable pointer; if a thread attempts to write to a full memtable, it instantiates a new memtable and attempts to swap it, pushing the old one to the immutable slot."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing background compaction in a concurrent storage engine?",
+          "answer": "They protect reader threads traversing older SSTables or memtables from accessing memory that has been freed or replaced by a concurrent background compaction or flush thread."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Lock-Free Skip Lists",
+        "SSTable Compaction Strategies"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-20T14:23:37.117804+00:00",
+      "run_number": 6047
     }
   ]
 }
