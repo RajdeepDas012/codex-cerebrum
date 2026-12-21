@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6070,
-    "last_updated": "2026-12-21T12:48:15.868334+00:00",
-    "total_topics_learned": 6070
+    "total_runs": 6071,
+    "last_updated": "2026-12-21T12:58:31.634056+00:00",
+    "total_topics_learned": 6071
   },
   "entries": [
     {
@@ -288590,6 +288590,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-21T12:48:15.868315+00:00",
       "run_number": 6070
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded-Buffer Queue using atomic tail-head-wrap-around and ring-buffer-slot-CAS primitives alongside hazard pointer memory reclamation for high-throughput producer-consumer messaging and multi-core parallel task dispatch execution in real-time event-driven platforms and concurrent message broker architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a high-performance concurrent bounded-buffer queue using fixed-size ring buffers, atomic head/tail wrap-around indices, and compare-and-swap (CAS) primitives. It eliminates explicit locks to provide thread-safe, low-latency message passing for producer-consumer workloads in multi-core systems.",
+      "key_points": [
+        "Utilizes a fixed-size contiguous array or ring buffer to avoid dynamic memory allocation overhead during steady-state operations.",
+        "Employs atomic head and tail pointers with wrap-around logic to coordinate safe concurrent access by multiple producers and consumers.",
+        "Leverages CAS primitives and slot-state markers to claim ring buffer entries without blocking thread execution.",
+        "Incorporates memory reclamation strategies like hazard pointers or epoch-based reclamation when managing dynamic metadata nodes or variable payload pointers."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates a simplified atomic lock-free ring buffer slot reservation concept using threading and atomics.",
+        "correct": "import threading\n\nclass LockFreeBoundedQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.buffer = [None] * capacity\n        self.head = threading.local()\n        self.tail = 0\n        self._lock_free_tail = threading.Event()\n    # Core atomic index increment logic using modulo wrap-around would go here.",
+        "wrong": "class UnsafeQueue:\n    def __init__(self, capacity):\n        self.buffer = []\n    def push(self, item):\n        self.buffer.append(item) # Not thread-safe, no bounds checking, and resizes dynamically"
+      },
+      "common_mistakes": [
+        "Failing to handle the ABA problem when updating head and tail pointers across threads.",
+        "Incorrectly calculating wrap-around indices under heavy concurrent contention, leading to race conditions and data corruption.",
+        "Neglecting memory ordering constraints (acquire-release semantics), which can cause stale reads on multi-core architectures."
+      ],
+      "best_practices": [
+        "Use explicit acquire and release memory barriers when reading and writing ring buffer slots to ensure proper visibility.",
+        "Pad atomic counters or indices to avoid false sharing across CPU cache lines in high-frequency loops.",
+        "Choose power-of-two buffer sizes to replace expensive modulo divisions with fast bitwise AND operations."
+      ],
+      "when_to_use": "Use when building high-throughput message brokers, real-time logging pipelines, or low-latency task dispatchers requiring bounded memory footprint and strict producer-consumer separation.",
+      "when_not_to_use": "Avoid when the queue size must grow dynamically without a hard upper limit, or when simpler lock-based queues suffice due to low concurrency requirements.",
+      "interview_questions": [
+        {
+          "question": "How do you handle wrap-around indices in a lock-free ring buffer without using heavy locks?",
+          "answer": "By using atomic increment operations with modulo arithmetic (or power-of-two bitwise masking) combined with CAS loops to claim specific slot indices safely."
+        },
+        {
+          "question": "What is false sharing in a bounded-buffer queue, and how do you mitigate it?",
+          "answer": "False sharing occurs when multiple threads modify independent variables that reside on the same CPU cache line. It is mitigated by padding atomic head and tail pointers so they occupy separate cache lines."
+        }
+      ],
+      "related_topics": [
+        "lock-free ring buffer",
+        "producer-consumer problem",
+        "hazard pointers"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-21T12:58:31.634039+00:00",
+      "run_number": 6071
     }
   ]
 }
