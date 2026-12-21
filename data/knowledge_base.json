@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6072,
-    "last_updated": "2026-12-21T13:08:49.131571+00:00",
-    "total_topics_learned": 6072
+    "total_runs": 6073,
+    "last_updated": "2026-12-21T13:19:07.095707+00:00",
+    "total_topics_learned": 6073
   },
   "entries": [
     {
@@ -288686,6 +288686,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-21T13:08:49.131550+00:00",
       "run_number": 6072
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip List using atomic forward-pointer-splicing and tower-level-cas primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookup and multi-core parallel sorted range query execution in real-time in-memory database systems and concurrent transactional caching engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Skip List leverages atomic pointer-splicing and tower-level CAS operations to maintain probabilistic multi-level linked hierarchies without mutual exclusion locks. It uses hazard pointers for safe memory reclamation, enabling high-throughput sorted key-value access and parallel range queries in multi-threaded environments.",
+      "key_points": [
+        "Utilizes probabilistic multi-level tower structures to achieve O(log n) expected time complexity for search, insertion, and deletion operations.",
+        "Employs atomic forward-pointer-splicing and CAS primitives to modify node linkages safely without blocking concurrent threads.",
+        "Integrates hazard pointer memory reclamation to prevent premature deallocation of nodes actively traversed by competing threads.",
+        "Optimizes multi-core parallel sorted range queries by allowing seamless lock-free traversal across bottom-level data nodes."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual node structure and atomic tower-level pointer swapping for a lock-free skip list node insertion.",
+        "correct": "struct Node {\n    int key;\n    std::atomic<Node*> next[MAX_LEVEL];\n    std::atomic<bool> marked;\n};\nbool insert(Node* head, int key) {\n    Node* preds[MAX_LEVEL];\n    Node* succs[MAX_LEVEL];\n    // Find positions and execute atomic CAS pointer splicing\n    return true;\n}",
+        "wrong": "bool insert(Node* head, int key) {\n    // Mutex locking entire skip list traversal breaks lock-free guarantees\n    std::lock_guard<std::mutex> lock(mtx);\n    head->next[0] = new Node(key);\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to atomically mark nodes as deleted before physically unlinking them, leading to lost updates or race conditions.",
+        "Neglecting proper memory reclamation strategies like hazard pointers or epoch-based reclamation, resulting in memory leaks or use-after-free bugs."
+      ],
+      "best_practices": [
+        "Always validate predecessor and successor pointers using atomic snapshots before executing insertion or deletion CAS loops.",
+        "Ensure tower heights are determined using a thread-safe pseudo-random number generator to maintain probabilistic balance.",
+        "Clean up unlinked tower nodes safely using deferred reclamation mechanics once no threads hold hazard references."
+      ],
+      "when_to_use": "Use when building high-performance in-memory databases or caching layers that require frequent ordered key lookups and concurrent sorted range queries across numerous processor cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory systems where the overhead of multi-level node pointers and hazard pointer tracking outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How does a lock-free Skip List handle concurrent node deletion without causing segmentation faults for traversing threads?",
+          "answer": "It logically marks the node as deleted using a dedicated atomic flag before physically splicing out its forward pointers, and defers physical memory deallocation using hazard pointers until active traversals complete."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard reference counting in lock-free Skip Lists?",
+          "answer": "Hazard pointers avoid the heavy contention and false sharing associated with updating shared reference counters atomically across multiple CPU cores during frequent high-speed traversals."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-Tree",
+        "Hazard Pointers",
+        "Lock-free Concurrent Priority Queue"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-21T13:19:07.095644+00:00",
+      "run_number": 6073
     }
   ]
 }
