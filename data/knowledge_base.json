@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6090,
-    "last_updated": "2026-12-22T11:33:56.415801+00:00",
-    "total_topics_learned": 6090
+    "total_runs": 6091,
+    "last_updated": "2026-12-22T11:44:38.546876+00:00",
+    "total_topics_learned": 6091
   },
   "entries": [
     {
@@ -289540,6 +289540,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-22T11:33:56.415781+00:00",
       "run_number": 6090
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Regional Octree using atomic voxel-subdividing and octant-pointer-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput 3D spatial indexing and multi-core parallel voxel collision detection execution in real-time 3D graphics rendering engines and concurrent volumetric simulation platforms",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Regional Octree organizes 3D space hierarchically using atomic compare-and-swap (CAS) operations for node subdivision and pointer linking, paired with hazard pointers to guarantee safe memory reclamation. This architecture allows multiple threads to simultaneously query, insert, and check collisions in volumetric data without incurring the bottlenecks of global locks.",
+      "key_points": [
+        "Utilizes atomic voxel-subdividing and octant-pointer-linking CAS primitives to enable lock-free tree growth and child node attachment.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation and use-after-free bugs during concurrent node restructuring.",
+        "Optimizes multi-core parallel voxel collision detection and 3D spatial indexing in real-time simulation and rendering engines.",
+        "Manages deep hierarchical traversal safely without locking entire branches or sub-volumes."
+      ],
+      "code_example": {
+        "language": "pseudo-code",
+        "description": "Demonstrates atomic child node insertion into an octant using CAS",
+        "correct": "function insert_voxel(parent_node, octant_index, new_child):\n    while true:\n        current_child = atomic_load(parent_node.children[octant_index])\n        if current_child != null: return false // Already subdivided\n        acquire_hazard_pointer(new_child)\n        if atomic_cas(&parent_node.children[octant_index], null, new_child):\n            release_hazard_pointer(new_child)\n            return true",
+        "wrong": "function insert_voxel(parent_node, octant_index, new_child):\n    global_lock()\n    if parent_node.children[octant_index] == null:\n        parent_node.children[octant_index] = new_child\n    global_unlock()"
+      },
+      "common_mistakes": [
+        "Failing to protect dynamically allocated octants with hazard pointers during structural modifications, leading to race conditions and memory corruption.",
+        "Using coarse-grained global locks during subdivision which defeats the scalability benefits of lock-free design."
+      ],
+      "best_practices": [
+        "Retire replaced or pruned octant subtrees safely through an epoch-based or hazard-pointer-managed deferred reclamation queue.",
+        "Minimize CAS retry loops by ensuring spatial partitions are granular enough to reduce contention on heavily accessed boundary nodes."
+      ],
+      "when_to_use": "Use when building high-performance 3D graphics rendering engines, physics-based volumetric simulators, or real-time spatial databases requiring high concurrent throughput.",
+      "when_not_to_use": "Avoid in single-threaded environments or small-scale datasets where standard pointer-based pointer-linked octrees introduce unnecessary synchronization overhead.",
+      "interview_questions": [
+        {
+          "question": "How do atomic CAS operations prevent race conditions when two threads attempt to subdivide the same octant simultaneously?",
+          "answer": "CAS allows only one thread to successfully link its newly created child node into the parent's pointer array; the losing thread's CAS fails, forcing it to reload the current state and retry."
+        },
+        {
+          "question": "Why are hazard pointers necessary when freeing pruned octants in a lock-free octree?",
+          "answer": "Hazard pointers prevent another thread from reading a child node pointer that is mid-deallocation, ensuring memory safety without blocking concurrent readers."
+        }
+      ],
+      "related_topics": [
+        "Lock-free concurrent KD-Tree",
+        "Hazard Pointer Memory Management",
+        "Parallel Voxel Raycasting"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-22T11:44:38.546853+00:00",
+      "run_number": 6091
     }
   ]
 }
