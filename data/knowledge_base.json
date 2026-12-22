@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6099,
-    "last_updated": "2026-12-22T19:51:35.017302+00:00",
-    "total_topics_learned": 6099
+    "total_runs": 6100,
+    "last_updated": "2026-12-22T23:47:03.763435+00:00",
+    "total_topics_learned": 6100
   },
   "entries": [
     {
@@ -289965,6 +289965,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-22T19:51:35.017282+00:00",
       "run_number": 6099
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LSM-Tree (Log-Structured Merge-Tree) using atomic memtable-swapping and SSTable-compaction CAS primitives alongside hazard pointer memory reclamation for high-throughput write-heavy data ingestion and multi-core parallel background compaction execution in real-time distributed storage platforms and concurrent NoSQL database engines",
+      "category": "databases",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "An LSM-Tree architecture optimized for lock-free concurrency employs atomic Compare-And-Swap (CAS) primitives to manage memory-table switches and SSTable merges without global locks. Hazard pointers ensure safe memory reclamation of unlinked memtables and index nodes, maximizing ingestion throughput on multi-core systems.",
+      "key_points": [
+        "Utilizes atomic pointer swapping for active and immutable memtable transitions during high-throughput writes.",
+        "Employs hazard pointer memory reclamation to safely free retired memtables and SSTable metadata nodes in concurrent environments.",
+        "Coordinates background compaction tasks using lock-free synchronization primitives to prevent race conditions during multi-level merges.",
+        "Optimizes write paths by appending sequential mutations to memory structures before asynchronously flushing and compacting to disk."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic memtable swapping using CAS loops and hazard pointer protection for concurrent writes.",
+        "correct": "void ConcurrentLSMTree::insert(const Slice& key, const Slice& value) {\n    HazardPointerGuard hp;\n    while (true) {\n        MemTable* current = hp.protect(active_memtable_);\n        if (current->insert(key, value)) return;\n        if (current->is_full() && try_freeze_and_swap(current)) {\n            trigger_background_compaction();\n        }\n    }\n}",
+        "wrong": "void ConcurrentLSMTree::insert(const Slice& key, const Slice& value) {\n    std::lock_guard<std::mutex> lock(mutex_);\n    active_memtable_->insert(key, value);\n}"
+      },
+      "common_mistakes": [
+        "Relying on coarse-grained mutexes for memtable swaps, which creates bottlenecks under heavy multi-threaded ingestion.",
+        "Reclaiming retired memtable memory prematurely while background worker threads still hold active references."
+      ],
+      "best_practices": [
+        "Use hazard pointers or epoch-based reclamation to manage asynchronous memory cleanup of immutable structures.",
+        "Design compaction algorithms to operate on immutable SSTables concurrently without blocking active read or write paths."
+      ],
+      "when_to_use": "Ideal for write-heavy database workloads requiring high ingestion rates and low tail-latencies on multi-core hardware.",
+      "when_not_to_use": "Avoid when application access patterns are heavily read-bound or point-lookup dominant where B-trees perform better.",
+      "interview_questions": [
+        {
+          "question": "How do you safely handle memory reclamation of an immutable memtable during a concurrent CAS-based swap?",
+          "answer": "By using hazard pointers or epoch-based garbage collection to track reader and writer threads currently referencing the old memtable before freeing its memory."
+        },
+        {
+          "question": "What is the primary synchronization challenge when implementing lock-free background compaction in an LSM-Tree?",
+          "answer": "Ensuring that file deletions, metadata updates, and pointer rewrites across multiple levels happen atomically or are safely versioned to avoid dangling references during concurrent reads."
+        }
+      ],
+      "related_topics": [
+        "hazard-pointers",
+        "lock-free-data-structures",
+        "sstable-compaction",
+        "write-ahead-logging"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-22T23:47:03.763413+00:00",
+      "run_number": 6100
     }
   ]
 }
