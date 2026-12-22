@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6084,
-    "last_updated": "2026-12-22T03:31:26.096651+00:00",
-    "total_topics_learned": 6084
+    "total_runs": 6085,
+    "last_updated": "2026-12-22T03:41:40.166358+00:00",
+    "total_topics_learned": 6085
   },
   "entries": [
     {
@@ -289256,6 +289256,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-22T03:31:26.096606+00:00",
       "run_number": 6084
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded Priority Queue using atomic priority-heap-cas and multi-level-bucket-shifting primitives alongside hazard pointer memory reclamation for high-throughput real-time packet scheduling and multi-core parallel task dispatch execution in high-frequency trading platforms and concurrent asynchronous task execution engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent bounded priority queue leveraging atomic heap operations and multi-level bucket shifting primitives, paired with hazard pointers for safe memory management. It enables high-throughput, contention-free order execution and task dispatching across multiple CPU cores without traditional lock overhead.",
+      "key_points": [
+        "Utilizes atomic priority-heap-cas primitives to manage node insertions and extractions safely across threads without blocking.",
+        "Employs multi-level bucket-shifting structures to distribute contention and accelerate priority-based lookups within a fixed capacity.",
+        "Integrates hazard pointers for deterministic, lock-free memory reclamation, preventing use-after-free bugs during concurrent structural modifications.",
+        "Designed specifically for extreme low-latency environments such as high-frequency trading systems and high-throughput asynchronous task schedulers."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic priority heap CAS loop with hazard pointer protection for a bounded concurrent queue.",
+        "correct": "bool push(Node* new_node) {\n    HazardPointerGuard hg;\n    while (true) {\n        Node* old_root = atomic_load(&root);\n        new_node->next = old_root;\n        hg.protect(old_root);\n        if (atomic_compare_exchange_weak(&root, &old_root, new_node)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool push(Node* new_node) {\n    mutex.lock();\n    root = new_node;\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before reading pointers, leading to race conditions and memory corruption.",
+        "Ignoring the bounded capacity constraints, causing silent overflows or undefined behavior under heavy multi-threaded contention."
+      ],
+      "best_practices": [
+        "Always bind hazard pointer protection to thread-local contexts before traversing concurrently modified heap nodes.",
+        "Pre-allocate node pools to avoid heavy runtime memory allocation overhead during high-frequency enqueue and dequeue cycles."
+      ],
+      "when_to_use": "Use when building ultra-low-latency real-time systems like financial order matching engines or high-throughput task dispatchers requiring strict bounded capacity and lock-free concurrency.",
+      "when_not_to_use": "Avoid when memory usage is severely constrained or when workloads require a dynamically growing queue where unbounded size is acceptable.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation issues in a lock-free priority queue?",
+          "answer": "Hazard pointers allow threads to publish which nodes they are currently accessing, ensuring that no other thread reclaims or frees those memory locations until all references are dropped."
+        },
+        {
+          "question": "Why is a multi-level bucket-shifting mechanism preferred over a single centralized heap in high-concurrency bounded priority queues?",
+          "answer": "It reduces CAS contention on a single global root pointer by partitioning priorities across multiple buckets or levels, improving parallel throughput."
+        }
+      ],
+      "related_topics": [
+        "Lock-free skip lists",
+        "Hazard pointer memory management",
+        "Concurrent multi-level feedback queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-22T03:41:40.166338+00:00",
+      "run_number": 6085
     }
   ]
 }
