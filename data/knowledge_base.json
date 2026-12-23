@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6118,
-    "last_updated": "2026-12-23T19:51:30.954083+00:00",
-    "total_topics_learned": 6118
+    "total_runs": 6119,
+    "last_updated": "2026-12-23T20:01:47.703204+00:00",
+    "total_topics_learned": 6119
   },
   "entries": [
     {
@@ -290863,6 +290863,53 @@
       "confidence_score": 0.96,
       "learned_at": "2026-12-23T19:51:30.954063+00:00",
       "run_number": 6118
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-setting and word-cas primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership verification and multi-core parallel duplicate filtering execution in real-time distributed caching platforms and concurrent database query engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Bloom filter uses atomic bitwise operations (such as word-level CAS) to allow multiple threads to safely insert elements and check membership without blocking. Hazard pointers or epoch-based reclamation manage memory safely in concurrent environments, ensuring high throughput for multi-core duplicate filtering in distributed caches and databases.",
+      "key_points": [
+        "Utilizes atomic bit-setting and word-level CAS primitives to modify bit arrays safely across multiple threads without explicit mutual exclusion locks.",
+        "Employs multiple hash functions to map keys to various bit positions within a shared concurrent bit vector.",
+        "Integrates hazard pointers or safe memory reclamation techniques to handle dynamic resizing or pointer tracking safely in concurrent contexts.",
+        "Provides probabilistic membership queries with zero false negatives and a bounded false positive rate, critical for high-throughput parallel data filtering."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic bit-setting via word-level compare-and-swap (CAS) operations.",
+        "correct": "void add(uint64_t hash_val) { size_t word_idx = hash_val / 64; size_t bit_idx = hash_val % 64; uint64_t mask = (1ULL << bit_idx); uint64_t old_val = words[word_idx].load(std::memory_order_relaxed); while (!words[word_idx].compare_exchange_weak(old_val, old_val | mask, std::memory_order_release, std::memory_order_relaxed)); }",
+        "wrong": "void add(uint64_t hash_val) { size_t bit_idx = hash_val % size; bit_array[bit_idx] = 1; }"
+      },
+      "common_mistakes": [
+        "Using non-atomic bit updates on shared machine words, leading to lost updates during concurrent writes.",
+        "Failing to handle false positive rate growth when the filter exceeds its pre-allocated capacity under heavy concurrent load."
+      ],
+      "best_practices": [
+        "Use word-level atomic bit manipulation (e.g., uint64_t CAS) to prevent false sharing and reduce memory bus contention.",
+        "Pre-calculate optimal bit array sizing and hash function counts based on expected peak insert throughput."
+      ],
+      "when_to_use": "When building high-throughput distributed caching systems or database query engines that require multi-core parallel duplicate filtering and fast probabilistic membership checks.",
+      "when_not_to_use": "When exact membership verification is mandatory or when false positives are entirely unacceptable for the business logic.",
+      "interview_questions": [
+        {
+          "question": "How do you implement thread-safe bit setting in a shared array without using mutex locks?",
+          "answer": "By grouping bits into words (e.g., 64-bit integers) and applying atomic compare-and-swap (CAS) loops to set specific bit positions using bitmasks."
+        },
+        {
+          "question": "Why can standard memory reclamation be problematic in lock-free data structures like concurrent Bloom filters?",
+          "answer": "Because threads may be reading or updating shared bit vectors or backing arrays concurrently, risking use-after-free errors if memory is reclaimed prematurely without hazard pointers or epoch-based mechanisms."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Count-Min Sketch",
+        "Lock-free Hash Tables",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.96,
+      "learned_at": "2026-12-23T20:01:47.703185+00:00",
+      "run_number": 6119
     }
   ]
 }
