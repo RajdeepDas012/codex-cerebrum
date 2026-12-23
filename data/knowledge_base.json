@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6116,
-    "last_updated": "2026-12-23T14:09:22.303087+00:00",
-    "total_topics_learned": 6116
+    "total_runs": 6117,
+    "last_updated": "2026-12-23T14:19:56.329287+00:00",
+    "total_topics_learned": 6117
   },
   "entries": [
     {
@@ -290767,6 +290767,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-23T14:09:22.303066+00:00",
       "run_number": 6116
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch using atomic frequency-incrementing and hash-bucket-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput heavy-hitter stream frequency estimation and multi-core parallel event tracking execution in real-time network traffic monitoring platforms and concurrent log analytics engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Count-Min Sketch is a probabilistic, space-efficient data structure designed to estimate the frequency of events in massive data streams across multiple CPU cores without global locks. By utilizing atomic hash-bucket updates and hazard pointers, it ensures high-throughput writes and reads while bounding memory usage at the cost of slight frequency overestimation.",
+      "key_points": [
+        "Employs multiple independent hash functions to map incoming stream elements onto a 2D array of frequency counters.",
+        "Uses atomic compare-and-swap (CAS) operations to increment frequency buckets safely under high multi-threaded contention.",
+        "Integrates hazard pointers to manage dynamic memory reclamation safely without blocking concurrent reader or writer threads.",
+        "Provides bounded space complexity independent of stream length, making it ideal for heavy-hitter detection and anomaly tracking."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic update loop using CAS primitives for a Count-Min Sketch bucket counter",
+        "correct": "bool increment_bucket(std::atomic<uint32_t>& bucket) {\n    uint32_t current = bucket.load(std::memory_order_relaxed);\n    while (!bucket.compare_exchange_weak(current, current + 1, std::memory_order_release, std::memory_order_relaxed)) {\n        // Retry logic on collision\n    }\n    return true;\n}",
+        "wrong": "uint32_t current = bucket.load();\nbucket.store(current + 1); // Non-atomic read-modify-write introduces data races"
+      },
+      "common_mistakes": [
+        "Failing to handle memory ordering correctly, resulting in stale frequency reads across threads.",
+        "Neglecting hash collisions which can systematically overestimate frequencies for rare items.",
+        "Using blocking synchronization structures (like mutexes) inside the high-throughput streaming loop."
+      ],
+      "best_practices": [
+        "Use relaxed memory ordering for atomic reads where strict synchronization is unnecessary, paired with release-acquire semantics for updates.",
+        "Size the width and depth of the sketch matrix appropriately based on acceptable error bounds and confidence parameters.",
+        "Combine with a concurrent min-heap or priority queue to efficiently track top-k heavy hitters."
+      ],
+      "when_to_use": "Use when processing massive, high-velocity data streams across multiple cores where exact frequency counting is memory-prohibitive and minor estimation errors are tolerable.",
+      "when_not_to_use": "Avoid when exact, zero-error frequency tracking is required or when the total stream domain size is small enough to fit into an exact hash map.",
+      "interview_questions": [
+        {
+          "question": "How does a Count-Min Sketch achieve sub-linear space complexity for stream frequency estimation?",
+          "answer": "It trades accuracy for space by hashing elements into a fixed-size 2D matrix of counters using multiple hash functions, accepting a bounded overestimation due to collisions."
+        },
+        {
+          "question": "Why are lock-free CAS primitives preferred over mutexes in concurrent stream analytics data structures?",
+          "answer": "Mutexes introduce thread contention, context switching overhead, and potential deadlocks under high-frequency writes, whereas lock-free CAS operations allow threads to make progress concurrently without blocking."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Bloom Filters",
+        "HyperLogLog",
+        "Lock-free Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-23T14:19:56.329265+00:00",
+      "run_number": 6117
     }
   ]
 }
