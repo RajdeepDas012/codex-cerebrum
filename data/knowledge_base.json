@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6111,
-    "last_updated": "2026-12-23T06:25:43.786644+00:00",
-    "total_topics_learned": 6111
+    "total_runs": 6112,
+    "last_updated": "2026-12-23T13:28:09.565421+00:00",
+    "total_topics_learned": 6112
   },
   "entries": [
     {
@@ -290532,6 +290532,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-23T06:25:43.786621+00:00",
       "run_number": 6111
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Radix Tree using atomic prefix-matching and child-node-swapping CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel packet forwarding execution in real-time software-defined networking platforms and concurrent network router engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This advanced data structure implements a space-optimized concurrent prefix tree utilizing atomic compare-and-swap (CAS) operations and hazard pointers for safe memory management. It enables high-throughput, lock-free IP address lookups and prefix matching across multiple CPU cores without thread contention bottlenecks.",
+      "key_points": [
+        "Utilizes atomic prefix-matching to traverse compressed nodes without global locking mechanisms.",
+        "Employs atomic child-node-swapping CAS primitives to dynamically update branch pointers safely.",
+        "Integrates hazard pointer memory reclamation to prevent the ABA problem and safe-free nodes actively read by concurrent threads.",
+        "Optimized for high-throughput networking workloads such as longest prefix matching in SDN routing tables."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic update pattern for inserting a child node in a lock-free radix tree using CAS.",
+        "correct": "bool RadixNode::try_insert_child(char key_char, RadixNode* new_child) {\n    auto& child_ptr = children[key_char];\n    RadixNode* expected = nullptr;\n    return child_ptr.compare_exchange_strong(expected, new_child, std::memory_order_release, std::memory_order_relaxed);\n}",
+        "wrong": "bool RadixNode::bad_insert(char key_char, RadixNode* new_child) {\n    if (children[key_char] == nullptr) {\n        children[key_char] = new_child; // Non-atomic write causes race conditions\n        return true;\n    }\n    return false;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect node traversal pointers with hazard pointers, leading to use-after-free vulnerabilities during concurrent deletions.",
+        "Using sequential consistency everywhere instead of carefully tuned memory ordering (acquire-release) which degrades performance."
+      ],
+      "best_practices": [
+        "Protect every shared node reference retrieved from traversal with a thread-local hazard pointer before inspecting its contents.",
+        "Batch memory reclamation requests or use epoch-based garbage collection alternatives if hazard pointer overhead becomes a bottleneck under extreme core counts."
+      ],
+      "when_to_use": "Use this structure when building high-performance networking elements, software-defined routers, or routing engines that require frequent concurrent lookups and updates on string or bitwise prefixes.",
+      "when_not_to_use": "Avoid in simpler single-threaded applications or memory-constrained embedded environments where standard locks or basic STL maps provide sufficient performance with significantly lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation races in a lock-free radix tree?",
+          "answer": "Hazard pointers allow threads to publish a pointer they are currently reading to a globally visible list, signaling to concurrent reclamation threads that the targeted node cannot be safely freed until the hazard pointer is cleared."
+        },
+        {
+          "question": "Why is a Radix Tree preferred over a standard Hash Map for IP routing table lookups?",
+          "answer": "A Radix Tree naturally supports prefix matching (such as Longest Prefix Matching required for IP routing), whereas a standard Hash Map can only perform exact key lookups."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent Tries",
+        "Hazard Pointers and Memory Reclamation",
+        "Longest Prefix Matching Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-23T13:28:09.565403+00:00",
+      "run_number": 6112
     }
   ]
 }
