@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6114,
-    "last_updated": "2026-12-23T13:48:44.721856+00:00",
-    "total_topics_learned": 6114
+    "total_runs": 6115,
+    "last_updated": "2026-12-23T13:59:06.648018+00:00",
+    "total_topics_learned": 6115
   },
   "entries": [
     {
@@ -290673,6 +290673,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-23T13:48:44.721834+00:00",
       "run_number": 6114
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-cas and parent-child-pointer-swinging primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel work-stealing execution in real-time job processing systems and concurrent thread pool engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architectural design of a lock-free concurrent priority queue built via atomic heap node manipulations and pointer-swinging CAS primitives. It ensures high-throughput task scheduling and safe memory management through hazard pointers without relying on heavy mutual exclusion locks.",
+      "key_points": [
+        "Utilizes atomic compare-and-swap (CAS) primitives for heap structural modifications without locks",
+        "Implements parent-child pointer swinging to safely re-heapify and maintain heap invariants concurrently",
+        "Employs hazard pointers to prevent premature memory deallocation of nodes actively traversed by other threads",
+        "Enables high-throughput multi-core work-stealing and task scheduling for real-time processing systems"
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates hazard pointer registration before accessing a lock-free heap node to prevent use-after-free bugs.",
+        "correct": "void* hazard_ptr = hazard_mgr.protect(node->atomic_child.load());\nif (hazard_ptr != nullptr) {\n    // Safely read or modify the protected node\n    process_task(static_cast<Node*>(hazard_ptr));\n}\nhazard_mgr.clear();",
+        "wrong": "Node* current = node->atomic_child.load();\n// Thread can be preempted here; another thread frees 'current'\nprocess_task(current); // Use-after-free vulnerability!"
+      },
+      "common_mistakes": [
+        "Failing to publish hazard pointers before reading shared reference nodes, leading to severe use-after-free race conditions.",
+        "Overlooking ABA problems on heap node pointers when performing concurrent updates and extractions."
+      ],
+      "best_practices": [
+        "Always clear and rotate hazard pointer slots immediately after completing node read operations.",
+        "Pair lock-free structural modifications with robust epoch-based or hazard-pointer-based memory reclamation strategies."
+      ],
+      "when_to_use": "Use when building high-performance thread pools, real-time job schedulers, or event-driven frameworks where contention on traditional lock-backed priority queues creates severe throughput bottlenecks.",
+      "when_not_to_use": "Avoid in simpler applications or low-concurrency environments where standard mutex-protected priority queues offer significantly simpler debugging and maintenance profiles.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during node deletion in a lock-free priority queue?",
+          "answer": "Hazard pointers allow threads to explicitly announce which memory nodes they are currently accessing, preventing other threads from reclaiming or freeing that memory until all references are dropped."
+        },
+        {
+          "question": "What is the primary challenge when implementing a lock-free binary heap compared to a lock-free linked list?",
+          "answer": "Maintaining global structural invariants like completeness and heap-order property requires atomic updates across multiple non-contiguous parent and child nodes simultaneously, which is difficult to accomplish with standard single-word CAS operations."
+        }
+      ],
+      "related_topics": [
+        "hazard-pointers",
+        "lock-free-data-structures",
+        "work-stealing-schedulers"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-23T13:59:06.647997+00:00",
+      "run_number": 6115
     }
   ]
 }
