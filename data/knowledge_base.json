@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6134,
-    "last_updated": "2026-12-24T07:54:55.280199+00:00",
-    "total_topics_learned": 6134
+    "total_runs": 6135,
+    "last_updated": "2026-12-24T08:05:11.905265+00:00",
+    "total_topics_learned": 6135
   },
   "entries": [
     {
@@ -291623,6 +291623,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-24T07:54:55.280179+00:00",
       "run_number": 6134
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Wavelet Tree using atomic alphabet-partitioning and bit-vector-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput compressed text indexing and multi-core parallel rank-select query execution in real-time genomic data platforms and concurrent full-text search engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This advanced data structure combines succinct text indexing with lock-free concurrency, using atomic primitives and hazard pointers to safely manage dynamic alphabet partitions and bit vectors without locks. It is vital for high-throughput parallel string matching, genomic sequence analysis, and real-time rank-select operations.",
+      "key_points": [
+        "Utilizes atomic alphabet-partitioning and bit-vector-updating CAS primitives to enable lock-free parallel node updates.",
+        "Employs hazard pointer memory reclamation to safely free retired tree nodes and bit-vector blocks in concurrent multi-core environments.",
+        "Facilitates high-throughput compressed text indexing by recursively dividing the character set into left and right child nodes based on bit representations.",
+        "Optimizes multi-core parallel execution of rank and select queries over large datasets without incurring global synchronization bottlenecks."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the pattern of executing a lock-free node access using hazard pointers for safe concurrent Wavelet Tree navigation.",
+        "correct": "Node* acquire_node(std::atomic<Node*>& node_ptr, HazardPointer& hp) {\n    Node* ptr;\n    do {\n        ptr = node_ptr.load(std::memory_order_acquire);\n        hp.protect(ptr);\n    } while (ptr != node_ptr.load(std::memory_order_relaxed));\n    return ptr;\n}",
+        "wrong": "Node* acquire_node(std::atomic<Node*>& node_ptr) {\n    return node_ptr.load(); // Lacks protection, leading to use-after-free bugs if another thread deletes the node.\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect hazard pointers before reading node contents, leading to race conditions and memory corruption.",
+        "Using blocking synchronization primitives inside traversal loops, which destroys the lock-free throughput guarantees.",
+        "Incorrectly updating bit-vector indices atomically, causing misalignment in rank-select queries."
+      ],
+      "best_practices": [
+        "Always clear or reset hazard pointers promptly after finishing access to a dynamic tree node.",
+        "Keep bit-vector blocks cache-aligned to minimize cache-miss penalties during parallel multi-core traversals.",
+        "Leverage memory_order_acquire and memory_order_release semantics explicitly for all atomic pointer exchanges."
+      ],
+      "when_to_use": "Use when building high-throughput real-time genomic analysis platforms or concurrent full-text search engines requiring frequent parallel rank-select operations on compressed strings.",
+      "when_not_to_use": "Avoid in low-memory embedded environments or systems with low concurrency where standard single-threaded succinct data structures or locking variants provide sufficient performance with less implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory reclamation issues in a lock-free Wavelet Tree?",
+          "answer": "Hazard pointers allow threads to publish references to nodes they are currently accessing, blocking other threads from freeing those memory locations until no hazard pointers target them."
+        },
+        {
+          "question": "Why are standard mutexes inefficient for concurrent Wavelet Tree rank-select operations?",
+          "answer": "Mutexes introduce thread serialization and context-switching overheads that bottleneck high-frequency queries and updates across multiple cores."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip-Graph",
+        "Concurrent T-Digest",
+        "Lock-free Treap"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-24T08:05:11.905244+00:00",
+      "run_number": 6135
     }
   ]
 }
