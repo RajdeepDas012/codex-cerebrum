@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6128,
-    "last_updated": "2026-12-24T00:46:14.114802+00:00",
-    "total_topics_learned": 6128
+    "total_runs": 6129,
+    "last_updated": "2026-12-24T00:56:30.662936+00:00",
+    "total_topics_learned": 6129
   },
   "entries": [
     {
@@ -291336,6 +291336,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-24T00:46:14.114781+00:00",
       "run_number": 6128
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-swapping and fingerprint-relocating CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient item deletion and multi-core parallel approximate membership query execution in real-time distributed caching platforms and concurrent database engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Cuckoo Filter that uses atomic compare-and-swap (CAS) operations for bucket-swapping and fingerprint relocation. It integrates hazard pointers for safe memory management, allowing high-throughput space-efficient item deletions and approximate membership queries across multi-core systems.",
+      "key_points": [
+        "Utilizes atomic bucket-swapping and fingerprint-relocating CAS primitives to maintain lock-free progress guarantees during concurrent insertions and deletions.",
+        "Employs hazard pointers to safely manage and reclaim memory of relocated buckets or resized arrays without blocking concurrent readers.",
+        "Supports item deletion natively unlike standard Bloom filters, making it ideal for dynamic sets in high-throughput distributed caches.",
+        "Performs space-efficient approximate membership queries by storing compressed fingerprints rather than full keys."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic bucket update structure using compare-and-swap for lock-free fingerprint insertion",
+        "correct": "bool insert_fingerprint(Bucket* table, size_t index, uint8_t fingerprint) {\n    while (true) {\n        Bucket old_bucket = atomic_load(&table[index]);\n        if (old_bucket.is_full()) return false;\n        Bucket new_bucket = old_bucket.with_added_fingerprint(fingerprint);\n        if (atomic_compare_exchange_weak(&table[index], &old_bucket, new_bucket)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool insert_fingerprint(Bucket* table, size_t index, uint8_t fingerprint) {\n    // Missing synchronization and atomic loop leads to race conditions\n    if (!table[index].is_full()) {\n        table[index].add(fingerprint);\n        return true;\n    }\n    return false;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect displaced fingerprints with hazard pointers during cuckoo kick-out chains, leading to use-after-free bugs.",
+        "Using blocking locks inside the core lookup path, which degrades multi-core throughput and defeats the purpose of lock-free design."
+      ],
+      "best_practices": [
+        "Bound the maximum loop iterations for cuckoo displacement chains to prevent infinite loops when the filter approaches saturation.",
+        "Align filter buckets to cache-line boundaries to minimize false sharing and maximize memory access performance across multiple threads."
+      ],
+      "when_to_use": "Use when you need high-throughput approximate membership queries with support for item deletions in a multi-threaded, low-latency environment.",
+      "when_not_to_use": "Avoid when zero false positives are required or when memory is extremely constrained to the point where filter resizing overhead becomes prohibitive.",
+      "interview_questions": [
+        {
+          "question": "Why does a Cuckoo Filter support item deletion natively while a standard Bloom filter does not?",
+          "answer": "Cuckoo filters store distinct fingerprints in specific alternate bucket locations determined by hash functions, allowing exact removal of a fingerprint without clearing bits that might be shared by other items."
+        },
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent fingerprint relocation in a lock-free Cuckoo Filter?",
+          "answer": "Hazard pointers allow a thread to announce which bucket entries it is currently inspecting or modifying, ensuring that background reclamation mechanisms cannot free or overwrite those memory nodes until the thread releases its hazard reference."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Bloom Filters",
+        "Concurrent Hash Maps",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-24T00:56:30.662916+00:00",
+      "run_number": 6129
     }
   ]
 }
