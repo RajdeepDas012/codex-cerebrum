@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6132,
-    "last_updated": "2026-12-24T07:34:23.390250+00:00",
-    "total_topics_learned": 6132
+    "total_runs": 6133,
+    "last_updated": "2026-12-24T07:44:37.699469+00:00",
+    "total_topics_learned": 6133
   },
   "entries": [
     {
@@ -291527,6 +291527,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-24T07:34:23.390228+00:00",
       "run_number": 6132
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent T-Digest using atomic centroid-merging and weight-compressing CAS primitives alongside hazard pointer memory reclamation for high-throughput percentile estimation and multi-core parallel streaming analytics execution in real-time telemetry monitoring platforms and concurrent distributed metrics engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent T-Digest data structure optimized for accurate streaming percentile estimations. It leverages atomic centroid merging and hazard pointers to safely handle concurrent updates across multi-core telemetry systems without traditional blocking locks.",
+      "key_points": [
+        "Utilizes atomic centroid-merging and weight-compressing Compare-And-Swap (CAS) primitives for latch-free node updates.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of dynamic centroids during concurrent stream ingestion.",
+        "Optimizes accuracy at distribution tails (e.g., p99, p99.9) through scale functions that control compression limits.",
+        "Enables multi-core parallel streaming analytics for real-time high-throughput distributed telemetry platforms."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic centroid insertion using a loop-based CAS operation on a shared T-Digest structure.",
+        "correct": "bool add_centroid(std::atomic<Centroid*>& head, double mean, double weight) {\n    Centroid* old_head;\n    Centroid* new_head = new Centroid(mean, weight);\n    do {\n        old_head = head.load();\n        new_head->next = old_head;\n    } while (!head.compare_exchange_weak(old_head, new_head));\n    return true;\n}",
+        "wrong": "bool add_centroid(Centroid*& head, double mean, double weight) {\n    // Non-atomic pointer update prone to race conditions in multithreaded stream ingestion\n    Centroid* new_centroid = new Centroid(mean, weight);\n    new_centroid->next = head;\n    head = new_centroid;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted centroids with hazard pointers, leading to use-after-free bugs during concurrent merges.",
+        "Applying heavy compression steps too frequently on the hot write path, degrading ingestion throughput.",
+        "Using unbounded spinlocks inside CAS retry loops under high thread contention."
+      ],
+      "best_practices": [
+        "Batch incoming measurements locally per thread before attempting to merge them into the global T-Digest structure.",
+        "Periodically trigger background compression tasks to balance accuracy and memory consumption.",
+        "Integrate epoch-based or hazard-pointer-based memory management for safe reclamation of merged centroid nodes."
+      ],
+      "when_to_use": "When building real-time telemetry, monitoring, or APM systems that require accurate tail latency percentiles (p99/p99.9) under extremely high concurrent write loads.",
+      "when_not_to_use": "When exact quantile computation is mandatory over massive unbounded datasets where standard distributed batch sorting or exact sketching is preferred.",
+      "interview_questions": [
+        {
+          "question": "How does a T-Digest achieve higher accuracy at the tails of a distribution compared to traditional fixed-bin histograms?",
+          "answer": "A T-Digest uses a scale function that allocates smaller clusters (centroids) near the extremes (p0 and p100) and larger clusters in the center, keeping relative error small where it matters most."
+        },
+        {
+          "question": "Why is hazard pointer memory reclamation necessary when implementing a lock-free T-Digest structure?",
+          "answer": "Hazard pointers allow threads to safely access centroids without locks while other threads are concurrently merging or compressing adjacent nodes, avoiding use-after-free races."
+        }
+      ],
+      "related_topics": [
+        "Lock-free data structures",
+        "Hazard pointers",
+        "Streaming algorithms for quantiles"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-24T07:44:37.699447+00:00",
+      "run_number": 6133
     }
   ]
 }
