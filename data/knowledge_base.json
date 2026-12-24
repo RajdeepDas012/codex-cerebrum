@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6123,
-    "last_updated": "2026-12-23T20:42:56.601241+00:00",
-    "total_topics_learned": 6123
+    "total_runs": 6124,
+    "last_updated": "2026-12-24T00:05:16.912686+00:00",
+    "total_topics_learned": 6124
   },
   "entries": [
     {
@@ -291098,6 +291098,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-23T20:42:56.601220+00:00",
       "run_number": 6123
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B+ Tree using atomic leaf-sibling-linking and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput range scans and multi-core parallel key-value lookups execution in real-time in-memory database platforms and concurrent transactional storage engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B+ Tree provides high-throughput key-value lookups and ordered range scans across multiple cores without utilizing blocking mutual exclusion locks. By relying on atomic leaf-sibling-linking, node-splitting CAS primitives, and hazard pointers, it ensures safe memory reclamation and seamless concurrent traversals.",
+      "key_points": [
+        "Utilizes atomic compare-and-swap (CAS) primitives to manage concurrent structural node modifications and insertions without explicit locks.",
+        "Employs hazard pointers to safely track and reclaim memory for dynamically split or deleted tree nodes in a multi-threaded environment.",
+        "Maintains leaf-sibling links to enable lock-free parallel range scans even when concurrent node splits are occurring underneath.",
+        "Balances read and write contention across multiple CPU cores, optimizing performance for in-memory transactional database engines."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic node splitting and leaf-sibling linking pattern for a concurrent B+ Tree leaf node.",
+        "correct": "bool insert_key(Node* leaf, int key, Value val) {\n    while (true) {\n        // Acquire hazard pointer for the target leaf node\n        hazard_ptr.protect(leaf);\n        if (leaf->is_full()) {\n            Node* new_leaf = allocate_node();\n            new_leaf->next.store(leaf->next.load());\n            if (leaf->next.compare_exchange_strong(new_leaf->next, new_leaf)) {\n                // Successfully linked sibling; now split keys\n                split_node_keys(leaf, new_leaf, key, val);\n                break;\n            }\n        } else {\n            if (leaf->try_insert_atomic(key, val)) break;\n        }\n    }\n}",
+        "wrong": "bool insert_key(Node* leaf, int key, Value val) {\n    // Mutex locking instead of lock-free atomic primitives\n    std::lock_guard<std::mutex> lock(leaf->mtx);\n    leaf->insert(key, val);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing pointers, leading to use-after-free race conditions during concurrent node splits.",
+        "Ignoring the ABA problem when performing CAS operations on node pointers and metadata flags."
+      ],
+      "best_practices": [
+        "Always pin accessed nodes using hazard pointers before reading child pointers or sibling links to ensure thread-safe memory lifetime management.",
+        "Design split and merge algorithms to be idempotent so that failed CAS attempts can be safely retried without corrupting the tree structure."
+      ],
+      "when_to_use": "Use when building high-performance in-memory databases, storage engines, or concurrent indexes that require extreme throughput for mixed reads, writes, and ordered range scans across many cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the immense implementation complexity of lock-free node management outweighs the performance benefits of lock-based synchronization.",
+      "interview_questions": [
+        {
+          "question": "How do you handle lock-free range scans in a concurrent B+ Tree when another thread is actively splitting a leaf node?",
+          "answer": "By maintaining atomic leaf-sibling links, scanning threads can traverse directly to the newly created sibling node if they encounter a split, ensuring consistency without acquiring locks."
+        },
+        {
+          "question": "Why are hazard pointers necessary instead of standard garbage collection in lock-free tree implementations?",
+          "answer": "Hazard pointers allow threads to explicitly announce which nodes they are currently accessing, preventing premature memory reclamation by concurrent writers while avoiding the overhead and latency of traditional stop-the-world garbage collectors."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Concurrent Skip List",
+        "Hazard Pointer Memory Reclamation",
+        "Lock-Free Concurrent Hash Map"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-24T00:05:16.912669+00:00",
+      "run_number": 6124
     }
   ]
 }
