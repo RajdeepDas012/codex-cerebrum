@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6127,
-    "last_updated": "2026-12-24T00:35:54.719102+00:00",
-    "total_topics_learned": 6127
+    "total_runs": 6128,
+    "last_updated": "2026-12-24T00:46:14.114802+00:00",
+    "total_topics_learned": 6128
   },
   "entries": [
     {
@@ -291287,6 +291287,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-24T00:35:54.719082+00:00",
       "run_number": 6127
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bw-Tree using atomic mapping-table-updating and delta-chain-installing CAS primitives alongside hazard pointer memory reclamation for high-throughput latch-free in-memory modifications and multi-core parallel page consolidation execution in real-time transactional database systems and concurrent storage engine architectures",
+      "category": "databases",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "The Bw-Tree is a latch-free, highly concurrent variant of the B-Tree designed for modern multi-core in-memory database systems. It utilizes an indirection mapping table and atomic compare-and-swap (CAS) primitives to append modifications as delta records rather than performing in-place updates, avoiding latch contention during write-heavy workloads.",
+      "key_points": [
+        "Uses a logical-to-physical mapping table updated via atomic CAS instructions to decouple node identifiers from their actual memory addresses.",
+        "Implements delta-chain updates where modifications (inserts, updates, deletes) are chained as delta records onto base pages, avoiding expensive in-place node rewriting.",
+        "Employs cooperative page consolidation (garbage collection of long delta chains into a new consolidated base page) managed by worker threads using CAS.",
+        "Integrates hazard pointer memory reclamation to safely manage memory deallocation of obsolete delta chains and old base pages in a lock-free environment."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic delta record installation via CAS on the mapping table entry of a Bw-Tree node",
+        "correct": "bool install_delta(MappingTable& map, PageID pid, DeltaRecord* new_delta) {\n    while (true) {\n        PhysicalAddress old_addr = map.read(pid);\n        new_delta->next = old_addr.ptr;\n        PhysicalAddress new_addr{new_delta, old_addr.epoch + 1};\n        if (map.compare_and_swap(pid, old_addr, new_addr)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool install_delta(MappingTable& map, PageID pid, DeltaRecord* new_delta) {\n    PhysicalAddress old_addr = map.read(pid);\n    new_delta->next = old_addr.ptr;\n    map.write(pid, {new_delta, old_addr.epoch + 1}); // Missing CAS loop allows race conditions and lost updates\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect obsolete delta pointers with hazard pointers during read operations, leading to use-after-free vulnerabilities.",
+        "Allowing delta chains to grow indefinitely without triggering background consolidation, causing read performance degradation.",
+        "Neglecting epoch-based or hazard-pointer-based memory reclamation for the mapping table entries themselves when structural modifications occur."
+      ],
+      "best_practices": [
+        "Trigger page consolidation automatically once the delta chain exceeds a predefined length threshold to bound read amplification.",
+        "Use robust hazard pointer management to register threads actively traversing specific delta chains before reading node contents.",
+        "Keep delta records immutable once created to ensure lock-free consistency across concurrent reader threads."
+      ],
+      "when_to_use": "High-concurrency, read-write intensive in-memory database storage engines running on multi-core hardware where traditional latch-based B-Trees suffer from thread contention.",
+      "when_not_to_use": "Disk-based storage engines with traditional buffer pools, or simple applications where the complexity of lock-free memory management and delta-chain traversal outweighs throughput gains.",
+      "interview_questions": [
+        {
+          "question": "How does the Bw-Tree avoid latch contention during write operations compared to a traditional synchronized B+ Tree?",
+          "answer": "It avoids in-place node modifications and latches by appending changes as delta records to the front of a node's delta chain using atomic Compare-And-Swap (CAS) operations on an indirection mapping table."
+        },
+        {
+          "question": "What is the purpose of page consolidation in a Bw-Tree, and when is it triggered?",
+          "answer": "Page consolidation merges a long chain of delta records with its underlying base page to create a new, single consolidated base page. It is triggered when the delta chain length exceeds a specific threshold to prevent excessive read amplification during traversals."
+        }
+      ],
+      "related_topics": [
+        "Lock-free data structures",
+        "Hazard pointers and memory reclamation",
+        "Transactional memory and multi-core database architectures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-24T00:46:14.114781+00:00",
+      "run_number": 6128
     }
   ]
 }
