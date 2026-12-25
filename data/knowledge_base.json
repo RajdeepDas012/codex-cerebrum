@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6144,
-    "last_updated": "2026-12-25T02:37:58.698503+00:00",
-    "total_topics_learned": 6144
+    "total_runs": 6145,
+    "last_updated": "2026-12-25T02:48:12.451149+00:00",
+    "total_topics_learned": 6145
   },
   "entries": [
     {
@@ -292103,6 +292103,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-25T02:37:58.698482+00:00",
       "run_number": 6144
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Disjoint-Set (Union-Find) data structure using atomic path-compression and rank-union CAS primitives alongside hazard pointer memory reclamation for high-throughput connected component analysis and multi-core parallel equivalence relation querying execution in real-time social network graph partitioning platforms and concurrent compiler type inference engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Disjoint-Set data structure utilizing atomic Compare-And-Swap (CAS) primitives for thread-safe path compression and union-by-rank operations. It leverages hazard pointers to safely manage node memory in dynamic, high-throughput multi-core environments such as social graph partitioning and compiler type inference.",
+      "key_points": [
+        "Utilizes atomic parent pointers to enable lock-free parallel execution of `find` and `union` operations across multiple concurrent threads.",
+        "Implements atomic path compression via CAS to flatten tree structures safely during traversal without global locking bottlenecks.",
+        "Employs rank-union strategies combined with atomic primitives to maintain balanced trees and minimize race conditions.",
+        "Integrates hazard pointers to guarantee safe memory reclamation and prevent ABA problems or premature deallocation of nodes."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic node and hazard pointer protected find operation in a concurrent Disjoint-Set.",
+        "correct": "struct Node { std::atomic<Node*> parent; std::atomic<int> rank; };\nNode* concurrent_find(Node* node, HazardPointerList& hp) {\n    while (true) {\n        Node* p = hp.protect(node->parent);\n        if (p == node) return node;\n        Node* pp = hp.protect(p->parent);\n        // Attempt atomic path compression\n        node->parent.compare_exchange_weak(p, pp);\n        node = p;\n    }\n}",
+        "wrong": "Node* unsafe_find(Node* node) {\n    if (node->parent == node) return node;\n    return node->parent = unsafe_find(node->parent); // Non-atomic modification causes severe data races\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle the ABA problem when updating parent pointers via CAS during path compression.",
+        "Neglecting hazard pointer protection, leading to use-after-free errors when concurrent threads free merged nodes.",
+        "Using coarse-grained locks or global mutexes for union operations, which degrades multi-core scalability."
+      ],
+      "best_practices": [
+        "Always protect shared node references using hazard pointers prior to reading parent or rank fields.",
+        "Ensure atomic CAS operations verify expected parent states strictly to prevent stale pointer corruption.",
+        "Design memory reclamation routines to defer node deletion until no threads hold hazard pointers to them."
+      ],
+      "when_to_use": "Use when multiple threads frequently perform high-throughput equivalence relation queries, connectivity tests, or graph partitioning tasks simultaneously.",
+      "when_not_to_use": "Avoid in single-threaded environments or systems where simpler synchronized blocking data structures offer lower instruction overhead.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when updating parent pointers during lock-free path compression in a Disjoint-Set?",
+          "answer": "By tagging pointers with version counters or utilizing hazard pointers alongside robust CAS loops that re-check consistency."
+        },
+        {
+          "question": "Why is standard path compression challenging to implement in a lock-free concurrent setting?",
+          "answer": "Because multiple threads may simultaneously attempt to update the same parent pointers via CAS, requiring careful retry logic and safe memory management to avoid race conditions."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Lock-Free Memory Reclamation",
+        "Atomic Compare-And-Swap (CAS) Synchronization Patterns",
+        "Parallel Graph Processing Algorithms"
+      ],
+      "confidence_score": 0.96,
+      "learned_at": "2026-12-25T02:48:12.451128+00:00",
+      "run_number": 6145
     }
   ]
 }
