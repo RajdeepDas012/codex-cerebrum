@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **6155** |
-| Last Updated | `2026-12-25T17:43:13.796222+00:00` |
-| Dataset Size | `6155 entries` |
+| Total Topics Learned | **6156** |
+| Last Updated | `2026-12-25T17:53:32.645847+00:00` |
+| Dataset Size | `6156 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4619 |
+| data-structures | 4620 |
 | algorithms | 396 |
 | crypto-blockchain | 243 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Fibonacci Heap using atomic min-pointer-updating and node-linking CAS primitives alongside hazard pointer memory reclamation for high-throughput Dijkstra shortest path calculations and multi-core parallel graph algorithm execution in real-time network routing platforms and concurrent optimization engine architectures`
 - `Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-splitting and pointer-swinging CAS primitives alongside hazard pointer memory reclamation for high-throughput range searches and multi-core parallel key-value indexing execution in real-time transactional database systems and concurrent storage engine architectures`
 - `Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-traversing and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent search operations and multi-core parallel key-value traversal execution in real-time in-memory database systems and concurrent transactional storage architectures`
 - `Implementation of a lock-free thread-safe concurrent Quotient Filter using atomic metadata-shifting and run-marker-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient quotienting and multi-core parallel approximate membership query execution in real-time distributed storage platforms and concurrent database engine architectures`
 - `Implementation of a lock-free thread-safe concurrent Merkle Tree using atomic hash-propagating and node-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput cryptographic verification and multi-core parallel state synchronization execution in real-time blockchain ledger platforms and concurrent distributed database systems`
-- `Implementation of a lock-free thread-safe concurrent HyperLogLog using atomic register-updating and max-val-cas primitives alongside hazard pointer memory reclamation for high-throughput cardinality estimation and multi-core parallel streaming analytics execution in real-time distributed logging platforms and concurrent big data aggregation engines`
 
 <!-- STATS_END -->
 
