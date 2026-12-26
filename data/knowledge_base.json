@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6178,
-    "last_updated": "2026-12-26T16:38:59.099400+00:00",
-    "total_topics_learned": 6178
+    "total_runs": 6179,
+    "last_updated": "2026-12-26T16:49:14.134990+00:00",
+    "total_topics_learned": 6179
   },
   "entries": [
     {
@@ -293717,6 +293717,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-26T16:38:59.099380+00:00",
       "run_number": 6178
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Suffix Array using atomic index-sorting and rank-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput substring indexing and multi-core parallel genome sequencing execution in real-time bioinformatics analysis platforms and concurrent text search engine architectures",
+      "category": "algorithms",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a concurrent suffix array leveraging atomic CAS primitives and hazard pointers to safely manage shared string index structures without locks. It enables high-throughput pattern matching and parallel genome analysis across multiple CPU cores.",
+      "key_points": [
+        "Utilizes atomic index-sorting and rank-updating CAS primitives to eliminate mutual exclusion locks during parallel suffix array construction.",
+        "Employs hazard pointer memory reclamation to prevent premature deallocation of shared text and index buffers accessed by concurrent reader and writer threads.",
+        "Optimizes multi-core parallel execution for long sequences, making it critical for real-time bioinformatics workloads and high-speed text search.",
+        "Maintains thread safety and linearizability under high contention when multiple cores concurrently query and modify index metadata."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates a safe thread-safe atomic rank update and hazard pointer registration for concurrent suffix array nodes.",
+        "correct": "void update_rank_atomically(std::atomic<int>& rank_slot, int new_rank, HazardPointerRecord* hp_rec) {\n    hp_rec->protect(&rank_slot);\n    int current = rank_slot.load(std::memory_order_relaxed);\n    while (!rank_slot.compare_exchange_weak(current, new_rank, std::memory_order_release, std::memory_order_relaxed)) {\n        hp_rec->protect(&rank_slot);\n    }\n    hp_rec->clear();\n}",
+        "wrong": "void update_rank_atomically(int* rank_slot, int new_rank) {\n    *rank_slot = new_rank;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect shared index pointers with hazard pointers before reading, leading to use-after-free bugs during concurrent array restructuring.",
+        "Using sequential consistency everywhere without need, which degrades performance across multi-core architectures due to excessive memory bus synchronization."
+      ],
+      "best_practices": [
+        "Always register active pointers with the hazard pointer subsystem prior to traversing or modifying shared suffix structures.",
+        "Leverage acquire-release memory ordering semantics on atomic CAS operations to ensure proper visibility of index modifications across threads."
+      ],
+      "when_to_use": "Use when building real-time bioinformatics text-processing pipelines or high-throughput search engines that demand lock-free concurrency over large shared strings.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications with low concurrency where standard locking or sequential algorithms offer simpler maintenance and better baseline performance.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent memory reclamation race conditions in a lock-free suffix array?",
+          "answer": "Hazard pointers allow threads to publish which shared nodes they are currently accessing so that other threads defer freeing those nodes until no hazard pointer references them."
+        },
+        {
+          "question": "Why are standard mutexes inefficient for concurrent suffix array index-sorting under high thread contention?",
+          "answer": "Mutexes force thread context switches and serialization, whereas atomic CAS primitives permit optimistic concurrency control and fine-grained parallel updates."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Suffix Tree",
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Lock-Free String Searching Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-26T16:49:14.134974+00:00",
+      "run_number": 6179
     }
   ]
 }
