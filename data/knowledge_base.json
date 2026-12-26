@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6169,
-    "last_updated": "2026-12-26T03:20:57.377366+00:00",
-    "total_topics_learned": 6169
+    "total_runs": 6170,
+    "last_updated": "2026-12-26T03:31:12.097511+00:00",
+    "total_topics_learned": 6170
   },
   "entries": [
     {
@@ -293289,6 +293289,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-26T03:20:57.377348+00:00",
       "run_number": 6169
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent R-Tree using atomic bounding-box-adjusting and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput spatial indexing and multi-core parallel geographical query execution in real-time mapping platforms and concurrent spatial database engines",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent R-Tree utilizing atomic bounding-box adjustments and node-splitting via Compare-And-Swap (CAS) primitives. It leverages hazard pointers for safe memory reclamation, enabling high-throughput multi-core spatial queries for real-time mapping applications.",
+      "key_points": [
+        "Utilizes atomic primitives (CAS) for lock-free node updates and child pointer swings without global mutexes.",
+        "Employs hazard pointers to safely manage memory reclamation of dynamically split and removed R-Tree nodes under concurrent access.",
+        "Handles dynamic minimum bounding rectangle (MBR) adjustments safely across multiple threads during concurrent insertions and deletions.",
+        "Optimizes spatial index traversal for multi-core parallel execution of range and nearest-neighbor geographical queries."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic bounding box expansion and node pointer swinging in a lock-free R-Tree insert path.",
+        "correct": "bool update_bbox_cas(RTreeNode* node, const BoundingBox& new_box) {\n    BoundingBox old_box = node->bbox.load();\n    BoundingBox merged;\n    while (true) {\n        merged = union(old_box, new_box);\n        if (merged == old_box) return true;\n        if (node->bbox.compare_exchange_weak(old_box, merged)) return true;\n    }\n}",
+        "wrong": "bool update_bbox_unsafe(RTreeNode* node, const BoundingBox& new_box) {\n    // Missing synchronization leading to race conditions on bounding box updates\n    node->bbox = union(node->bbox, new_box);\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes against premature memory recycling during concurrent tree traversals by omitting hazard pointer registration.",
+        "Introducing lock-based restructuring steps inside otherwise lock-free insertion algorithms, causing priority inversions and deadlocks."
+      ],
+      "best_practices": [
+        "Ensure hazard pointers are pinned before traversing pointers down the R-Tree hierarchy to prevent ABA problems and use-after-free bugs.",
+        "Keep node-splitting logic deterministic and bounded to reduce CAS contention hotspots during heavy write workloads."
+      ],
+      "when_to_use": "Ideal for high-throughput real-time mapping services, GIS engines, and multi-core spatial databases requiring low-latency concurrent spatial searches.",
+      "when_not_to_use": "Avoid when memory overhead of hazard pointers and the complexity of lock-free geometry adjustments outweigh the benefits of multi-core scaling for read-mostly or single-threaded workloads.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem during concurrent node pointer swinging in a lock-free R-Tree?",
+          "answer": "By utilizing tagged pointers (version counts combined with memory addresses) alongside hazard pointers to ensure that a node's address has not been repurposed and modified between the read and the CAS operation."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard reference counting in lock-free spatial trees?",
+          "answer": "Hazard pointers avoid the high memory write contention and cache-line bouncing associated with atomic reference count increments and decrements on shared root and internal nodes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip-Lists",
+        "Hazard Pointer Memory Management",
+        "Concurrent Spatial Indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-26T03:31:12.097492+00:00",
+      "run_number": 6170
     }
   ]
 }
