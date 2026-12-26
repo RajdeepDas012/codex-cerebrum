@@ -9,15 +9,15 @@
 
 | Metric | Value |
 |---|---|
-| Total Topics Learned | **6167** |
-| Last Updated | `2026-12-26T03:00:29.045401+00:00` |
-| Dataset Size | `6167 entries` |
+| Total Topics Learned | **6168** |
+| Last Updated | `2026-12-26T03:10:41.194495+00:00` |
+| Dataset Size | `6168 entries` |
 
 ## 📂 Categories Learned
 
 | Category | Topics |
 |---|---|
-| data-structures | 4630 |
+| data-structures | 4631 |
 | algorithms | 396 |
 | crypto-blockchain | 243 |
 | trading-strategies | 228 |
@@ -39,11 +39,11 @@
 
 ## 🕐 Last 5 Topics Learned
 
+- `Implementation of a lock-free thread-safe concurrent Skip-List using atomic forward-pointer-swinging and tower-height-adjustment CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value sorting and multi-core parallel range scan execution in real-time in-memory database platforms and concurrent key-value store engines`
 - `Implementation of a lock-free thread-safe concurrent BK-Tree (Burkhard-Keller Tree) using atomic distance-bucket-linking and child-node-swinging CAS primitives alongside hazard pointer memory reclamation for high-throughput fuzzy string searching and multi-core parallel spelling correction query execution in real-time auto-correct typing platforms and concurrent approximate dictionary search engines`
 - `Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-swapping and fingerprint-cas primitives alongside hazard pointer memory reclamation for high-throughput space-efficient item deletion and multi-core parallel approximate membership query execution in real-time distributed caching platforms and concurrent storage engine architectures`
 - `Implementation of a lock-free thread-safe concurrent Tries (Prefix Tree) using atomic node-allocation and child-pointer-swinging CAS primitives alongside hazard pointer memory reclamation for high-throughput string key lookups and multi-core parallel prefix search execution in real-time auto-complete platforms and concurrent dictionary search engine architectures`
 - `Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-rotation and pointer-swinging CAS primitives alongside hazard pointer memory reclamation for high-throughput self-adjusting lookups and multi-core parallel frequent-key access execution in real-time in-memory caching platforms and concurrent transactional map engines`
-- `Implementation of a lock-free thread-safe concurrent Treap using atomic priority-rotation and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput randomized balanced searching and multi-core parallel key-value set execution in real-time in-memory caching platforms and concurrent transactional map engines`
 
 <!-- STATS_END -->
 
