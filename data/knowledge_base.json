@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6182,
-    "last_updated": "2026-12-26T20:52:49.733722+00:00",
-    "total_topics_learned": 6182
+    "total_runs": 6183,
+    "last_updated": "2026-12-26T21:03:10.145210+00:00",
+    "total_topics_learned": 6183
   },
   "entries": [
     {
@@ -293909,6 +293909,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-26T20:52:49.733703+00:00",
       "run_number": 6182
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent HNSW (Hierarchical Navigable Small World) Graph using atomic layer-routing and neighbor-selection CAS primitives alongside hazard pointer memory reclamation for high-throughput approximate nearest neighbor searching and multi-core parallel high-dimensional vector similarity execution in real-time generative AI embedding platforms and concurrent vector database engines",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Hierarchical Navigable Small World (HNSW) graph enables high-throughput approximate nearest neighbor searches across multi-core systems by combining atomic layer-routing and neighbor-selection CAS operations with hazard pointers. This design prevents thread contention and ensures safe memory reclamation, making it vital for real-time generative AI embedding platforms and distributed vector databases.",
+      "key_points": [
+        "Utilizes multi-layer graph skip-list structures to logarithmically narrow down high-dimensional vector search spaces.",
+        "Employs compare-and-swap (CAS) primitives for atomic neighbor list updates and entry point routing without global locks.",
+        "Integrates hazard pointer memory management to safely reclaim graph nodes concurrently deleted during insertion and pruning.",
+        "Achieves high-throughput parallel execution suited for modern multi-core vector search and machine learning workloads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node insertion and neighbor linking in a lock-free HNSW graph.",
+        "correct": "bool insert_neighbor_cas(Node* u, Node* v, int level) {\n    auto& neighbors = u->friends[level];\n    vector<Node*> old_list, new_list;\n    do {\n        old_list = neighbors.load();\n        if (contains(old_list, v)) return false;\n        new_list = old_list;\n        new_list.push_back(v);\n        sort_by_distance(new_list);\n        if (new_list.size() > M_max) trim(new_list);\n    } while (!neighbors.compare_exchange_weak(old_list, new_list));\n    return true;\n}",
+        "wrong": "bool insert_neighbor_mutex(Node* u, Node* v, int level) {\n    std::lock_guard<std::mutex> lock(u->mu);\n    u->friends[level].push_back(v);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect deleted graph nodes with hazard pointers, leading to severe use-after-free race conditions during concurrent searches.",
+        "Using coarse-grained locking on node neighbor lists, which introduces severe bottlenecks under high-throughput write workloads."
+      ],
+      "best_practices": [
+        "Bound maximum neighbor list sizes strictly per layer to prevent unbounded traversal costs and memory bloat.",
+        "Batch distance calculations using SIMD/GPU acceleration where applicable to maximize traversal throughput on multi-core systems."
+      ],
+      "when_to_use": "When building real-time vector search engines or generative AI embedding platforms that require low-latency, high-concurrency approximate nearest neighbor lookups.",
+      "when_not_to_use": "When dataset sizes are extremely small, exact nearest neighbor accuracy is strictly mandatory, or single-threaded simplicity is preferred.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers ensure safe memory reclamation during concurrent modifications in an HNSW graph?",
+          "answer": "Hazard pointers allow threads to register nodes they are currently accessing globally before traversal, preventing other threads from freeing those memory addresses until all referencing threads have unlinked their hazards."
+        },
+        {
+          "question": "What is the primary challenge when updating neighbor lists concurrently using CAS operations, and how is it resolved?",
+          "answer": "The ABA problem and race conditions where two threads simultaneously add different neighbors. It is resolved using load-linked/store-conditional or CAS loops with immutable snapshot replacement arrays."
+        }
+      ],
+      "related_topics": [
+        "lock-free concurrent Priority Queue",
+        "hazard pointer memory reclamation",
+        "approximate nearest neighbor search algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-26T21:03:10.145190+00:00",
+      "run_number": 6183
     }
   ]
 }
