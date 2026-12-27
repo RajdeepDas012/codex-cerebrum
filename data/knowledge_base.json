@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6202,
-    "last_updated": "2026-12-27T14:54:14.426701+00:00",
-    "total_topics_learned": 6202
+    "total_runs": 6203,
+    "last_updated": "2026-12-27T15:04:28.133221+00:00",
+    "total_topics_learned": 6203
   },
   "entries": [
     {
@@ -294851,6 +294851,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-27T14:54:14.426688+00:00",
       "run_number": 6202
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Hash Ring using atomic token-ring-rebalancing and vnode-mapping CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed partition assignment and multi-core parallel consistent hashing execution in real-time distributed storage platforms and concurrent caching cluster engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A concurrent Hash Ring utilizes atomic CAS operations and hazard pointers to manage virtual nodes and partition mappings without global locks. It ensures high-throughput, thread-safe consistent hashing essential for real-time distributed caches and partition assignment engines.",
+      "key_points": [
+        "Uses atomic token-ring-rebalancing and vnode-mapping CAS primitives for lock-free topology updates.",
+        "Employs hazard pointer memory reclamation to safely free old ring nodes during dynamic rebalancing.",
+        "Guarantees high-throughput distributed partition assignments across multi-core architectures.",
+        "Minimizes key redistribution overhead when scaling caching nodes up or down."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic CAS-based vnode insertion into a lock-free hash ring structure",
+        "correct": "bool insert_vnode(std::atomic<RingNode*>& head, uint32_t token, int node_id) {\n    RingNode* new_node = new RingNode{token, node_id, nullptr};\n    while (true) {\n        RingNode* current = head.load(std::memory_order_acquire);\n        new_node->next = current;\n        if (head.compare_exchange_weak(current, new_node, std::memory_order_release, std::memory_order_relaxed)) {\n            return true;\n        }\n    }\n}",
+        "wrong": "bool insert_vnode(RingNode*& head, uint32_t token, int node_id) {\n    std::lock_guard<std::mutex> lock(ring_mutex);\n    head = new RingNode{token, node_id, head};\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect ring traversal steps with hazard pointers, leading to use-after-free race conditions during rebalancing.",
+        "Using heavy global locks for cluster topology changes, introducing severe latency bottlenecks under high thread contention."
+      ],
+      "best_practices": [
+        "Keep vnode structures immutable and perform all ring topology updates via atomic pointer swaps (CAS).",
+        "Integrate hazard pointers or epoch-based reclamation to safely defer the memory deallocation of detached ring segments.",
+        "Optimize token search paths using cache-friendly sorted arrays or lock-free skip-lists for token lookup."
+      ],
+      "when_to_use": "When building high-throughput distributed caching systems, microservice routing layers, or database partitioning engines requiring real-time scale-out capabilities.",
+      "when_not_to_use": "In single-threaded applications or small-scale systems where standard locking or basic hash maps provide sufficient performance with far lower complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you handle safe memory reclamation when deleting virtual nodes from a lock-free hash ring while reader threads are actively traversing tokens?",
+          "answer": "You use hazard pointers to register the nodes currently being traversed by reader threads, ensuring memory is only reclaimed after all active readers have unpinned the target node."
+        },
+        {
+          "question": "Why are virtual nodes (vnodes) crucial for consistent hashing in distributed systems?",
+          "answer": "Virtual nodes distribute physical server responsibility evenly across the hash ring token space, preventing hot spots and ensuring balanced key redistribution when nodes join or leave."
+        }
+      ],
+      "related_topics": [
+        "Consistent Hashing",
+        "Hazard Pointers",
+        "Lock-Free Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-27T15:04:28.133209+00:00",
+      "run_number": 6203
     }
   ]
 }
