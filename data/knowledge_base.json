@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6188,
-    "last_updated": "2026-12-27T00:38:38.492354+00:00",
-    "total_topics_learned": 6188
+    "total_runs": 6189,
+    "last_updated": "2026-12-27T00:48:55.008392+00:00",
+    "total_topics_learned": 6189
   },
   "entries": [
     {
@@ -294192,6 +294192,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-27T00:38:38.492334+00:00",
       "run_number": 6188
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LRU Cache using atomic doubly-linked-list-splicing and hash-map-bucket-cas primitives alongside hazard pointer memory reclamation for high-throughput eviction tracking and multi-core parallel hit-ratio optimization execution in real-time in-memory database platforms and concurrent caching engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architectural implementation of a high-performance, lock-free LRU cache designed for multi-core environments. By combining atomic doubly-linked-list splicing, hazard pointers for safe memory reclamation, and atomic hash map bucket operations, it guarantees thread safety and high throughput without lock contention.",
+      "key_points": [
+        "Utilizes Compare-And-Swap (CAS) primitives for atomic updates to doubly-linked list pointers and hash map buckets.",
+        "Employs hazard pointers to prevent the ABA problem and safely manage memory reclamation for evicted nodes.",
+        "Ensures high-throughput eviction tracking and hit-ratio optimization across multiple concurrent threads.",
+        "Eliminates global lock bottlenecks to allow scalable, parallel execution in in-memory caching layers."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node pointer manipulation for list splicing using CAS primitives",
+        "correct": "bool splice_node(std::atomic<Node*>& head, Node* target) {\n    Node* old_head;\n    do {\n        old_head = head.load(std::memory_order_relaxed);\n        target->next = old_head;\n    } while (!head.compare_exchange_weak(old_head, target, std::memory_order_release, std::memory_order_relaxed));\n    return true;\n}",
+        "wrong": "Node* splice_node(std::atomic<Node*>& head, Node* target) {\n    Node* old_head = head.load();\n    target->next = old_head;\n    head.store(target);\n    return target;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during traversal, leading to use-after-free race conditions.",
+        "Ignoring memory ordering constraints, resulting in out-of-order execution and stale pointer reads across cores."
+      ],
+      "best_practices": [
+        "Acquire hazard pointers before reading node references from shared hash map buckets or linked list pointers.",
+        "Use appropriate memory fences and atomic ordering flags (e.g., acquire-release semantics) to synchronize state updates safely."
+      ],
+      "when_to_use": "Ideal for high-throughput, latency-sensitive in-memory database caching layers where lock contention degrades performance under heavy multi-threaded workloads.",
+      "when_not_to_use": "Avoid when memory overhead is strictly constrained, or in single-threaded environments where standard mutex-backed or simple maps are sufficient.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and safe memory reclamation in a lock-free LRU cache?",
+          "answer": "Hazard pointers allow a thread to register a pointer it is currently accessing. Deallocation is deferred until no active hazard pointers reference the target node, ensuring safe reclamation."
+        },
+        {
+          "question": "Why is standard mutex locking problematic for high-throughput LRU caches?",
+          "answer": "Global or coarse-grained mutex locking causes thread contention and serialization on cache hits and evictions, severely limiting multi-core scaling."
+        }
+      ],
+      "related_topics": [
+        "Lock-free LFU Cache",
+        "Hazard Pointers and Memory Reclamation",
+        "Concurrent Hash Maps"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-27T00:48:55.008372+00:00",
+      "run_number": 6189
     }
   ]
 }
