@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6198,
-    "last_updated": "2026-12-27T07:48:36.881895+00:00",
-    "total_topics_learned": 6198
+    "total_runs": 6199,
+    "last_updated": "2026-12-27T14:23:30.068623+00:00",
+    "total_topics_learned": 6199
   },
   "entries": [
     {
@@ -294662,6 +294662,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-27T07:48:36.881875+00:00",
       "run_number": 6198
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip-List using atomic tower-height-allocation and forward-pointer-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value storage and multi-core parallel range query execution in real-time in-memory database platforms and concurrent dictionary engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip-list provides probabilistic logarithmic search, insertion, and deletion times across multiple threads without lock contention. By leveraging atomic compare-and-swap (CAS) primitives for tower-height-allocation and forward-pointer-splicing alongside hazard pointers, it ensures safe memory reclamation and high-throughput ordered key-value operations for modern multi-core in-memory database engines.",
+      "key_points": [
+        "Utilizes atomic CAS primitives to execute thread-safe forward pointer splicing without mutual exclusion locks.",
+        "Employs hazard pointer memory reclamation to safely defer the deallocation of nodes removed from multi-level towers until active readers finish traversing them.",
+        "Maintains probabilistic balance through atomic tower-height-allocation, matching the search performance of balanced trees in a lock-free concurrent design.",
+        "Supports high-throughput ordered key-value storage and multi-core parallel range queries critical for real-time distributed and in-memory databases."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the concept of concurrent node insertion via atomic forward pointer updates in a lock-free skip-list.",
+        "correct": "class Node:\n    def __init__(self, key, value, height):\n        self.key = key\n        self.value = value\n        self.forward = [None] * height\n        self.marked = False\n\ndef atomic_insert(head, new_node, cas_func):\n    while True:\n        preds, succs = find_position(head, new_node.key)\n        if succs[0] and succs[0].key == new_node.key:\n            return False\n        for level in range(len(new_node.forward)):\n            new_node.forward[level] = succs[level]\n        if cas_func(preds[0], succs[0], new_node):\n            return True",
+        "wrong": "def unsafe_insert(head, new_node):\n    # Missing atomic CAS and hazard pointers leads to race conditions and memory corruption\n    curr = head\n    while curr.forward[0]:\n        curr = curr.forward[0]\n    curr.forward[0] = new_node"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during traversal, resulting in use-after-free bugs when another thread unlinks the node.",
+        "Updating skip-list levels bottom-up without properly marking deleted nodes, which can lead to lost updates or incorrect range queries."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointers for predecessor and successor nodes before attempting pointer modification via CAS.",
+        "Logically delete nodes by setting a marked bit before physically unlinking them across all forward pointer levels."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory data stores or indexing engines that require fast ordered iteration and concurrent thread access without lock bottlenecks.",
+      "when_not_to_use": "Avoid in single-threaded environments or constrained memory systems where the overhead of hazard pointers, multi-level towers, and complex atomic loops outweighs concurrency gains.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during node deletion in a lock-free skip-list?",
+          "answer": "Hazard pointers allow a reader thread to register which nodes it is currently accessing. Deletion routines check these protected pointers and defer actual memory reclamation until no active thread holds a reference to the target node."
+        },
+        {
+          "question": "Why is logical deletion (marking) required before physical pointer splicing in a lock-free skip-list?",
+          "answer": "Logical marking prevents concurrent insertion threads from linking new nodes immediately after a node that is in the middle of being removed by another thread, avoiding lost updates and corrupted skip-list structure."
+        }
+      ],
+      "related_topics": [
+        "lock-free concurrent hash map",
+        "hazard pointer memory management",
+        "lock-free B-Tree indexing"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-27T14:23:30.068607+00:00",
+      "run_number": 6199
     }
   ]
 }
