@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6194,
-    "last_updated": "2026-12-27T07:07:33.156307+00:00",
-    "total_topics_learned": 6194
+    "total_runs": 6195,
+    "last_updated": "2026-12-27T07:17:51.847844+00:00",
+    "total_topics_learned": 6195
   },
   "entries": [
     {
@@ -294474,6 +294474,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-27T07:07:33.156286+00:00",
       "run_number": 6194
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent T-Digest data structure using atomic centroid-merging and quantile-interpolation CAS primitives alongside hazard pointer memory reclamation for high-throughput accurate percentile estimation and multi-core parallel streaming metric aggregation execution in real-time cloud monitoring platforms and concurrent observability telemetry engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This advanced data structure implements a concurrent, lock-free T-Digest capable of aggregating high-throughput streaming metrics with high precision at extreme percentiles. By utilizing atomic primitives and hazard pointers, it allows multiple threads to insert values and merge centroids simultaneously without global synchronization bottlenecks.",
+      "key_points": [
+        "Employs lock-free atomic centroid-merging and quantile-interpolation CAS primitives for multi-threaded updates.",
+        "Uses hazard pointers to safely manage and reclaim memory of dynamically split and merged centroid nodes without blocking.",
+        "Maintains high accuracy at tail percentiles (p99, p99.9) by clustering observations into compression-aware weighted centroids.",
+        "Optimized for real-time cloud monitoring platforms and distributed observability telemetry engines processing massive event streams."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe insertion of values into a lock-free concurrent T-Digest structure using atomic operations.",
+        "correct": "void concurrent_insert(TDigest* digest, double value) {\n    HazardPointerGuard g;\n    while (true) {\n        Centroid* head = digest->centroids.load(std::memory_order_acquire);\n        g.protect(head);\n        if (digest->centroids.load(std::memory_order_relaxed) != head) continue;\n        if (digest->try_merge_or_add(head, value)) break;\n    }\n}",
+        "wrong": "void concurrent_insert(TDigest* digest, double value) {\n    std::lock_guard<std::mutex> lock(digest->mtx);\n    digest->add_unprotected(value);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect dynamically reallocated centroid nodes with hazard pointers, leading to use-after-free bugs.",
+        "Over-compressing centroids too frequently, which degrades tail-quantile accuracy under heavy multi-threaded ingestion."
+      ],
+      "best_practices": [
+        "Batch incoming telemetry events locally per thread before attempting synchronization with the global T-Digest structure.",
+        "Tune the compression factor parameter carefully to balance memory consumption against percentile interpolation accuracy."
+      ],
+      "when_to_use": "Use when you need real-time, highly accurate percentile calculations (like p99 latency) across distributed, high-throughput multi-core telemetry streams.",
+      "when_not_to_use": "Avoid when exact quantile values are required over small static datasets where standard sorting or exact quantile algorithms are trivial.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions during lock-free centroid merging in a concurrent T-Digest?",
+          "answer": "Hazard pointers publish a thread's intent to access a specific node, preventing other threads from prematurely freeing or recycling that node via memory reclamation until the read completes."
+        },
+        {
+          "question": "Why are standard sorting-based percentile algorithms unsuitable for cloud telemetry monitoring platforms?",
+          "answer": "They require unbounded memory to store every incoming data point and high computational overhead for sorting, whereas streaming sketches like T-Digest compress data into bounded space while preserving tail accuracy."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free B+ Tree Data Structures",
+        "Hazard Pointer Memory Reclamation",
+        "Streaming Quantile Estimation Sketches"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-27T07:17:51.847804+00:00",
+      "run_number": 6195
     }
   ]
 }
