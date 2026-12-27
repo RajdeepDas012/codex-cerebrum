@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6210,
-    "last_updated": "2026-12-27T20:22:44.457237+00:00",
-    "total_topics_learned": 6210
+    "total_runs": 6211,
+    "last_updated": "2026-12-27T23:36:51.232024+00:00",
+    "total_topics_learned": 6211
   },
   "entries": [
     {
@@ -295231,6 +295231,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-27T20:22:44.457221+00:00",
       "run_number": 6210
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Leftist Heap using atomic priority-merging and null-path-length CAS primitives alongside hazard pointer memory reclamation for high-throughput mergeable heap operations and multi-core parallel priority queue execution in real-time task scheduling platforms and concurrent event-driven engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a concurrent, lock-free Leftist Heap that guarantees logarithmic merging times by utilizing atomic primitives and hazard pointers. It enables high-throughput, multi-core priority queue execution without traditional thread blocking mechanisms, which is crucial for real-time systems.",
+      "key_points": [
+        "Utilizes atomic priority-merging and null-path-length (NPL) comparisons to maintain the leftist property under high concurrency.",
+        "Employs lock-free Compare-And-Swap (CAS) primitives for structural modifications of heap nodes without global locks.",
+        "Integrates hazard pointers for safe memory reclamation and to prevent ABA problems during node replacement and merging.",
+        "Optimized for real-time task schedulers and event-driven engines requiring fast mergeable priority queue operations."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic update pattern for merging nodes in a concurrent leftist heap using CAS.",
+        "correct": "bool atomicMerge(std::atomic<Node*>& root, Node* other, HazardPointerManager& hpm) {\n    Node* old_root = hpm.protect(0, root);\n    Node* new_root = merge(old_root, other);\n    return root.compare_exchange_weak(old_root, new_root);\n}",
+        "wrong": "Node* new_root = merge(root.load(), other);\nroot.store(new_root); // Non-atomic check-then-act leading to race conditions"
+      },
+      "common_mistakes": [
+        "Failing to protect concurrently accessed nodes with hazard pointers, leading to use-after-free bugs.",
+        "Neglecting the null-path-length (NPL) invariant updates during concurrent tree restructuring steps."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection before dereferencing atomic node pointers in concurrent traversal algorithms.",
+        "Keep memory retirement decoupled from node extraction to minimize contention during high-frequency merges."
+      ],
+      "when_to_use": "Use when building highly concurrent event-driven architectures or real-time task schedulers that frequently need to merge multiple distinct priority queues under high multi-core contention.",
+      "when_not_to_use": "Avoid in single-threaded applications or systems with low contention where simpler array-based binary heaps or standard mutex-backed priority queues offer better overhead profiles.",
+      "interview_questions": [
+        {
+          "question": "How does the leftist property help maintain efficiency in a concurrent merge operation?",
+          "answer": "The leftist property guarantees that the right spine is always the shortest path, bounding the height and merging complexity to logarithmic time O(log n), which limits the scope of nodes requiring CAS updates."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free Leftist Heap instead of standard garbage collection?",
+          "answer": "Hazard pointers allow threads to safely announce which nodes they are currently accessing, preventing other threads from prematurely freeing those memory blocks while avoiding the heavy synchronization overhead of stop-the-world garbage collectors."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B-link Trees",
+        "Hazard Pointer Memory Management",
+        "Concurrent Priority Queues"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-27T23:36:51.232000+00:00",
+      "run_number": 6211
     }
   ]
 }
