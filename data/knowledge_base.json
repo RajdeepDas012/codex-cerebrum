@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6220,
-    "last_updated": "2026-12-28T06:12:34.170661+00:00",
-    "total_topics_learned": 6220
+    "total_runs": 6221,
+    "last_updated": "2026-12-28T06:22:49.061832+00:00",
+    "total_topics_learned": 6221
   },
   "entries": [
     {
@@ -295707,6 +295707,56 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-28T06:12:34.170641+00:00",
       "run_number": 6220
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Spatial Hashing grid using atomic bucket-allocating and point-insertion CAS primitives alongside hazard pointer memory reclamation for high-throughput collision detection and multi-core parallel neighbor search execution in real-time physics simulation platforms and concurrent game engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Spatial Hashing grid discretizes continuous multi-dimensional space into discrete hash buckets to accelerate spatial queries like collision detection. By combining atomic bucket allocation with hazard pointers, multiple worker threads can simultaneously insert objects and query neighboring points without locking bottlenecks.",
+      "key_points": [
+        "Maps 2D or 3D continuous coordinates into discrete grid cell indices via a spatial hash function.",
+        "Employs atomic CAS primitives for thread-safe head-pointer updates when chaining dynamic object nodes into buckets.",
+        "Utilizes hazard pointers to safely manage dynamic node reclamation without triggering memory corruption or use-after-free bugs during concurrent traversals.",
+        "Enables high-throughput multi-core execution for real-time physics calculations, particle systems, and broad-phase collision detection."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates thread-safe atomic insertion of a spatial point into a hash grid bucket using CAS loops.",
+        "correct": "void insert_point(std::atomic<Node*>& bucket_head, Point* new_point, HazardPointerSystem& hp) {\n    Node* new_node = new Node(new_point);\n    Node* old_head;\n    do {\n        old_head = bucket_head.load(std::memory_order_relaxed);\n        new_node->next = old_head;\n    } while (!bucket_head.compare_exchange_weak(old_head, new_node, std::memory_order_release, std::memory_order_relaxed));\n}",
+        "wrong": "void insert_point_unsafe(Node** bucket_head, Point* new_point) {\n    Node* new_node = new Node(new_point);\n    new_node->next = *bucket_head;\n    *bucket_head = new_node;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect bucket traversal with hazard pointers, leading to premature node deallocation by concurrent deletion threads.",
+        "Using a poor hash function that clusters spatial coordinates into few buckets, causing massive contention bottlenecks.",
+        "Neglecting memory ordering constraints (e.g., using sequentially consistent atomics everywhere whenacquire-release semantics suffice)."
+      ],
+      "best_practices": [
+        "Size the spatial hash table with a prime number or power-of-two mask to reduce hash collision frequencies.",
+        "Integrate hazard pointers or epoch-based reclamation to cleanly manage node memory overhead under heavy churning.",
+        "Batch spatial updates per simulation tick to minimize thread synchronization overhead across worker cores."
+      ],
+      "when_to_use": "Use when multiple threads must simultaneously perform high-frequency spatial queries, neighbor searches, and particle updates in real-time simulations or game engines.",
+      "when_not_to_use": "Avoid in single-threaded contexts where simpler vector-based spatial partitioning suffices, or when object distributions are extremely sparse and memory overhead of large hash tables becomes prohibitive.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and use-after-free issues during concurrent node insertion and deletion in a spatial hash bucket?",
+          "answer": "Hazard pointers protect nodes currently being traversed by registering them in a thread-local list, ensuring that reclamation mechanisms defer freeing any node until no active thread holds a reference to it."
+        },
+        {
+          "question": "Why is spatial hashing preferred over a bounding volume hierarchy (BVH) in certain lock-free concurrent physics pipelines?",
+          "answer": "Spatial hashing offers O(1) expected time complexity for insertions and localized lookups without requiring complex global tree rebalancing steps that are notoriously difficult to implement lock-free."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent Bounded MPSC Queue",
+        "Hazard Pointer Memory Reclamation",
+        "BVH Spatial Partitioning",
+        "Lock-Free Treap"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-28T06:22:49.061813+00:00",
+      "run_number": 6221
     }
   ]
 }
