@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6214,
-    "last_updated": "2026-12-28T00:07:36.678414+00:00",
-    "total_topics_learned": 6214
+    "total_runs": 6215,
+    "last_updated": "2026-12-28T00:17:52.146100+00:00",
+    "total_topics_learned": 6215
   },
   "entries": [
     {
@@ -295419,6 +295419,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-28T00:07:36.678387+00:00",
       "run_number": 6214
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Count-Min Sketch data structure using atomic matrix-incrementing and frequency-slotting CAS primitives alongside hazard pointer memory reclamation for high-throughput frequency estimation and multi-core parallel heavy-hitter stream analytics execution in real-time network traffic monitoring platforms and concurrent log processing engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A concurrent Count-Min Sketch uses multiple hash functions and a 2D matrix of counters to estimate the frequencies of elements in a data stream with bounded space. By leveraging lock-free atomic Compare-And-Swap (CAS) primitives and hazard pointers, multiple threads can safely increment frequency slots and query heavy hitters simultaneously without blocking.",
+      "key_points": [
+        "Utilizes a 2D matrix of atomic integers where rows correspond to independent hash functions.",
+        "Employs atomic matrix-incrementing and frequency-slotting CAS operations to handle concurrent thread updates safely.",
+        "Integrates hazard pointer memory reclamation to manage dynamic scaling or memory cleanup safely in lock-free environments.",
+        "Provides sub-linear space complexity for high-throughput stream analytics and heavy-hitter detection."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic frequency incrementing in a lock-free Count-Min Sketch matrix slot using CAS loops",
+        "correct": "#include <atomic>\n#include <vector>\n#include <functional>\n\nclass ConcurrentCountMinSketch {\n    std::vector<std::vector<std::atomic<uint64_t>>> table;\n    size_t depth, width;\npublic:\n    ConcurrentCountMinSketch(size_t d, size_t w) : depth(d), width(w), table(d, std::vector<std::atomic<uint64_t>>(w)) {}\n    void add(const std::string& item) {\n        std::hash<std::string> hasher;\n        for (size_t i = 0; i < depth; ++i) {\n            size_t col = (hasher(item) + i * 0x9e3779b9) % width;\n            uint64_t current = table[i][col].load(std::memory_order_relaxed);\n            while (!table[i][col].compare_exchange_weak(current, current + 1, std::memory_order_release, std::memory_order_relaxed));\n        }\n    }\n};",
+        "wrong": "void add(const std::string& item) {\n    // Incorrect: Non-atomic increment causes race conditions under heavy multi-threaded streaming\n    table[0][0]++;\n}"
+      },
+      "common_mistakes": [
+        "Using standard non-atomic increments on sketch matrix slots, leading to lost updates under multi-threaded concurrency.",
+        "Failing to handle hash collisions properly, which can skew frequency estimation bounds."
+      ],
+      "best_practices": [
+        "Use robust independent hash functions or mixing steps per row to minimize systematic collision bias.",
+        "Leverage relaxed memory ordering for the initial load inside the CAS retry loop, paired with release-acquire semantics for the CAS operation."
+      ],
+      "when_to_use": "Ideal for high-throughput, real-time data streaming applications where memory is constrained and approximate frequency estimation of heavy hitters is sufficient.",
+      "when_not_to_use": "Avoid when exact frequency counts are mandatory or when the input cardinality is small enough to fit precise maps comfortably.",
+      "interview_questions": [
+        {
+          "question": "How do you guarantee thread safety without locks when multiple threads update the same counter slot in a Count-Min Sketch?",
+          "answer": "By using atomic compare-and-swap (CAS) loops with appropriate memory orderings to safely read and increment the target counter."
+        },
+        {
+          "question": "What is the primary trade-off made by a Count-Min Sketch regarding frequency queries?",
+          "answer": "It trades exact accuracy for bounded space, meaning it may overestimate frequencies due to hash collisions but will never underestimate them."
+        }
+      ],
+      "related_topics": [
+        "Count-Min Sketch",
+        "Hazard Pointers",
+        "Lock-Free Concurrent Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-28T00:17:52.146077+00:00",
+      "run_number": 6215
     }
   ]
 }
