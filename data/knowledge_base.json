@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6244,
-    "last_updated": "2026-12-29T23:08:43.640953+00:00",
-    "total_topics_learned": 6244
+    "total_runs": 6245,
+    "last_updated": "2026-12-29T23:18:56.973385+00:00",
+    "total_topics_learned": 6245
   },
   "entries": [
     {
@@ -296849,6 +296849,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T23:08:43.640931+00:00",
       "run_number": 6244
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-link Tree using atomic right-link-traversing and node-splitting CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent indexing and multi-core parallel database search execution in real-time enterprise database systems and concurrent transactional storage engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent B-link Tree extends classical B-trees by adding right-links to sibling nodes, allowing threads that encounter a node split to safely traverse horizontally rather than restarting searches from the root. This structure is crucial for achieving high-throughput, highly concurrent read and write operations in modern multi-core transactional database engines.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives for lock-free node modifications and splits.",
+        "Incorporates right-links on tree nodes to guide traversal during concurrent node-splitting operations.",
+        "Employs hazard pointer memory reclamation to safely free retired nodes without triggering use-after-free bugs in concurrent environments.",
+        "Ensures high scalability on multi-core systems by eliminating global lock contention during index lookups and updates."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic right-link traversal and node splitting logic using CAS primitives.",
+        "correct": "bool BLinkTree::insert(int key, void* value) {\n    Node* curr = findLeaf(key);\n    while (true) {\n        if (curr->tryInsert(key, value)) return true;\n        if (curr->isSplitNeeded()) {\n            Node* new_node = splitNode(curr);\n            CAS(&curr->right, curr->right, new_node);\n        }\n        curr = navigateRight(curr, key);\n    }\n}",
+        "wrong": "bool BLinkTree::insert(int key, void* value) {\n    std::lock_guard<std::mutex> lock(tree_mutex);\n    root->insert(key, value);\n}"
+      },
+      "common_mistakes": [
+        "Failing to account for concurrent splits during traversal, leading to missed keys or infinite loops.",
+        "Neglecting proper safe memory reclamation (like hazard pointers or epoch-based reclamation), causing severe memory leaks or segmentation faults."
+      ],
+      "best_practices": [
+        "Always validate node versions or use hazard pointers before dereferencing node pointers in concurrent readers.",
+        "Keep split and merge logic cleanly separated from lookup logic to minimize transaction rollback overhead."
+      ],
+      "when_to_use": "Use when building high-throughput in-memory database indexes or storage engines requiring intensive multi-threaded concurrent reads and writes.",
+      "when_not_to_use": "Avoid in single-threaded applications or memory-constrained environments where standard blocking B-trees or hash maps provide lower overhead and simpler maintenance.",
+      "interview_questions": [
+        {
+          "question": "How do right-links in a B-link tree solve the traversal problem during concurrent node splits?",
+          "answer": "Right-links provide a horizontal fallback path so that if a thread traverses down to a node that has already split, it can follow the right pointer to the sibling node rather than having to restart its search from the root."
+        },
+        {
+          "question": "Why is hazard pointer memory reclamation preferred over standard garbage collection in lock-free tree structures?",
+          "answer": "Hazard pointers allow threads to explicitly declare which nodes they are currently accessing, enabling safe, immediate reclamation of retired nodes without the unpredictable latency and overhead of traditional garbage collectors."
+        }
+      ],
+      "related_topics": [
+        "Lock-free skip lists",
+        "Epoch-based memory reclamation",
+        "Concurrent B-trees"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-29T23:18:56.973362+00:00",
+      "run_number": 6245
     }
   ]
 }
