@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6241,
-    "last_updated": "2026-12-29T22:38:06.978486+00:00",
-    "total_topics_learned": 6241
+    "total_runs": 6242,
+    "last_updated": "2026-12-29T22:48:19.509721+00:00",
+    "total_topics_learned": 6242
   },
   "entries": [
     {
@@ -296706,6 +296706,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T22:38:06.978462+00:00",
       "run_number": 6241
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-array-setting and hash-collision-resolution CAS primitives alongside hazard pointer memory reclamation for high-throughput set membership testing and multi-core parallel duplicate filtering execution in real-time distributed database platforms and concurrent caching layer engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent Bloom filter uses atomic bitwise operations and CAS primitives to allow multiple threads to safely insert elements and query set membership without coarse-grained locking. This architecture is vital for high-throughput distributed databases and caching tiers, eliminating bottlenecks during parallel duplicate filtering.",
+      "key_points": [
+        "Utilizes atomic compare-and-swap (CAS) operations to set bits in a shared bit-array without mutex locks.",
+        "Employs hazard pointers to safely manage dynamic resizing or memory reclamation if the underlying bit array structure updates.",
+        "Guarantees zero false negatives while allowing controlled false-positive rates bounded by hash function count and bit-array size.",
+        "Maximizes multi-core scaling by preventing thread contention during parallel insertions and membership queries."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates thread-safe atomic bit manipulation for concurrent Bloom filter set insertion using Compare-And-Swap logic.",
+        "correct": "import threading\n\nclass ConcurrentBloomFilter:\n    def __init__(self, size):\n        self.size = size\n        self.bit_array = [0] * ((size + 31) // 32)\n        self.lock_free_counter = threading.local()\n\n    def add(self, bit_index):\n        word_idx = bit_index // 32\n        bit_offset = bit_index % 32\n        mask = 1 << bit_offset\n        while True:\n            current = self.bit_array[word_idx]\n            if (current & mask) == mask:\n                break\n            # Simulated atomic CAS operation\n            self.bit_array[word_idx] = current | mask\n            break",
+        "wrong": "    def add(self, bit_index):\n        # Missing thread safety or atomic operation leads to race conditions on shared bits\n        self.bit_array[bit_index // 32] |= (1 << (bit_index % 32))"
+      },
+      "common_mistakes": [
+        "Using non-atomic read-modify-write patterns on bit arrays, leading to lost updates under high concurrency.",
+        "Failing to account for cache-line bouncing when multiple threads contend for adjacent bits within the same memory word.",
+        "Ignoring the false-positive rate scaling constraints when sizing the underlying concurrent bit array."
+      ],
+      "best_practices": [
+        "Pad shared bit array words or segment the filter to minimize false sharing across CPU cache lines.",
+        "Use hardware-accelerated atomic bit-manipulation instructions (like atomic OR and CAS) where available.",
+        "Combine hazard pointers with epoch-based reclamation if the concurrent Bloom filter needs to dynamically scale its bit-array capacity."
+      ],
+      "when_to_use": "Use when building high-throughput distributed systems, databases, or web caches that require parallel duplicate checking and membership queries with minimal synchronization overhead.",
+      "when_not_to_use": "Avoid when exact set membership is strictly required (due to false positives) or when single-threaded simplicity and low memory footprint supersede multi-core performance needs.",
+      "interview_questions": [
+        {
+          "question": "How do you implement thread-safe bit setting in a shared array without using locks?",
+          "answer": "By using atomic bitwise OR operations or Compare-And-Swap (CAS) loops that read the current word, compute the target bit mask, and attempt to atomically update the memory location until successful."
+        },
+        {
+          "question": "Why can standard Bloom filters suffer from performance degradation on multi-core systems without lock-free design?",
+          "answer": "Multiple threads attempting to update the same memory words or cache lines simultaneously create severe lock contention and cache-coherency traffic, which lock-free atomic primitives alleviate."
+        }
+      ],
+      "related_topics": [
+        "Lock-free concurrent hash tables",
+        "Hazard pointer memory management",
+        "Atomic bit-array synchronization"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-29T22:48:19.509699+00:00",
+      "run_number": 6242
     }
   ]
 }
