@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6238,
-    "last_updated": "2026-12-29T16:26:27.265532+00:00",
-    "total_topics_learned": 6238
+    "total_runs": 6239,
+    "last_updated": "2026-12-29T16:36:40.188368+00:00",
+    "total_topics_learned": 6239
   },
   "entries": [
     {
@@ -296565,6 +296565,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T16:26:27.265486+00:00",
       "run_number": 6238
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent TST (Ternary Search Tree) using atomic node-allocating and branch-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput prefix-based string searching and multi-core parallel dictionary lookups execution in real-time auto-complete search platforms and concurrent text indexing engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free Ternary Search Tree leveraging atomic compare-and-swap (CAS) operations for branch pointer manipulations and hazard pointers for safe memory reclamation. It enables high-throughput, multi-core concurrent prefix searches and dictionary lookups without traditional lock contention.",
+      "key_points": [
+        "Utilizes atomic branch-pointer-CAS primitives to link child nodes (low, equal, high) without global locks.",
+        "Employs hazard pointers to track active threads reading nodes, ensuring safe deferred reclamation and preventing ABA problems.",
+        "Combines the memory efficiency of tries with the speed and space balance of binary search trees in a concurrent setting.",
+        "Supports lock-free prefix routing and autocomplete suggestions across multiple concurrent execution cores."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic CAS-based insertion step for a TST child pointer using a hazard pointer guard.",
+        "correct": "bool insert_child(std::atomic<Node*>& child_ptr, Node* new_node, HazardPointer& hp) {\n    Node* current = hp.protect(child_ptr);\n    if (current != nullptr) return false;\n    return child_ptr.compare_exchange_strong(current, new_node);\n}",
+        "wrong": "bool insert_child(std::atomic<Node*>& child_ptr, Node* new_node) {\n    if (child_ptr.load() == nullptr) {\n        child_ptr.store(new_node);\n        return true;\n    }\n    return false;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before traversing child links, leading to use-after-free race conditions.",
+        "Neglecting the memory reclamation epoch or retirement queue, resulting in unbounded memory growth."
+      ],
+      "best_practices": [
+        "Always register accessed nodes into thread-local hazard pointer domains before reading or navigating child pointers.",
+        "Ensure lock-free retry loops use exponential backoff or thread yield mechanisms to mitigate high contention storms."
+      ],
+      "when_to_use": "Use when building high-concurrency auto-complete engines or real-time text indexers requiring frequent multi-threaded prefix lookups.",
+      "when_not_to_use": "Avoid in single-threaded applications or environments where simpler lock-based tries provide sufficient throughput with less implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free bugs in a lock-free Ternary Search Tree during concurrent node deletion?",
+          "answer": "Hazard pointers allow threads to declare which nodes they are currently reading. A node cannot be reclaimed until no thread holds a hazard pointer referencing it."
+        },
+        {
+          "question": "Why use atomic branch-pointer-CAS primitives instead of standard mutexes in a concurrent TST?",
+          "answer": "Mutexes introduce thread blocking, context-switching overhead, and convoy phenomena under high contention, whereas atomic CAS allows fine-grained, non-blocking progress."
+        }
+      ],
+      "related_topics": [
+        "lock-free radix tree",
+        "hazard pointer memory management",
+        "atomic compare-and-swap concurrency"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-29T16:36:40.188350+00:00",
+      "run_number": 6239
     }
   ]
 }
