@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6239,
-    "last_updated": "2026-12-29T16:36:40.188368+00:00",
-    "total_topics_learned": 6239
+    "total_runs": 6240,
+    "last_updated": "2026-12-29T16:47:02.579491+00:00",
+    "total_topics_learned": 6240
   },
   "entries": [
     {
@@ -296612,6 +296612,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T16:36:40.188350+00:00",
       "run_number": 6239
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Disjoint Set (Union-Find) data structure using atomic path-compression and rank-union CAS primitives alongside hazard pointer memory reclamation for high-throughput connected component analysis and multi-core parallel equivalence relation querying execution in real-time social network graph partitioning platforms and concurrent compiler type inference engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent Disjoint Set (Union-Find) data structure that handles concurrent unions and finds using atomic Compare-And-Swap (CAS) primitives and path compression. It ensures high-throughput safety without global locking, leveraging hazard pointers to securely manage memory reclamation under high core concurrency.",
+      "key_points": [
+        "Utilizes atomic pointer updates via CAS to safely modify parent and rank fields across multiple threads without explicit mutual exclusion locks.",
+        "Implements lock-free path compression to flatten tree structures during Find operations, ensuring logarithmic or near-constant amortized time complexity.",
+        "Employs rank-based union heuristics combined with atomic primitives to safely merge disjoint trees without introducing cycles or race conditions.",
+        "Integrates hazard pointers to protect nodes being traversed during concurrent modifications, preventing premature deallocation and use-after-free bugs."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic Find operation with lock-free path compression using CAS primitives.",
+        "correct": "Node* find(Node* node, HazardPointerContext& hp) {\n    Node* current = node;\n    while (true) {\n        Node* parent = hp.protect(current->parent);\n        if (parent == current) return current;\n        Node* grand_parent = hp.protect(parent->parent);\n        if (parent == grand_parent) return parent;\n        // Attempt path compression via CAS\n        if (atomic_compare_exchange_weak(&(current->parent), &parent, grand_parent)) {\n            current = grand_parent;\n        } else {\n            current = parent;\n        }\n    }\n}",
+        "wrong": "Node* find(Node* node) {\n    // Missing hazard pointers and atomic updates leads to race conditions and memory corruption\n    if (node->parent == node) return node;\n    return node->parent = find(node->parent);\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers during path compression, leading to use-after-free conditions if another thread deletes an intermediate node.",
+        "Attempting to perform structural modifications with standard non-atomic assignments, causing split-brain scenarios and data corruption under high multi-core contention."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointer protection before dereferencing node pointers in concurrent traversal loops.",
+        "Design retry loops carefully around CAS operations to gracefully handle contention when multiple threads try to update the same parent pointer."
+      ],
+      "when_to_use": "Use when multiple threads concurrently query and update equivalence relations at massive scale, such as in parallel graph algorithms or type inference.",
+      "when_not_to_use": "Avoid in single-threaded environments or low-throughput applications where the overhead of hazard pointers and CAS retry loops outweighs concurrency benefits.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem when performing atomic updates on parent pointers during concurrent Union-Find operations?",
+          "answer": "By pairing pointers with monotonically increasing version counters or by utilizing hazard pointers that track exact pointer instances being accessed."
+        },
+        {
+          "question": "Why is strict lock-free path compression difficult to implement in Union-Find, and how do CAS operations mitigate it?",
+          "answer": "Simultaneous path compression by multiple threads can cause conflicting parent updates; CAS primitives ensure that only one thread successfully updates the pointer while others safely retry."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Lock-Free Memory Reclamation",
+        "Lock-Free Radix Trees",
+        "Concurrent Work-Stealing Deques"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-29T16:47:02.579473+00:00",
+      "run_number": 6240
     }
   ]
 }
