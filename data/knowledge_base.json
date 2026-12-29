@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6232,
-    "last_updated": "2026-12-29T07:59:30.542117+00:00",
-    "total_topics_learned": 6232
+    "total_runs": 6233,
+    "last_updated": "2026-12-29T08:09:43.442864+00:00",
+    "total_topics_learned": 6233
   },
   "entries": [
     {
@@ -296279,6 +296279,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T07:59:30.542097+00:00",
       "run_number": 6232
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Spsc Queue using atomic ring-buffer-head-tail-loading and cache-line-padding CAS primitives alongside hazard pointer memory reclamation for high-throughput inter-thread telemetry passing and multi-core parallel logging execution in real-time telemetry collection platforms and concurrent diagnostic event streaming engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "An SPSC (Single-Producer Single-Consumer) queue is an optimized lock-free ring buffer structure that enables ultra-low-latency inter-thread communication. By relying on atomic operations and strict cache-line separation rather than heavy synchronization primitives, it prevents false sharing and achieves maximum memory throughput for streaming telemetry and logging pipelines.",
+      "key_points": [
+        "Utilizes atomic ring-buffer head and tail loading to coordinate producer and consumer indices without blocking locks.",
+        "Applies cache-line padding to prevent false sharing between separate CPU cores updating adjacent index variables.",
+        "Employs hazard pointer memory reclamation for safe and deterministic cleanup of dynamically allocated queue nodes or buffer blocks.",
+        "Provides deterministic, bounded execution latency critical for high-frequency telemetry tracking and diagnostic event streams."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the core concept of atomic head/tail index updates with cache-line alignment in an SPSC queue.",
+        "correct": "template<typename T, size_t Capacity>\nclass SPSCQueue {\n    struct CachePad {\n        alignas(64) std::atomic<size_t> value{0};\n    };\n    CachePad head;\n    CachePad tail;\n    T buffer[Capacity];\npublic:\n    bool push(const T& item) {\n        size_t current_tail = tail.value.load(std::memory_order_relaxed);\n        size_t current_head = head.value.load(std::memory_order_acquire);\n        if ((current_tail + 1) % Capacity == current_head) return false;\n        buffer[current_tail] = item;\n        tail.value.store((current_tail + 1) % Capacity, std::memory_order_release);\n        return true;\n    }\n};",
+        "wrong": "class NaiveQueue {\n    size_t head = 0, tail = 0;\n    int buffer[1024];\npublic:\n    bool push(int item) {\n        buffer[tail++] = item;\n        return true;\n    }\n};"
+      },
+      "common_mistakes": [
+        "Failing to use explicit memory orderings (like acquire-release), leading to instruction reordering and corrupted state reads across threads.",
+        "Placing the head and tail indices on the same cache line, causing severe hardware-level cache contention (false sharing)."
+      ],
+      "best_practices": [
+        "Ensure cache-line alignment (typically 64 bytes) for independent producer and consumer atomic variables.",
+        "Use memory_order_relaxed for local index reads and memory_order_release/acquire for cross-thread synchronization.",
+        "Pre-allocate the underlying ring buffer array to avoid dynamic allocation overhead during high-throughput execution."
+      ],
+      "when_to_use": "Use when you need extreme low-latency, lock-free communication strictly between one producer thread and one consumer thread.",
+      "when_not_to_use": "Avoid when your workload involves multiple producer threads or multiple consumer threads, as SPSC queues do not support multi-producer or multi-consumer concurrency safely.",
+      "interview_questions": [
+        {
+          "question": "Why is an SPSC queue significantly faster than a general MPMC queue?",
+          "answer": "Because it restricts access to a single producer and single consumer, eliminating the need for atomic CAS loops on every push/pop operation. Only simple loads and stores with correct memory orderings and cache padding are required."
+        },
+        {
+          "question": "What is false sharing and how does cache-line padding prevent it in an SPSC queue?",
+          "answer": "False sharing occurs when two independent threads modify variables residing on the same hardware cache line, forcing continuous cache invalidations between CPU cores. Cache-line padding ensures head and tail indices occupy separate cache lines."
+        }
+      ],
+      "related_topics": [
+        "Lock-free MPMC Queue",
+        "Memory Barriers and Memory Ordering",
+        "False Sharing and CPU Cache Architecture"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-29T08:09:43.442841+00:00",
+      "run_number": 6233
     }
   ]
 }
