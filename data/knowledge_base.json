@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6240,
-    "last_updated": "2026-12-29T16:47:02.579491+00:00",
-    "total_topics_learned": 6240
+    "total_runs": 6241,
+    "last_updated": "2026-12-29T22:38:06.978486+00:00",
+    "total_topics_learned": 6241
   },
   "entries": [
     {
@@ -296659,6 +296659,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T16:47:02.579473+00:00",
       "run_number": 6240
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LRU Cache using atomic node-touching and hash-bucket-CAS primitives alongside hazard pointer memory reclamation for high-throughput evictions and multi-core parallel key-value retrieval execution in real-time in-memory caching platforms and concurrent web proxy server engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free Least Recently Used (LRU) cache combining atomic hash-bucket updates and node reordering with hazard pointer reclamation. It is critical for scaling high-throughput in-memory data stores and web proxies under heavy multi-core contention without coarse-grained locking bottlenecks.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) primitives to update hash bucket pointers and manage hash-collision chains lock-free.",
+        "Employs hazard pointers to safely track and reclaim memory of evicted or repositioned cache nodes without suffering from the ABA problem.",
+        "Balances concurrent key-value lookups with efficient touch operations to re-order recency lists without blocking competing reader threads.",
+        "Maintains bounded capacity under high concurrency by executing safe asynchronous or atomic eviction routines when limits are exceeded."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the conceptual skeleton of managing thread-safe concurrent access boundaries using hazard-pointer style protection primitives.",
+        "correct": "class HazardPointerRegistry:\n    def __init__(self):\n        self.protected_nodes = set()\n    def protect(self, node):\n        self.protected_nodes.add(node)\n    def release(self, node):\n        self.protected_nodes.discard(node)\n    def is_safe_to_free(self, node):\n        return node not in self.protected_nodes",
+        "wrong": "class UnsafeCache:\n    def __init__(self):\n        self.store = {}\n    def get(self, key):\n        # Missing synchronization allows race conditions and corrupted pointer linkages during eviction\n        return self.store.get(key)"
+      },
+      "common_mistakes": [
+        "Failing to account for the ABA problem when updating next/prev pointers in doubly-linked LRU lists during concurrent updates.",
+        "Reclaiming memory of evicted nodes before ensuring all concurrent reader threads have cleared their hazard pointer references."
+      ],
+      "best_practices": [
+        "Always register thread-local hazard pointers prior to traversing lock-free hash buckets and linked lists.",
+        "Batch retirement of deleted nodes into a deferred reclamation queue to reduce atomic overhead and contention."
+      ],
+      "when_to_use": "Use when building high-performance in-memory caching layers, database buffer pools, or web proxy routing tiers that experience extreme read-write contention across many CPU cores.",
+      "when_not_to_use": "Avoid in single-threaded environments or applications with low throughput requirements, where standard synchronized data structures or simpler mutex-backed maps are easier to maintain and debug.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free bugs in a lock-free LRU cache?",
+          "answer": "Threads announce which nodes they are currently accessing by publishing pointers to hazard pointer slots. Before a node is permanently freed or reclaimed, the memory manager scans all active hazard pointers to ensure no thread holds a reference to it."
+        },
+        {
+          "question": "What is the primary challenge when implementing recency updates (LRU touch) in a lock-free manner?",
+          "answer": "Unlinking a node and moving it to the head of the list requires atomic updates to multiple pointers (predecessor and successor nodes), which cannot be performed via a single CAS instruction without auxiliary mechanisms like transactional memory or descriptor nodes."
+        }
+      ],
+      "related_topics": [
+        "Lock-free hash maps",
+        "Hazard pointer memory management",
+        "Concurrent skip lists"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-29T22:38:06.978462+00:00",
+      "run_number": 6241
     }
   ]
 }
