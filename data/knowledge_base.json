@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6234,
-    "last_updated": "2026-12-29T08:19:55.195715+00:00",
-    "total_topics_learned": 6234
+    "total_runs": 6235,
+    "last_updated": "2026-12-29T08:30:08.007605+00:00",
+    "total_topics_learned": 6235
   },
   "entries": [
     {
@@ -296374,6 +296374,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-29T08:19:55.195694+00:00",
       "run_number": 6234
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Work-Stealing Deque using atomic task-popping and deque-stealing CAS primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel load balancing execution in real-time asynchronous execution platforms and concurrent task-based runtime engine architectures",
+      "category": "algorithms",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free work-stealing deque allows multiple worker threads to push and pop tasks from their own local end of the queue while enabling idle threads to steal tasks from the opposite end using atomic CAS operations. This architecture maximizes CPU core utilization and minimizes contention in task-based parallel runtimes.",
+      "key_points": [
+        "Supports single-owner push and pop operations at the bottom of the deque with minimal synchronization overhead.",
+        "Enables concurrent thieves to steal items from the top of the deque utilizing atomic compare-and-swap (CAS) primitives.",
+        "Employs hazard pointers or epoch-based memory reclamation to safely manage dynamic memory allocation without locks.",
+        "Minimizes cache thrashing and contention through careful cache-line padding and decoupled owner-thief access points."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic bottom-push and safe multi-threaded steal operation mechanics.",
+        "correct": "void push(Task* t) { long b = bottom.load(std::memory_order_relaxed); long t_val = top.load(std::memory_order_acquire); array[b & mask] = t; std::atomic_thread_fence(std::memory_order_release); bottom.store(b + 1, std::memory_order_relaxed); }",
+        "wrong": "void push(Task* t) { array[bottom++] = t; }"
+      },
+      "common_mistakes": [
+        "Failing to use proper memory ordering barriers between the bottom index store and top index check during a steal operation.",
+        "Forgetting to handle race conditions when the deque becomes nearly empty, leading to double-pops or steals of the same task."
+      ],
+      "best_practices": [
+        "Always pair atomic operations with appropriate memory fences and release-acquire semantics to guarantee visibility across cores.",
+        "Integrate hazard pointers or robust epoch-based garbage collection to avoid use-after-free bugs when tasks or array buffers resize.",
+        "Use cache line padding (e.g., alignas(64)) on deque indices to prevent false sharing between owner and thief threads."
+      ],
+      "when_to_use": "Use when implementing high-performance task-parallel runtimes, thread pools, or async execution frameworks requiring optimal load balancing.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or environments where standard lock-based queues provide sufficient throughput with lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do owner pops and thief steals avoid locking each other out in a work-stealing deque?",
+          "answer": "The owner operates primarily on the bottom pointer using relaxed stores, while thieves access the top pointer via atomic CAS operations, only conflicting when the deque contains a single item."
+        },
+        {
+          "question": "Why are memory ordering constraints critical when resizing or reading indices in a lock-free work-stealing deque?",
+          "answer": "They ensure that task payloads written into the underlying array are fully visible to other threads before index updates are published via atomic loads and stores."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "SPSC Queue",
+        "Hazard Pointer Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-29T08:30:08.007584+00:00",
+      "run_number": 6235
     }
   ]
 }
