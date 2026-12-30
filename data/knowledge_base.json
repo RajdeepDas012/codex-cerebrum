@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6256,
-    "last_updated": "2026-12-30T12:11:18.411949+00:00",
-    "total_topics_learned": 6256
+    "total_runs": 6257,
+    "last_updated": "2026-12-30T12:21:35.350077+00:00",
+    "total_topics_learned": 6257
   },
   "entries": [
     {
@@ -297416,6 +297416,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-30T12:11:18.411928+00:00",
       "run_number": 6256
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent B-Tree using atomic node-merging and leaf-redistribution CAS primitives alongside hazard pointer memory reclamation for high-throughput balanced record insertions and multi-core parallel sorted range traversal execution in real-time transactional databases and concurrent key-value storage engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free concurrent B-Tree utilizing atomic compare-and-swap (CAS) operations for node merging and leaf redistribution, coupled with hazard pointers to safely manage dynamic memory reclamation under high thread contention. It is vital for achieving scalable throughput and deterministic balance properties in modern multi-core transactional storage engines.",
+      "key_points": [
+        "Uses atomic primitives like CAS to orchestrate lock-free tree modifications such as node-merging and leaf-redistribution without global mutex bottlenecks.",
+        "Employs hazard pointers to shield concurrently accessed tree nodes from premature memory reclamation by other active threads.",
+        "Enables high-throughput balanced record insertions while guaranteeing safe concurrent execution paths for multi-core parallel sorted range traversals.",
+        "Resolves ABA problems inherent in pointer-based lock-free data structures during concurrent splits and merges."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates hazard pointer registration before navigating a lock-free B-Tree node pointer.",
+        "correct": "void* hazard_ptr = hazard_mgr.protect(0, node->child_atomic.load());\nif (node->is_obsolete()) { /* retry */ }\n// safely access hazard-protected node",
+        "wrong": "void* raw_ptr = node->child_atomic.load();\n// node might be deleted and freed by another thread here\naccess(raw_ptr);"
+      },
+      "common_mistakes": [
+        "Failing to protect nodes with hazard pointers before loading child references, leading to use-after-free bugs.",
+        "Neglecting the ABA problem on atomic pointers during concurrent node splits and structural rebalancing operations."
+      ],
+      "best_practices": [
+        "Always clear and retire hazard pointers promptly after completing read or modification steps on tree nodes.",
+        "Design explicit state flags within tree nodes to signal pending structural changes (e.g., merging or splitting) to cooperating threads."
+      ],
+      "when_to_use": "When building high-performance storage engines, in-memory databases, or real-time transactional platforms that require intensive parallel sorted range scans and write operations.",
+      "when_not_to_use": "In single-threaded environments or simple applications where standard lock-based data structures provide sufficient throughput with less implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent use-after-free errors in a lock-free B-Tree?",
+          "answer": "Hazard pointers allow threads to publish which nodes they are currently accessing so that reclaiming threads know to defer memory deallocation until no thread holds a hazard reference to that node."
+        },
+        {
+          "question": "What is the primary challenge when implementing lock-free node-merging in a B-Tree?",
+          "answer": "Ensuring atomic synchronization across multiple parent and child pointers simultaneously to prevent dangling references or lost updates during concurrent structural compression."
+        }
+      ],
+      "related_topics": [
+        "Lock-free skip lists",
+        "Hazard pointer memory management",
+        "Concurrent buffer pool management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-30T12:21:35.350058+00:00",
+      "run_number": 6257
     }
   ]
 }
