@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6252,
-    "last_updated": "2026-12-30T04:13:05.200111+00:00",
-    "total_topics_learned": 6252
+    "total_runs": 6253,
+    "last_updated": "2026-12-30T11:40:30.192041+00:00",
+    "total_topics_learned": 6253
   },
   "entries": [
     {
@@ -297226,6 +297226,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-30T04:13:05.200091+00:00",
       "run_number": 6252
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LRU-K Cache using atomic hit-history-tracking and timestamp-ordering CAS primitives alongside hazard pointer memory reclamation for high-throughput multi-page-replacement and multi-core parallel buffer pool management execution in real-time relational database management systems and concurrent storage tiering engine architectures",
+      "category": "databases",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the architecture of a lock-free concurrent LRU-K cache designed for high-performance database buffer pools. By combining atomic hit-history updates, timestamp-ordered candidate selection, and hazard pointers, it prevents race conditions during multi-page eviction and replacement without relying on global locks.",
+      "key_points": [
+        "Utilizes atomic compare-and-swap (CAS) primitives for thread-safe hit-history tracking and timestamp ordering.",
+        "Employs hazard pointers to safely manage memory reclamation of evicted cache pages in multi-threaded environments.",
+        "Implements the LRU-K page replacement algorithm, prioritizing pages based on the backward distance to their K-th reference.",
+        "Maximizes throughput in database buffer pools by avoiding lock contention across parallel page read and write operations."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the concept of tracking hit history for LRU-K eviction using atomic updates.",
+        "correct": "import threading\n\nclass LRUKEntry:\n    def __init__(self, key, k):\n        self.key = key\n        self.k = k\n        self.history = []\n        self.lock = threading.Lock()\n\n    def record_access(self, timestamp):\n        with self.lock:\n            self.history.append(timestamp)\n            if len(self.history) > self.k:\n                self.history.pop(0)\n\n    def get_backward_distance(self, current_time):\n        with self.lock:\n            if len(self.history) < self.k:\n                return float('inf')\n            return current_time - self.history[0]",
+        "wrong": "class LRUKEntry:\n    def __init__(self, key):\n        self.history = []\n    def record_access(self, t):\n        self.history.append(t) # Unsynchronized access leading to race conditions"
+      },
+      "common_mistakes": [
+        "Failing to protect freed cache nodes with hazard pointers, leading to use-after-free bugs during concurrent evictions.",
+        "Using coarse-grained locks on metadata structures, which bottlenecks throughput on multi-core database systems."
+      ],
+      "best_practices": [
+        "Isolate hazard pointer record lists per thread to minimize synchronization overhead during safe reclamation checks.",
+        "Bound the size of the hit history array per page to avoid unbounded memory growth under continuous scan workloads."
+      ],
+      "when_to_use": "Use when building high-concurrency database storage engines or caching layers that require predictable page replacement policies under heavy multi-threaded read/write workloads.",
+      "when_not_to_use": "Avoid in single-threaded applications or low-throughput systems where simpler locking strategies or standard LRU caches provide sufficient performance with lower code complexity.",
+      "interview_questions": [
+        {
+          "question": "How does LRU-K improve upon standard LRU in database buffer pool management?",
+          "answer": "LRU-K tracks the last K references to a page rather than just the single most recent access, preventing frequently scanned pages from polluting the cache and evicting hot pages."
+        },
+        {
+          "question": "Why are hazard pointers preferred over garbage collection in lock-free database caches?",
+          "answer": "Hazard pointers offer deterministic, low-latency memory reclamation without stop-the-world pauses, which is critical for real-time relational database performance."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent Hash Map",
+        "Database Buffer Pool Management",
+        "Hazard Pointer Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-30T11:40:30.192004+00:00",
+      "run_number": 6253
     }
   ]
 }
