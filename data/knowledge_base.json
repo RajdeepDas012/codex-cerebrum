@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6253,
-    "last_updated": "2026-12-30T11:40:30.192041+00:00",
-    "total_topics_learned": 6253
+    "total_runs": 6254,
+    "last_updated": "2026-12-30T11:50:46.194256+00:00",
+    "total_topics_learned": 6254
   },
   "entries": [
     {
@@ -297273,6 +297273,55 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-30T11:40:30.192004+00:00",
       "run_number": 6253
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded MPSC (Multi-Producer Single-Consumer) Queue using atomic ticket-allocation and head-tail-wrapping CAS primitives alongside hazard pointer memory reclamation for high-throughput log aggregation and multi-core parallel job dispatching execution in real-time telemetry pipelines and concurrent event processing engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free, bounded Multi-Producer Single-Consumer queue utilizing atomic ticket-based reservation and ring-buffer wrapping. It matters because it allows multiple producer threads to safely enqueue items concurrently without mutex contention while maintaining sequential consumption by a single consumer thread.",
+      "key_points": [
+        "Atomic ticket allocation guarantees linearizable order of entry for multiple concurrent producers.",
+        "Bounded ring-buffer layout avoids dynamic memory allocation overhead during steady-state operation.",
+        "Head-tail wrapping manages circular buffer boundaries safely without race conditions.",
+        "Hazard pointer memory reclamation ensures safe reuse and destruction of node states in lock-free contexts."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates atomic ticket allocation simulation for a bounded MPSC queue",
+        "correct": "import threading\nimport atomic\n\nclass BoundedMPSCQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.buffer = [None] * capacity\n        self.head = 0\n        self.tail = 0\n        self.ticket = 0\n\n    def enqueue(self, item):\n        # Atomic ticket allocation for producers\n        ticket_val = self.ticket\n        while not self._compare_and_set_ticket(ticket_val, ticket_val + 1):\n            ticket_val = self.ticket\n        idx = ticket_val % self.capacity\n        self.buffer[idx] = item\n\n    def _compare_and_set_ticket(self, expected, desired):\n        # Simulated atomic CAS for ticket increment\n        if self.ticket == expected:\n            self.ticket = desired\n            return True\n        return False",
+        "wrong": "class UnsafeQueue:\n    def __init__(self):\n        self.queue = []\n    def enqueue(self, item):\n        self.queue.append(item) # Non-atomic mutation prone to race conditions"
+      },
+      "common_mistakes": [
+        "Failing to handle buffer full conditions when producers outpace the single consumer.",
+        "Using locks or mutexes instead of pure atomic primitives, negating the lock-free performance guarantees.",
+        "Incorrect modulo arithmetic on ring buffer wrapping under high overflow/underflow scenarios."
+      ],
+      "best_practices": [
+        "Use relaxed memory ordering for non-dependent reads and acquire-release semantics for synchronization boundaries.",
+        "Pre-allocate the buffer capacity to completely avoid runtime allocations in the critical path.",
+        "Implement backoff strategies for producers when the bounded queue capacity is temporarily saturated."
+      ],
+      "when_to_use": "Use when multiple concurrent threads need to submit logs, tasks, or events to a single worker consumer thread with minimal latency.",
+      "when_not_to_use": "Do not use when multiple consumer threads require pulling items simultaneously; use an MPMC queue instead.",
+      "interview_questions": [
+        {
+          "question": "How does ticket allocation prevent race conditions among multiple producer threads in an MPSC queue?",
+          "answer": "Ticket allocation uses an atomic fetch-and-add instruction to assign each producer a unique sequential ticket index, ensuring each thread writes to a distinct slot in the ring buffer without overlapping."
+        },
+        {
+          "question": "Why is hazard pointer reclamation necessary in lock-free data structures?",
+          "answer": "Hazard pointers allow threads to safely announce which nodes they are currently accessing, preventing other threads from prematurely freeing or recycling those memory blocks while in flight."
+        }
+      ],
+      "related_topics": [
+        "Lock-free SPSC Queues",
+        "Atomic Ring Buffers",
+        "Hazard Pointer Memory Management"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-30T11:50:46.194237+00:00",
+      "run_number": 6254
     }
   ]
 }
