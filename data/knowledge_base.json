@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6265,
-    "last_updated": "2026-12-31T00:57:15.690197+00:00",
-    "total_topics_learned": 6265
+    "total_runs": 6266,
+    "last_updated": "2026-12-31T01:07:36.930728+00:00",
+    "total_topics_learned": 6266
   },
   "entries": [
     {
@@ -297841,6 +297841,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-31T00:57:15.690177+00:00",
       "run_number": 6265
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bounded SPSC (Single-Producer Single-Consumer) Ring Buffer using atomic sequence-number-tracking and head-tail-wrapping CAS primitives alongside hazard pointer memory reclamation for high-throughput inter-thread messaging and multi-core parallel streaming execution in real-time high-frequency trading platforms and concurrent audio processing engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free Single-Producer Single-Consumer (SPSC) bounded ring buffer utilizes atomic operations and memory barriers to allow one thread to push and another thread to pop items without locks. It eliminates kernel context switching overhead, making it ideal for ultra-low-latency inter-thread communication.",
+      "key_points": [
+        "Operates without mutexes or locks, relying entirely on atomic operations and memory ordering constraints.",
+        "Restricts access strictly to one producer thread and one consumer thread, drastically simplifying synchronization.",
+        "Uses a fixed-size contiguous array with wrap-around head and tail indices to avoid dynamic memory allocation during runtime.",
+        "Employs sequence numbers or acquire-release memory semantics to prevent instruction reordering by the CPU or compiler."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic head-tail wrapping enqueue operation for an SPSC ring buffer",
+        "correct": "template <typename T, size_t Capacity>\nclass SPSCQueue {\n    std::array<T, Capacity> buffer_;\n    std::atomic<size_t> head_{0};\n    std::atomic<size_t> tail_{0};\npublic:\n    bool push(const T& item) {\n        const size_t current_tail = tail_.load(std::memory_order_relaxed);\n        const size_t current_head = head_.load(std::memory_order_acquire);\n        if (current_tail - current_head >= Capacity) return false;\n        buffer_[current_tail % Capacity] = item;\n        tail_.store(current_tail + 1, std::memory_order_release);\n        return true;\n    }\n};",
+        "wrong": "template <typename T>\nclass BadQueue {\n    std::mutex mtx;\n    std::queue<T> q;\npublic:\n    bool push(const T& item) {\n        std::lock_guard<std::mutex> lock(mtx);\n        q.push(item);\n        return true;\n    }\n};"
+      },
+      "common_mistakes": [
+        "Using sequential consistency (`std::memory_order_seq_cst`) everywhere, which introduces unnecessary CPU pipeline stalls.",
+        "Failing to account for integer overflow on head and tail counters when calculating capacity limits."
+      ],
+      "best_practices": [
+        "Apply `std::memory_order_acquire` when reading indexes modified by the opposing thread and `std::memory_order_release` when writing.",
+        "Pad atomic head and tail variables to separate cache lines (e.g., 64 bytes) to completely eliminate false sharing between CPU cores."
+      ],
+      "when_to_use": "When passing high-frequency data streams between precisely two threads where absolute lowest latency and zero blocking are required.",
+      "when_not_to_use": "When multiple producer or multiple consumer threads must access the queue simultaneously, which requires MPMC structures.",
+      "interview_questions": [
+        {
+          "question": "Why is an SPSC queue significantly faster and simpler to implement than an MPMC queue?",
+          "answer": "Because there is only one writer and one reader, head and tail index updates do not contend with threads of the same role, eliminating the need for CAS retry loops."
+        },
+        {
+          "question": "What is false sharing, and how do you prevent it in a ring buffer implementation?",
+          "answer": "False sharing occurs when two independent variables accessed by different CPU cores reside on the same cache line. It is prevented by padding the atomic head and tail variables to align with 64-byte cache line boundaries."
+        }
+      ],
+      "related_topics": [
+        "MPMC Lock-Free Queue",
+        "Memory Barriers and CPU Caches",
+        "False Sharing Mitigation"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-31T01:07:36.930708+00:00",
+      "run_number": 6266
     }
   ]
 }
