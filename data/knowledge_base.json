@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6271,
-    "last_updated": "2026-12-31T07:51:39.855441+00:00",
-    "total_topics_learned": 6271
+    "total_runs": 6272,
+    "last_updated": "2026-12-31T08:01:51.990152+00:00",
+    "total_topics_learned": 6272
   },
   "entries": [
     {
@@ -298127,6 +298127,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-31T07:51:39.855422+00:00",
       "run_number": 6271
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Splay Tree using atomic root-rotation and self-balancing access-splaying CAS primitives alongside hazard pointer memory reclamation for high-throughput frequently-accessed element retrieval and multi-core parallel self-adjusting search tree execution in real-time memory management platforms and concurrent caching storage engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free concurrent Splay Tree that handles highly skewed workloads by moving recently accessed elements close to the root using atomic Compare-And-Swap (CAS) primitives and hazard pointers for safe memory management. It is vital for high-throughput, multi-threaded caching layers where frequently accessed keys demand low-latency retrieval without global lock contention.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) operations to safely manipulate node pointers during rotations without locking.",
+        "Implements self-adjusting splay operations (zig, zig-zag, zig-zig) to ensure recently accessed nodes migrate toward the root concurrently.",
+        "Employs hazard pointers to track threads actively accessing nodes, preventing premature memory reclamation and ABA problems.",
+        "Delivers high-throughput concurrent access ideal for caching systems with non-uniform (Zipfian) query distributions."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates an atomic node pointer CAS attempt for updating a tree child reference during splay restructuring.",
+        "correct": "bool update_child(std::atomic<Node*>& parent_ptr, Node* expected, Node* desired) {\n    return parent_ptr.compare_exchange_strong(expected, desired);\n}",
+        "wrong": "Node* update_child(Node* parent, Node* desired) {\n    parent->right = desired;\n    return parent;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect intermediate traversal nodes with hazard pointers, leading to use-after-free vulnerabilities under high concurrency.",
+        "Attempting full global tree balancing in a single massive CAS operation instead of breaking restructuring down into localized atomic pointer updates."
+      ],
+      "best_practices": [
+        "Use hazard pointers or epoch-based memory reclamation to manage deferred node deallocation safely in lock-free trees.",
+        "Keep splaying operations localized or decoupled from read operations if the overhead of structural modification under heavy contention outweighs the locality benefits."
+      ],
+      "when_to_use": "Use when workloads exhibit strong temporal locality (Zipfian distribution) and require high-throughput concurrent access without reader-writer lock bottlenecks.",
+      "when_not_to_use": "Avoid when memory access patterns are uniformly random, as the overhead of splay restructuring will degrade performance compared to simpler concurrent search trees.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent race conditions during concurrent rotations in a lock-free Splay Tree?",
+          "answer": "By utilizing fine-grained atomic CAS operations on parent-child pointers alongside hazard pointers to ensure nodes being rotated are not concurrently freed or modified."
+        },
+        {
+          "question": "Why might a lock-free Splay Tree perform worse than a lock-free AVL tree under uniform random workloads?",
+          "answer": "Because splaying alters the tree structure on every access, introducing heavy CAS contention and restructuring overhead without providing the locality benefits that justify the splay operations."
+        }
+      ],
+      "related_topics": [
+        "Lock-free B+ Trees",
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Concurrent Self-Balancing Binary Search Trees"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-31T08:01:51.990131+00:00",
+      "run_number": 6272
     }
   ]
 }
