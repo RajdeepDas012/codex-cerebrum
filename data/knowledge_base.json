@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6284,
-    "last_updated": "2026-12-31T23:03:35.422180+00:00",
-    "total_topics_learned": 6284
+    "total_runs": 6285,
+    "last_updated": "2026-12-31T23:13:53.032781+00:00",
+    "total_topics_learned": 6285
   },
   "entries": [
     {
@@ -298740,6 +298740,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-31T23:03:35.422160+00:00",
       "run_number": 6284
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Lock-Free MPMC (Multi-Producer Multi-Consumer) Bounded Queue using atomic sequence-stamp-cas and tail-head-pointer-wrapping primitives alongside hazard pointer memory reclamation for high-throughput concurrent message passing and multi-core parallel task distribution execution in real-time actor framework platforms and concurrent messaging broker engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "An MPMC bounded queue uses atomic sequence stamps and tail/head pointer wrapping to achieve lock-free concurrent message passing across multiple threads. It matters because it eliminates mutex contention in high-throughput messaging brokers and actor-based parallel runtime environments.",
+      "key_points": [
+        "Utilizes atomic sequence-stamp CAS primitives to track node states and prevent race conditions between producers and consumers.",
+        "Employs tail and head pointer wrapping to manage ring buffer boundaries safely without locks.",
+        "Leverages hazard pointer memory reclamation to ensure safe memory management without blocking concurrent threads.",
+        "Provides high-throughput concurrent message passing and parallel task distribution for real-time actor frameworks."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic enqueue operation using sequence stamps in an MPMC bounded queue",
+        "correct": "bool enqueue(T const& data) {\n    cell_t* cell;\n    size_t pos = tail_.load(std::memory_order_relaxed);\n    for (;;) {\n        cell = &buffer_[pos & mask_];\n        size_t seq = cell->sequence.load(std::memory_order_acquire);\n        intptr_t dif = (intptr_t)seq - (intptr_t)pos;\n        if (dif == 0) {\n            if (tail_.compare_exchange_weak(pos, pos + 1, std::memory_order_relaxed)) break;\n        } else if (dif < 0) {\n            return false;\n        } else {\n            pos = tail_.load(std::memory_order_relaxed);\n        }\n    }\n    cell->data = data;\n    cell->sequence.store(pos + 1, std::memory_order_release);\n    return true;\n}",
+        "wrong": "bool enqueue(T const& data) {\n    size_t pos = tail_++;\n    buffer_[pos & mask_].data = data;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to handle sequence number wrap-around properly, causing ABA-like race conditions.",
+        "Incorrect memory ordering (e.g., using relaxed memory order where acquire-release semantics are mandatory)."
+      ],
+      "best_practices": [
+        "Pad atomic variables to prevent false sharing across CPU cache lines.",
+        "Use power-of-two buffer sizing to enable fast bitwise operations for pointer wrapping.",
+        "Combine atomic sequence validation with careful thread scheduling hints like yield or backoff."
+      ],
+      "when_to_use": "When building high-performance actor frameworks, messaging brokers, or thread pools requiring contention-free multi-producer multi-consumer task distribution.",
+      "when_not_to_use": "When memory usage must be strictly minimized and unbounded dynamic resizing is required, or when target platforms lack strong native atomic primitives.",
+      "interview_questions": [
+        {
+          "question": "How do sequence stamps prevent producers from overwriting unconsumed slots in a lock-free ring buffer?",
+          "answer": "Each slot maintains an atomic sequence number initialized to its index. A producer checks if the cell's sequence equals the expected tail position; if it does, it claims the slot via CAS and updates the sequence upon completion."
+        },
+        {
+          "question": "Why is a bounded MPMC queue often preferred over an unbounded lock-free queue in messaging brokers?",
+          "answer": "A bounded queue prevents unbounded memory consumption under heavy load and naturally provides backpressure to fast producers."
+        }
+      ],
+      "related_topics": [
+        "Lock-Free Single-Producer Single-Consumer Queue",
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "False Sharing and Cache Optimization in Multithreading"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2026-12-31T23:13:53.032761+00:00",
+      "run_number": 6285
     }
   ]
 }
