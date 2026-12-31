@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6275,
-    "last_updated": "2026-12-31T08:32:30.827767+00:00",
-    "total_topics_learned": 6275
+    "total_runs": 6276,
+    "last_updated": "2026-12-31T08:42:42.861857+00:00",
+    "total_topics_learned": 6276
   },
   "entries": [
     {
@@ -298315,6 +298315,54 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-31T08:32:30.827744+00:00",
       "run_number": 6275
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Consistent Hashing ring using atomic vnode-remapping and node-ring-mutation CAS primitives alongside hazard pointer memory reclamation for high-throughput distributed load balancing and multi-core parallel key routing execution in real-time cloud caching platforms and concurrent distributed storage cluster engine architectures",
+      "category": "system-design",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free consistent hashing ring optimized for multi-core environments, utilizing atomic Compare-And-Swap (CAS) primitives and hazard pointers. It enables high-throughput, thread-safe virtual node remapping and ring mutations without blocking reader threads during heavy distributed key routing workloads.",
+      "key_points": [
+        "Uses atomic operations and CAS primitives to manage ring modifications (such as node additions and removals) without global locks.",
+        "Employs virtual nodes (vnodes) to evenly distribute partition keys across physical servers and minimize data movement during cluster rebalancing.",
+        "Integrates hazard pointers to safely manage concurrent memory reclamation of removed ring segments and vnode mappings without thread starvation.",
+        "Guarantees high-throughput parallel key lookups in real-time cloud caching platforms and distributed storage clusters."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the conceptual immutable ring update pattern using atomic reference swapping for lock-free updates",
+        "correct": "import threading\nimport atomic\n\nclass LockFreeRing:\n    def __init__(self):\n        self._ring = atomic.AtomicReference([])\n\n    def add_node(self, node_id):\n        while True:\n            current = self._ring.get()\n            new_ring = sorted(current + [node_id])\n            if self._ring.compare_and_set(current, new_ring):\n                break",
+        "wrong": "class UnsafeRing:\n    def __init__(self):\n        self.ring = []\n        self.lock = threading.Lock()\n\n    def add_node(self, node_id):\n        with self.lock:\n            self.ring.append(node_id)\n            self.ring.sort()"
+      },
+      "common_mistakes": [
+        "Relying on coarse-grained mutexes for ring mutations, which creates bottlenecks under high-concurrency key routing.",
+        "Failing to safely reclaim memory for deleted vnodes, leading to memory leaks or use-after-free race conditions."
+      ],
+      "best_practices": [
+        "Design the ring structure as immutable snapshots to allow lock-free, wait-free reads by routing threads.",
+        "Use hazard pointers or epoch-based memory reclamation to defer destruction of old ring nodes until all active readers have detached.",
+        "Tune the number of virtual nodes per physical node to balance lookup time complexity against memory consumption."
+      ],
+      "when_to_use": "Use when building distributed storage engines, cloud caching layers, or partition routers requiring ultra-low latency, lock-free lookups, and frequent dynamic cluster topology changes.",
+      "when_not_to_use": "Avoid in single-threaded applications or small-scale systems where standard hash maps or simple synchronized lists provide sufficient performance with lower implementation complexity.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent ring mutations (node additions/removals) without using global locks?",
+          "answer": "By treating the ring structure as immutable and using atomic CAS operations to swap pointers to newly computed ring versions, while utilizing hazard pointers for safe memory reclamation."
+        },
+        {
+          "question": "What is the purpose of virtual nodes in a consistent hashing ring?",
+          "answer": "Virtual nodes map physical servers to multiple positions on the hash ring, ensuring an even distribution of keys and preventing hot spots when nodes join or leave."
+        }
+      ],
+      "related_topics": [
+        "Consistent Hashing",
+        "Lock-Free Data Structures",
+        "Hazard Pointers and Memory Reclamation"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-31T08:42:42.861836+00:00",
+      "run_number": 6276
     }
   ]
 }
