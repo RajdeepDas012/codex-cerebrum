@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6266,
-    "last_updated": "2026-12-31T01:07:36.930728+00:00",
-    "total_topics_learned": 6266
+    "total_runs": 6267,
+    "last_updated": "2026-12-31T01:18:04.333871+00:00",
+    "total_topics_learned": 6267
   },
   "entries": [
     {
@@ -297888,6 +297888,53 @@
       "confidence_score": 0.98,
       "learned_at": "2026-12-31T01:07:36.930708+00:00",
       "run_number": 6266
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Radix Tree using atomic bit-testing and child-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput IP routing table lookups and multi-core parallel prefix routing execution in real-time software-defined networking platforms and concurrent packet forwarding engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a highly concurrent, lock-free Radix Tree tailored for prefix-based data lookups like IP routing tables. By utilizing atomic compare-and-swap (CAS) operations on child pointers and combining them with hazard pointers, it ensures safe, wait-free reads and lock-free updates across multiple cores without global locks.",
+      "key_points": [
+        "Utilizes atomic bit-testing to navigate tree paths based on prefix bits efficiently.",
+        "Employs child-pointer CAS primitives to safely insert new nodes or branches under concurrent modifications.",
+        "Integrates hazard pointer memory reclamation to prevent premature freeing of nodes currently traversed by other threads.",
+        "Maximizes throughput in software-defined networking (SDN) and packet forwarding engines by eliminating lock contention."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic node pointer updates using compare_exchange_weak in a concurrent radix tree.",
+        "correct": "bool insert_child(Node* parent, int bit, Node* newNode) {\n    return parent->children[bit].compare_exchange_strong(nullptr, newNode);\n}",
+        "wrong": "bool insert_child(Node* parent, int bit, Node* newNode) {\n    if (parent->children[bit] == nullptr) {\n        parent->children[bit] = newNode;\n        return true;\n    }\n    return false;\n}"
+      },
+      "common_mistakes": [
+        "Failing to protect tree traversal nodes with hazard pointers, leading to use-after-free bugs during concurrent node splitting or deletion.",
+        "Using blocking synchronization primitives (like mutexes) inside low-latency packet forwarding paths, causing throughput bottlenecks."
+      ],
+      "best_practices": [
+        "Always acquire hazard pointers prior to reading child pointers during traversal to ensure thread-safe memory reclamation.",
+        "Keep node modification logic fine-grained, utilizing atomic operations specifically on the exact branch or child pointer being altered."
+      ],
+      "when_to_use": "Use when building ultra-high-throughput network routing tables, longest-prefix matching services, or concurrent in-memory routing lookups requiring lock-free multi-core scaling.",
+      "when_not_to_use": "Avoid when memory footprint is severely constrained and standard single-threaded trees suffice, or when write concurrency is extremely low and simple mutex protection is adequate.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent race conditions when a thread deletes a node from a lock-free Radix Tree?",
+          "answer": "Hazard pointers allow a reading thread to register a node it is currently accessing. Deletion routines check these protected pointers and defer actual memory deallocation until no active thread references the target node."
+        },
+        {
+          "question": "Why are atomic CAS primitives preferred over mutexes in high-performance IP routing lookup engines?",
+          "answer": "CAS primitives avoid context switching, thread blocking, and priority inversion overhead, allowing multiple cores to perform lookups and insertions concurrently without global serialization bottlenecks."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Skip List",
+        "Hazard Pointer Memory Management",
+        "Concurrent Trie Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-31T01:18:04.333850+00:00",
+      "run_number": 6267
     }
   ]
 }
