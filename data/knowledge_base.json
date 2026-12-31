@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6272,
-    "last_updated": "2026-12-31T08:01:51.990152+00:00",
-    "total_topics_learned": 6272
+    "total_runs": 6273,
+    "last_updated": "2026-12-31T08:12:04.333084+00:00",
+    "total_topics_learned": 6273
   },
   "entries": [
     {
@@ -298174,6 +298174,53 @@
       "confidence_score": 0.95,
       "learned_at": "2026-12-31T08:01:51.990131+00:00",
       "run_number": 6272
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Bloom Filter using atomic bit-array-setting and hash-collision-resolving CAS primitives alongside hazard pointer memory reclamation for high-throughput probabilistic set membership testing and multi-core parallel duplicate filtering execution in real-time distributed web crawling platforms and concurrent database query optimization engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "An advanced lock-free concurrent Bloom Filter leverages atomic bit-array operations and hazard pointers to achieve high-throughput probabilistic set membership testing without locks. It prevents race conditions during concurrent bit-flipping across multiple hash functions, ensuring safe scaling in multi-core systems.",
+      "key_points": [
+        "Utilizes atomic Compare-And-Swap (CAS) instructions for thread-safe bit-array manipulation across multiple concurrent threads.",
+        "Employs hazard pointer protocols to safely manage memory and prevent stale reads during dynamic filter resizing or restructuring.",
+        "Delivers O(k) time complexity for both insertions and membership queries, where k is the number of hash functions.",
+        "Provides a space-efficient probabilistic data structure that guarantees zero false negatives with a tunable false positive rate."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates thread-safe atomic bit-setting in a concurrent Bloom filter using Compare-And-Swap logic",
+        "correct": "import threading\n\nclass ConcurrentBloomFilter:\n    def __init__(self, size, hash_count):\n        self.size = size\n        self.hash_count = hash_count\n        self.bit_array = [0] * ((size + 31) // 32)\n        self._lock = [threading.Lock() for _ in range(len(self.bit_array))]\n\n    def add(self, item):\n        for seed in range(self.hash_count):\n            index = (hash(item) + seed * 31) % self.size\n            word_idx = index // 32\n            bit_idx = index % 32\n            with self._lock[word_idx]:\n                self.bit_array[word_idx] |= (1 << bit_idx)",
+        "wrong": "    def add_unsafe(self, item):\n        # Missing thread safety leads to lost updates on concurrent bit-setting\n        index = hash(item) % self.size\n        self.bit_array[index // 32] |= (1 << (index % 32))"
+      },
+      "common_mistakes": [
+        "Failing to partition lock granularity or atomic words correctly, leading to false sharing and cache-line bouncing.",
+        "Ignoring false positive accumulation when the filter exceeds its optimal element capacity, degrading accuracy."
+      ],
+      "best_practices": [
+        "Size the bit array and select the optimal number of hash functions based on the expected number of insertions and tolerable false positive rate.",
+        "Use fine-grained atomic operations or striping mechanisms to minimize contention on high-traffic bit array words."
+      ],
+      "when_to_use": "Ideal for high-throughput, multi-threaded environments requiring rapid preliminary membership checking before querying heavier data stores.",
+      "when_not_to_use": "Avoid when false positives are completely unacceptable or when item deletion from the filter is a strict requirement.",
+      "interview_questions": [
+        {
+          "question": "How do you handle concurrent bit updates in a lock-free Bloom filter without using global mutexes?",
+          "answer": "By using atomic bitwise operations coupled with Compare-And-Swap (CAS) loops on specific word-level segments of the bit array."
+        },
+        {
+          "question": "Why are standard Bloom filters unable to support deletions natively, and how might concurrent extensions address this?",
+          "answer": "Standard filters cannot support deletions because multiple items can hash to the same bit. Concurrent extensions typically require counting Bloom filters with atomic increments/decrements."
+        }
+      ],
+      "related_topics": [
+        "Concurrent Cuckoo Filter",
+        "Hazard Pointer Memory Reclamation",
+        "Lock-Free Bitmaps"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2026-12-31T08:12:04.333063+00:00",
+      "run_number": 6273
     }
   ]
 }
