@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6299,
-    "last_updated": "2027-01-01T20:44:38.907846+00:00",
-    "total_topics_learned": 6299
+    "total_runs": 6300,
+    "last_updated": "2027-01-01T20:54:58.430743+00:00",
+    "total_topics_learned": 6300
   },
   "entries": [
     {
@@ -299454,6 +299454,53 @@
       "confidence_score": 0.95,
       "learned_at": "2027-01-01T20:44:38.907828+00:00",
       "run_number": 6299
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent LSQ (Link-Split Queue) using atomic pointer-stitching and node-splicing CAS primitives alongside hazard pointer memory reclamation for high-throughput concurrent message passing and multi-core parallel work distribution execution in real-time asynchronous processing platforms and concurrent task execution engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers the design of a lock-free Link-Split Queue (LSQ) that handles high-throughput message passing and work-stealing tasks without traditional locking primitives. By utilizing atomic compare-and-swap (CAS) operations for pointer-stitching and node-splicing alongside hazard pointers for safe memory management, it achieves massive scalability across multi-core systems.",
+      "key_points": [
+        "Employs atomic pointer-stitching to link new nodes and split segments dynamically under contention.",
+        "Utilizes node-splicing via Compare-And-Swap (CAS) operations to ensure thread-safe queue updates without blocking.",
+        "Integrates hazard pointers to safely manage memory reclamation and prevent the ABA problem in dynamic node allocation.",
+        "Optimized for high-throughput asynchronous task processing engines and multi-core work distribution frameworks."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the conceptual structure of an atomic node-splicing mechanism for a lock-free queue using hazard pointers.",
+        "correct": "#include <atomic>\n\ntemplate<typename T>\nstruct Node {\n    T data;\n    std::atomic<Node<T>*> next;\n    Node(T val) : data(val), next(nullptr) {}\n};\n\ntemplate<typename T>\nclass LockFreeLSQ {\n    std::atomic<Node<T>*> head;\n    std::atomic<Node<T>*> tail;\npublic:\n    void enqueue(T val) {\n        Node<T>* newNode = new Node<T>(val);\n        Node<T>* oldTail;\n        do {\n            oldTail = tail.load();\n        } while (!tail.compare_exchange_weak(oldTail, newNode));\n        oldTail->next.store(newNode);\n    }\n};",
+        "wrong": "void enqueue(T val) {\n    Node<T>* newNode = new Node<T>(val);\n    tail->next = newNode; // Not atomic, leads to race conditions and data corruption\n    tail = newNode;\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to handle the ABA problem when reusing nodes, leading to silent memory corruption.",
+        "Improper memory reclamation order causing use-after-free errors when threads access retired nodes."
+      ],
+      "best_practices": [
+        "Always pair lock-free data structures with robust memory management models like hazard pointers or epoch-based reclamation.",
+        "Minimize cache-line bouncing by padding atomic pointers when designing high-contention multi-core queues."
+      ],
+      "when_to_use": "When building high-performance asynchronous message-passing frameworks or work-stealing schedulers that demand minimal latency and maximum thread scaling.",
+      "when_not_to_use": "In single-threaded applications or systems with low concurrency where simple mutex-backed queues provide easier maintenance and lower debugging overhead.",
+      "interview_questions": [
+        {
+          "question": "How does an LSQ handle concurrent splitting and linking without locks?",
+          "answer": "It relies on atomic CAS operations to verify and update pointer states atomically, ensuring that even if multiple threads attempt to modify the same link or split point, only one succeeds and others retry."
+        },
+        {
+          "question": "Why are hazard pointers necessary when implementing a lock-free queue?",
+          "answer": "Hazard pointers prevent a thread from freeing a node's memory while another thread is still actively reading its pointers, avoiding catastrophic use-after-free errors."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Epoch-Based Reclamation",
+        "Lock-Free Work-Stealing Queues",
+        "ABA Problem Mitigation in Concurrent Data Structures"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2027-01-01T20:54:58.430720+00:00",
+      "run_number": 6300
     }
   ]
 }
