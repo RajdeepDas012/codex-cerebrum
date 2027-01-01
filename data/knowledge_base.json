@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6288,
-    "last_updated": "2027-01-01T03:49:08.596328+00:00",
-    "total_topics_learned": 6288
+    "total_runs": 6289,
+    "last_updated": "2027-01-01T03:59:21.081149+00:00",
+    "total_topics_learned": 6289
   },
   "entries": [
     {
@@ -298930,6 +298930,53 @@
       "confidence_score": 0.95,
       "learned_at": "2027-01-01T03:49:08.596305+00:00",
       "run_number": 6288
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Interval Tree using atomic node-overlapping and endpoint-updating CAS primitives alongside hazard pointer memory reclamation for high-throughput overlapping time-range queries and multi-core parallel schedule tracking execution in real-time calendar management platforms and concurrent event-driven scheduling engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a highly concurrent interval tree data structure that allows multiple threads to safely query, insert, and delete overlapping time ranges without blocking locks. It utilizes atomic operations and hazard pointers to manage memory safely and prevent race conditions in multi-core calendar and scheduling systems.",
+      "key_points": [
+        "Utilizes atomic node-overlapping and endpoint-updating Compare-And-Swap (CAS) primitives to mutate interval bounds safely across threads.",
+        "Employs hazard pointer memory reclamation to ensure nodes being deleted are not accessed by concurrent readers or writers.",
+        "Maximizes throughput for multi-core parallel schedule tracking and intersecting range searches.",
+        "Eliminates deadlocks and convoy effects typical of coarse-grained lock-based interval tree designs."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates safe concurrent insertion of a time range using atomic operations and hazard pointers.",
+        "correct": "void ConcurrentIntervalTree::insert(int low, int high) {\n    Node* newNode = new Node(low, high);\n    while (true) {\n        Node* root = root_.load(std::memory_order_acquire);\n        if (cas_insert(root, newNode)) break;\n    }\n}",
+        "wrong": "void ConcurrentIntervalTree::insert(int low, int high) {\n    // Mutating without synchronization or memory reclamation leads to data races\n    root = new Node(low, high);\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to protect node traversal pointers with hazard pointers, leading to use-after-free bugs during concurrent deletions.",
+        "Failing to handle ABA problems on endpoint-updating CAS primitives."
+      ],
+      "best_practices": [
+        "Always register active nodes in the hazard pointer domain before reading child pointers.",
+        "Use acquire-release memory semantics on atomic loads and stores for synchronization of tree modifications."
+      ],
+      "when_to_use": "Ideal for high-throughput real-time calendar apps, resource reservation engines, and network packet rule-matching where multiple threads query overlapping ranges concurrently.",
+      "when_not_to_use": "Avoid in single-threaded contexts or low-concurrency environments where standard lock-based interval trees provide simpler code and acceptable performance.",
+      "interview_questions": [
+        {
+          "question": "How do hazard pointers prevent the ABA problem and memory corruption during concurrent interval tree deletions?",
+          "answer": "Hazard pointers allow threads to declare which nodes they are currently accessing, preventing the memory reclamation subsystem from freeing or reusing a node until all threads have unlinked their hazard pointers from it."
+        },
+        {
+          "question": "Why are standard mutex-based locking mechanisms suboptimal for high-throughput interval tree range queries?",
+          "answer": "Locks cause thread contention, context switching overhead, and serialization of queries, whereas lock-free CAS-based designs allow multiple readers and writers to progress simultaneously without blocking."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent B-Trees",
+        "Hazard Pointer Memory Management",
+        "Non-blocking Range Query Algorithms"
+      ],
+      "confidence_score": 0.95,
+      "learned_at": "2027-01-01T03:59:21.081127+00:00",
+      "run_number": 6289
     }
   ]
 }
