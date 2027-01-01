@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6291,
-    "last_updated": "2027-01-01T04:19:52.460849+00:00",
-    "total_topics_learned": 6291
+    "total_runs": 6292,
+    "last_updated": "2027-01-01T04:30:06.348961+00:00",
+    "total_topics_learned": 6292
   },
   "entries": [
     {
@@ -299071,6 +299071,56 @@
       "confidence_score": 0.95,
       "learned_at": "2027-01-01T04:19:52.460821+00:00",
       "run_number": 6291
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Cuckoo Filter using atomic bucket-fingerprint-swapping and kick-out-path CAS primitives alongside hazard pointer memory reclamation for high-throughput space-efficient set membership testing and multi-core parallel duplicate detection execution in real-time distributed caching platforms and concurrent database query filtering engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A concurrent Cuckoo Filter is a space-efficient probabilistic data structure that supports dynamic insertions and deletions of set elements while offering faster lookups than Bloom filters. This implementation uses atomic CAS operations for bucket-fingerprint swapping and hazard pointers for safe memory management, making it ideal for high-throughput multi-core duplicate detection systems.",
+      "key_points": [
+        "Utilizes two or more hash functions to map each key to candidate buckets containing fingerprints.",
+        "Employs atomic bucket-fingerprint swapping and kick-out paths using Compare-And-Swap (CAS) primitives to handle concurrent insertions without global locks.",
+        "Integrates hazard pointers to safely manage memory reclamation of dynamically resized buckets or relocated nodes under concurrent reader-writer access.",
+        "Achieves high-throughput set membership queries and space efficiency superior to traditional Bloom filters while supporting deletions."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the pattern of attempting an atomic bucket fingerprint insertion with a kick-out mechanism.",
+        "correct": "bool ConcurrentCuckooFilter::insert(const Key& key) {\n    uint32_t fp = compute_fingerprint(key);\n    size_t i1 = hash1(key) % num_buckets;\n    size_t i2 = i1 ^ hash_fp(fp) % num_buckets;\n    \n    HazardPointer hp;\n    Bucket* b = hp.protect(buckets[i1]);\n    if (b->try_insert(fp)) return true;\n    \n    // Fallback to second bucket or kick-out sequence\n    return kick_out_insert(fp, i1, i2);\n}",
+        "wrong": "bool ConcurrentCuckooFilter::insert(const Key& key) {\n    // Missing hazard protection and lock-free atomic updates leading to race conditions\n    buckets[hash1(key)].add(compute_fingerprint(key));\n}"
+      },
+      "common_mistakes": [
+        "Forgetting to protect bucket pointers with hazard pointers during relocation sequences, leading to use-after-free bugs.",
+        "Creating infinite loops during the kick-out path when the filter approaches full capacity without a maximum displacement threshold.",
+        "Failing to ensure atomicity between fingerprint evaluation and bucket slot occupancy checks."
+      ],
+      "best_practices": [
+        "Set an explicit maximum loop iteration limit for kick-out paths to trigger filter resizing or return a failure code when the filter is over-capacity.",
+        "Align bucket structures to CPU cache lines to minimize false sharing and maximize multi-core parallel read performance.",
+        "Batch hazard pointer unlinks and defer actual memory reclamation until safe epoch transitions."
+      ],
+      "when_to_use": "When you need high-throughput, space-efficient set membership testing with frequent deletions across multiple concurrent threads in distributed caches or databases.",
+      "when_not_to_use": "When memory is severely constrained to the absolute theoretical minimum where bit-level Bloom filters suffice, or when insertion failures due to high load cannot be tolerated.",
+      "interview_questions": [
+        {
+          "question": "How does a Cuckoo Filter handle collisions compared to a standard Bloom filter?",
+          "answer": "A Cuckoo Filter stores fingerprint values in one of two candidate buckets determined by hash values, and if both buckets are full, it displaces an existing fingerprint to its alternate bucket using a kick-out path."
+        },
+        {
+          "question": "Why are hazard pointers required when implementing a lock-free concurrent Cuckoo Filter?",
+          "answer": "Hazard pointers allow threads to safely access dynamically resized or relocated bucket nodes without acquiring locks, ensuring that memory is not reclaimed until all active readers have finished inspecting the node."
+        }
+      ],
+      "related_topics": [
+        "lock-free-hash-map",
+        "hazard-pointers",
+        "bloom-filters",
+        "concurrent-data-structures"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2027-01-01T04:30:06.348939+00:00",
+      "run_number": 6292
     }
   ]
 }
