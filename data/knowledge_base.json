@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6292,
-    "last_updated": "2027-01-01T04:30:06.348961+00:00",
-    "total_topics_learned": 6292
+    "total_runs": 6293,
+    "last_updated": "2027-01-01T12:24:16.972879+00:00",
+    "total_topics_learned": 6293
   },
   "entries": [
     {
@@ -299121,6 +299121,55 @@
       "confidence_score": 0.98,
       "learned_at": "2027-01-01T04:30:06.348939+00:00",
       "run_number": 6292
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Skip List using atomic tower-height-scaling and forward-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput ordered key-value lookups and multi-core parallel sorted range scans execution in real-time in-memory database platforms and concurrent key-value storage engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "A lock-free concurrent skip list utilizes atomic compare-and-swap (CAS) operations on node forward pointers and tower heights to allow multiple threads to perform insertions, deletions, and lookups simultaneously without traditional locks. By integrating hazard pointers, it safely reclaims memory without premature deallocation, enabling exceptional throughput and predictable latency for real-time in-memory databases and key-value stores.",
+      "key_points": [
+        "Uses probabilistic multi-level towers to maintain O(log n) search, insertion, and deletion performance across concurrent threads.",
+        "Employs atomic forward-pointer CAS operations to link and unlink nodes safely without blocking reader or writer threads.",
+        "Integrates hazard pointer memory reclamation to prevent the ABA problem and safe-guard nodes from being freed while accessed by other threads.",
+        "Supports high-throughput ordered key-value lookups and parallel multi-core sorted range scans suitable for high-performance storage engines."
+      ],
+      "code_example": {
+        "language": "python",
+        "description": "Demonstrates the conceptual structure of atomic node linkage and hazard pointer protection in a lock-free skip list update.",
+        "correct": "class HazardPointerManager:\n    def __init__(self):\n        self.hazard_pointers = {}\n    def protect(self, thread_id, node):\n        self.hazard_pointers[thread_id] = node\n\nclass SkipListNode:\n    def __init__(self, key, value, height):\n        self.key = key\n        self.value = value\n        self.forward = [None] * height\n        self.fully_linked = False\n        self.marked_for_deletion = False",
+        "wrong": "class UnsafeSkipList:\n    def __init__(self):\n        self.head = None\n    def insert(self, key, val):\n        # Modifying pointers without atomic CAS or memory protection causes race conditions\n        self.head = SkipListNode(key, val, 1)"
+      },
+      "common_mistakes": [
+        "Forgetting to logically mark nodes as deleted via a marked bit before attempting physical unlinking via CAS.",
+        "Failing to protect traversed predecessor and successor nodes with hazard pointers, leading to use-after-free bugs.",
+        "Neglecting the ABA problem during pointer modification, which can corrupt the skip list structure."
+      ],
+      "best_practices": [
+        "Always validate that a node is fully linked and not marked for deletion before including it in search results or range scans.",
+        "Utilize hazard pointer epochs or deferred reclamation queues to safely clean up unlinked node memory.",
+        "Keep tower height generation bounded and thread-safe using a robust pseudorandom number generator or bit-level operations."
+      ],
+      "when_to_use": "Use when building high-performance, multi-threaded in-memory databases, key-value stores, or priority systems requiring frequent ordered range scans and minimal thread contention.",
+      "when_not_to_use": "Avoid when memory footprint must be tightly minimized, as multi-level forward pointer arrays and hazard pointer overhead can increase space complexity compared to simple linked lists or lock-based alternatives.",
+      "interview_questions": [
+        {
+          "question": "How do you prevent the ABA problem when updating forward pointers in a lock-free skip list?",
+          "answer": "By combining version tags or state flags directly into the pointer references or by utilizing hazard pointers and epoch-based memory reclamation to ensure nodes aren't reused while a thread holds a reference."
+        },
+        {
+          "question": "What is the purpose of the 'fully_linked' flag in a concurrent lock-free skip list node during insertion?",
+          "answer": "It ensures that helper threads or concurrent operations do not traverse or interact with a node whose tower height scaling and bottom-level insertion have not yet been completely finalized."
+        }
+      ],
+      "related_topics": [
+        "Lock-free Concurrent Bounded MPSC Queue",
+        "Hazard Pointer Memory Reclamation",
+        "Concurrent Cuckoo Filter"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2027-01-01T12:24:16.972860+00:00",
+      "run_number": 6293
     }
   ]
 }
