@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6286,
-    "last_updated": "2026-12-31T23:24:04.090714+00:00",
-    "total_topics_learned": 6286
+    "total_runs": 6287,
+    "last_updated": "2027-01-01T03:38:56.260229+00:00",
+    "total_topics_learned": 6287
   },
   "entries": [
     {
@@ -298836,6 +298836,53 @@
       "confidence_score": 0.99,
       "learned_at": "2026-12-31T23:24:04.090694+00:00",
       "run_number": 6286
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Lock-Free Work-Stealing Deque using atomic task-stealing and tail-head-pointer-CAS primitives alongside hazard pointer memory reclamation for high-throughput task scheduling and multi-core parallel load balancing execution in real-time task-based parallel runtime platforms and concurrent thread pool engine architectures",
+      "category": "data-structures",
+      "language": "C++",
+      "difficulty": "advanced",
+      "summary": "A lock-free work-stealing deque allows multiple worker threads to push and pop tasks locally from the bottom of their own queue while idle threads can steal tasks from the top using atomic operations. This eliminates lock contention in task-based runtimes, maximizing throughput and load balancing across multi-core systems.",
+      "key_points": [
+        "Owner thread performs local push and pop operations primarily at the bottom of the deque, causing minimal contention.",
+        "Thieving worker threads attempt to steal tasks from the top of the deque using Compare-And-Swap (CAS) primitives.",
+        "Hazard pointers protect nodes from premature deallocation and recycling while concurrent threads might still be accessing them during steals.",
+        "Queue resizing and circular buffer management require careful atomics to handle wrap-arounds under high concurrency."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates the atomic push operation on a lock-free work-stealing deque.",
+        "correct": "void push(Task* t) {\n    int64_t b = bottom.load(std::memory_order_relaxed);\n    int64_t h = head.load(std::memory_order_acquire);\n    Node* old_array = array.load(std::memory_order_relaxed);\n    if (b - h >= old_array->capacity() - 1) {\n        resize();\n    }\n    old_array->put(b, t);\n    bottom.store(b + 1, std::memory_order_release);\n}",
+        "wrong": "void push(Task* t) {\n    mutex.lock();\n    buffer[bottom++] = t;\n    mutex.unlock();\n}"
+      },
+      "common_mistakes": [
+        "Using sequential consistency everywhere instead of utilizing acquire-release semantics for relaxed memory performance.",
+        "Failing to safely reclaim memory when reallocating the underlying circular buffer array, leading to use-after-free bugs during concurrent steals."
+      ],
+      "best_practices": [
+        "Employ acquire-release memory ordering strictly around head and bottom updates to maintain invariant consistency.",
+        "Integrate hazard pointers or epoch-based reclamation to safely manage deleted memory nodes in lock-free structures."
+      ],
+      "when_to_use": "Use when designing high-performance task-parallel runtimes, thread pools, or game engines that require dynamic load balancing and minimal thread synchronization overhead.",
+      "when_not_to_use": "Avoid in simple single-threaded applications or systems with low concurrency where standard mutex-backed deques provide sufficient and maintainable performance.",
+      "interview_questions": [
+        {
+          "question": "Why do owner threads access the bottom of the work-stealing deque while thief threads access the top?",
+          "answer": "Accessing opposite ends minimizes synchronization overhead and CAS contention between the owner thread performing local work and thief threads attempting to balance load."
+        },
+        {
+          "question": "How do hazard pointers prevent race conditions during concurrent task stealing?",
+          "answer": "Hazard pointers allow a thread to announce which node it is currently reading, preventing other threads from prematurely freeing or recycling that memory location until the operation completes."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers",
+        "Lock-Free MPMC Bounded Queue",
+        "Work-Stealing Schedulers"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2027-01-01T03:38:56.260207+00:00",
+      "run_number": 6287
     }
   ]
 }
