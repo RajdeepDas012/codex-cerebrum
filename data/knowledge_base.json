@@ -3,9 +3,9 @@
     "project": "Gemini Coding Brain",
     "description": "Auto-generated coding knowledge base using Gemini API",
     "started": "2026-09-05",
-    "total_runs": 6307,
-    "last_updated": "2027-01-02T02:13:15.479259+00:00",
-    "total_topics_learned": 6307
+    "total_runs": 6308,
+    "last_updated": "2027-01-02T02:23:29.212762+00:00",
+    "total_topics_learned": 6308
   },
   "entries": [
     {
@@ -299832,6 +299832,53 @@
       "confidence_score": 0.95,
       "learned_at": "2027-01-02T02:13:15.479218+00:00",
       "run_number": 6307
+    },
+    {
+      "topic": "Implementation of a lock-free thread-safe concurrent Priority Queue using atomic heap-node-swapping and index-tracking CAS primitives alongside hazard pointer memory reclamation for high-throughput task prioritization and multi-core parallel event scheduling execution in real-time operating system kernel platforms and concurrent job dispatching engine architectures",
+      "category": "data-structures",
+      "language": "language-agnostic",
+      "difficulty": "advanced",
+      "summary": "This topic covers building a lock-free, thread-safe priority queue leveraging atomic heap-node-swapping, index-tracking Compare-And-Swap (CAS) primitives, and hazard pointer memory management. It enables high-throughput task prioritization and multi-core parallel event scheduling without traditional blocking mutexes, preventing deadlocks in real-time systems.",
+      "key_points": [
+        "Utilizes atomic heap-node-swapping and index-tracking CAS operations to safely modify array or tree-based heap structures under high contention.",
+        "Employs hazard pointers to track threads actively reading specific queue nodes, safely deferring memory reclamation to prevent ABA problems and use-after-free bugs.",
+        "Eliminates coarse-grained locks, drastically reducing thread contention and context-switching overhead in multi-core operating system kernels.",
+        "Maintains concurrent event scheduling order and task prioritization efficiently across multiple execution threads."
+      ],
+      "code_example": {
+        "language": "cpp",
+        "description": "Demonstrates atomic heap node CAS swapping with hazard pointers for safe concurrent priority queue access",
+        "correct": "bool try_swap_nodes(std::atomic<Node*>& parent, std::atomic<Node*>& child, HazardPointerRegistry& hp) {\n    Node* p = hp.protect(parent);\n    Node* c = hp.protect(child);\n    if (p != parent.load() || c != child.load()) return false;\n    // Perform atomic pointer swap logic using CAS\n    return parent.compare_exchange_strong(p, c);\n}",
+        "wrong": "bool unsafe_swap(Node* parent, Node* child) {\n    // Direct unsynchronized pointer assignment leading to data races\n    Node* temp = parent;\n    parent = child;\n    child = temp;\n    return true;\n}"
+      },
+      "common_mistakes": [
+        "Failing to account for the ABA problem during concurrent heap-node index updates via CAS.",
+        "Neglecting hazard pointer registration, which leads to premature memory deallocation and segmentation faults."
+      ],
+      "best_practices": [
+        "Always protect shared node references with thread-local hazard pointers before traversing or modifying heap levels.",
+        "Use tagged pointers or version counters combined with CAS to mitigate the ABA problem on heap indices."
+      ],
+      "when_to_use": "Use when building real-time operating system kernels, parallel job dispatchers, or event-driven frameworks requiring extreme concurrency and low-latency task scheduling.",
+      "when_not_to_use": "Avoid in single-threaded environments or simple applications where the implementation complexity of lock-free heaps outweighs performance gains over a standard mutex-protected priority queue.",
+      "interview_questions": [
+        {
+          "question": "How do you handle the ABA problem when multiple threads are simultaneously modifying indices in a lock-free priority queue heap?",
+          "answer": "You can use tagged pointers or version counters integrated into the atomic reference, ensuring that even if a node's value and address return to a previous state, its version tag changes, causing the CAS operation to fail safely."
+        },
+        {
+          "question": "Why are hazard pointers preferred over standard garbage collection or reference counting in lock-free priority queues?",
+          "answer": "Hazard pointers provide deterministic, lock-free memory reclamation without the heavy atomic reference-counting overhead that can bottleneck high-throughput concurrent data structures."
+        }
+      ],
+      "related_topics": [
+        "Hazard Pointers and Memory Reclamation",
+        "Lock-Free Concurrent Skip Lists",
+        "Atomic Compare-And-Swap (CAS) Primitives"
+      ],
+      "confidence_score": 0.98,
+      "learned_at": "2027-01-02T02:23:29.212743+00:00",
+      "run_number": 6308
     }
   ]
 }
